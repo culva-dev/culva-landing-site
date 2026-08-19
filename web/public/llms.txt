@@ -1,0 +1,9 @@
+# SPM — StellarPath Memory
+
+> Memory and context infrastructure for AI agents — a provider proxy with governed long-term memory. Point any OpenAI/Anthropic-compatible client at the SPM endpoint, keep your own LLM provider account, and every request gains evidence-gated recall, deterministic context compression, and a signed audit trail with no extra LLM call in the hot path.
+
+SPM is a closed, hosted service (no self-deploy). It sits between agents (Codex, Claude Code, custom clients) and BYO providers (DeepSeek, OpenAI, Azure OpenAI, Anthropic, Gemini, or any OpenAI-compatible endpoint). Recall is evidence-gated: unsupported queries return UNKNOWN with a machine-readable gate reason instead of a hallucination. Deletion produces HMAC-SHA256 signed purge receipts stored with the purge record. The console plane (accounts, keys, billing) is designed to be separate from the request plane; this separation is an architectural intent, not a guarantee that console downtime cannot affect API traffic. The memory core's admission, evidence gating, compression, and lifecycle decisions add no generative LLM call. Dedicated external embedding and reranking services may process relevant source, query, and candidate text, while the customer-selected upstream provider handles inference.
+
+## Pages
+
+- [Home](/): Product overview — provider proxy, architecture, governance, benchmarks, deployment.

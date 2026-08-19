@@ -1,0 +1,85 @@
+import { cn } from "@/lib/utils";
+
+/**
+ * SPM (StellarPath Memory) brand assets.
+ *
+ * Sources (alpha-processed from the delivered logo pack):
+ *   public/orbit_light_upscaled.webp  — full lockup, dark artwork, for light surfaces
+ *   public/orbit_dark_upscaled.webp   — full lockup, light artwork, for dark surfaces
+ *   public/orbit-mark-light.webp      — orbit mark only, dark artwork
+ *   public/orbit-mark-dark.webp       — orbit mark only, light artwork
+ */
+
+export function LogoMark({
+  className,
+  title = "SPM — StellarPath Memory",
+  tone = "light",
+}: {
+  className?: string;
+  title?: string;
+  /** "light" = for light surfaces (dark artwork); "dark" = for dark surfaces. */
+  tone?: "light" | "dark";
+}) {
+  return (
+    <img
+      src={tone === "light" ? "/orbit-mark-light.webp" : "/orbit-mark-dark.webp"}
+      alt={title}
+      width={1238}
+      height={1238}
+      className={cn("h-8 w-8 shrink-0 object-contain", className)}
+    />
+  );
+}
+
+/** Nav lockup: orbit mark + SPM wordmark (crisp at small sizes). */
+export function Logo({
+  className,
+  tone = "light",
+  withSubtitle = false,
+}: {
+  className?: string;
+  tone?: "light" | "dark";
+  /** Stack the full "StellarPath Memory System" subtitle under the wordmark. */
+  withSubtitle?: boolean;
+}) {
+  return (
+    <span className={cn("inline-flex items-center gap-2.5", className)}>
+      <LogoMark className="h-7 w-7" tone={tone} />
+      <span className="flex flex-col justify-center">
+        <img
+          src={tone === "light" ? "/orbit-wordmark-light.webp" : "/orbit-wordmark-dark.webp"}
+          alt="SPM"
+          width={1522}
+          height={360}
+          className="h-5 w-auto object-contain"
+        />
+        {withSubtitle && (
+          // Sized so the subtitle never outruns the SPM wordmark above it
+          // (25 chars x 0.6em ≈ 82px at 5.5px, wordmark ≈ 85px wide).
+          <span className="mt-px font-mono text-[5.5px] uppercase leading-none tracking-[0.02em] text-muted-foreground">
+            StellarPath Memory System
+          </span>
+        )}
+      </span>
+    </span>
+  );
+}
+
+/** Full delivered lockup: orbit + SPM + StellarPath Memory System subtitle. */
+export function LogoLockup({
+  className,
+  tone = "light",
+}: {
+  className?: string;
+  tone?: "light" | "dark";
+}) {
+  return (
+    <img
+      src={tone === "light" ? "/orbit_light_upscaled.webp" : "/orbit_dark_upscaled.webp"}
+      alt="SPM — StellarPath Memory"
+      width={2919}
+      height={1282}
+      className={cn("w-auto shrink-0 object-contain object-left", className)}
+    />
+  );
+}
