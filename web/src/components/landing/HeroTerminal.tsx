@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 
 const SCENES = [
@@ -53,27 +53,78 @@ const SCENES = [
   },
 ] as const;
 
-function useTypewriter(text: string, speed = 14) {
-  const [out, setOut] = useState("");
+function useTerminalActivity<T extends Element>() {
+  const ref = useRef<T>(null);
+  const [active, setActive] = useState(false);
+
   useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    let inView = false;
+    const update = () => setActive(inView && document.visibilityState === "visible");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        update();
+      },
+      { rootMargin: "120px 0px" },
+    );
+
+    observer.observe(node);
+    document.addEventListener("visibilitychange", update);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
+
+  return [ref, active] as const;
+}
+
+function useTypewriter(text: string, active: boolean, speed = 16) {
+  const [out, setOut] = useState("");
+  const indexRef = useRef(0);
+
+  useEffect(() => {
+    indexRef.current = 0;
     setOut("");
-    let i = 0;
-    const id = setInterval(() => {
-      i++;
-      setOut(text.slice(0, i));
-      if (i >= text.length) clearInterval(id);
-    }, speed);
-    return () => clearInterval(id);
-  }, [text, speed]);
+  }, [text]);
+
+  useEffect(() => {
+    if (!active || indexRef.current >= text.length) return;
+
+    let frame = 0;
+    let previous = performance.now();
+    const tick = (now: number) => {
+      const elapsed = now - previous;
+      if (elapsed >= speed) {
+        const characters = Math.max(1, Math.floor(elapsed / speed));
+        indexRef.current = Math.min(text.length, indexRef.current + characters);
+        setOut(text.slice(0, indexRef.current));
+        previous = now;
+      }
+
+      if (indexRef.current < text.length) {
+        frame = requestAnimationFrame(tick);
+      }
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [active, speed, text]);
+
   return out;
 }
 
 export function HeroTerminal() {
+  const [terminalRef, terminalActive] = useTerminalActivity<HTMLDivElement>();
   const [sceneIdx, setSceneIdx] = useState(0);
   const [showResponse, setShowResponse] = useState(false);
   const [copied, setCopied] = useState(false);
   const scene = SCENES[sceneIdx];
-  const reqText = useTypewriter(scene.request, 8);
+  const reqText = useTypewriter(scene.request, terminalActive);
   const reqDone = reqText.length === scene.request.length;
 
   useEffect(() => {
@@ -81,13 +132,15 @@ export function HeroTerminal() {
       setShowResponse(false);
       return;
     }
+    if (!terminalActive) return;
+
     const t1 = setTimeout(() => setShowResponse(true), 400);
     const t2 = setTimeout(() => setSceneIdx((i) => (i + 1) % SCENES.length), 5200);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
     };
-  }, [reqDone, sceneIdx]);
+  }, [reqDone, sceneIdx, terminalActive]);
 
   const onCopy = async () => {
     await navigator.clipboard.writeText(scene.request);
@@ -103,7 +156,10 @@ export function HeroTerminal() {
         : "text-[#8a8a8a]";
 
   return (
-    <div className="overflow-hidden rounded-lg border border-[#262626] bg-[#0a0a0a] text-left shadow-2xl shadow-black/40">
+    <div
+      ref={terminalRef}
+      className="isolate overflow-hidden rounded-lg border border-[#262626] bg-[#0a0a0a] text-left shadow-2xl shadow-black/40"
+    >
       <div className="flex h-9 items-center justify-between border-b border-[#262626] bg-[#121212] px-4">
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-[#3f3f3f]" />
@@ -121,7 +177,7 @@ export function HeroTerminal() {
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
-      <div className="min-h-[280px] p-4 font-mono text-[13px] leading-relaxed">
+      <div className="h-[320px] overflow-y-auto p-4 font-mono text-[13px] leading-relaxed sm:h-[280px]">
         <pre className="whitespace-pre-wrap text-[#e5e5e5]">
           <span className="text-[#737373]">$</span> {reqText}
           {!reqDone && <span className="animate-pulse">▋</span>}

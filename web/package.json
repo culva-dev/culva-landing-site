@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "cd landing-site && vite build",
-    "dev": "cd landing-site && vite"
+    "build": "cd ../landing-site && vite build",
+    "dev": "cd ../landing-site && vite"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.1",

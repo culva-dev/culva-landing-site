@@ -1,11 +1,12 @@
 import { lazy, Suspense } from "react";
 import { ArrowRight } from "lucide-react";
-import { Logo, LogoLockup } from "@/components/Logo";
+import { LogoLockup } from "@/components/Logo";
 import { HeroTerminal } from "@/components/landing/HeroTerminal";
 import { CodeTabs } from "@/components/landing/CodeTabs";
 import { RequestChain } from "@/components/landing/RequestChain";
 import { Reveal } from "@/components/landing/Reveal";
 import { PAID_SKUS, PLAN_CATALOG } from "@/lib/billing/plan-catalog";
+import { PRODUCT_NAME, PRODUCT_RELEASE } from "@/lib/product";
 
 const MetricsBand = lazy(() =>
   import("@/components/landing/MetricsBand").then((module) => ({ default: module.MetricsBand })),
@@ -26,15 +27,51 @@ const NAV = [
 ] as const;
 
 const DOCS_URL = "https://docs.spmos.ai";
+const PRIVACY_URL = `${DOCS_URL}/privacy.html`;
+const TERMS_URL = `${DOCS_URL}/terms.html`;
 
 // Console (app.spmos.ai) owns auth and the dashboard. The landing is static
 // and must never render its own login page.
 const APP_URL = "https://app.spmos.ai";
 const AUTH_URL = `${APP_URL}/auth`;
 const CONSOLE_URL = `${APP_URL}/dashboard`;
-const PRIVACY_URL = `${APP_URL}/privacy`;
-const TERMS_URL = `${APP_URL}/terms`;
-const DPA_URL = `${APP_URL}/dpa`;
+
+const OFFICIAL_CHANNELS = [
+  { label: "X", href: "https://x.com/SPMOSai", icon: "x" },
+  { label: "GitHub", href: "https://github.com/VeridicalTech", icon: "github" },
+  { label: "Hugging Face", href: "https://huggingface.co/spmos", icon: "huggingface" },
+  { label: "YouTube", href: "https://www.youtube.com/@SPMOSai", icon: "youtube" },
+  { label: "Reddit", href: "https://www.reddit.com/user/SPMOS/", icon: "reddit" },
+] as const;
+
+const FOOTER_GROUPS = [
+  {
+    label: "Product",
+    links: [
+      { label: "How it works", href: "#how" },
+      { label: "Architecture", href: "#architecture" },
+      { label: "Governance", href: "#governance" },
+      { label: "Benchmarks", href: "#bench" },
+      { label: "Pricing", href: "#pricing" },
+    ],
+  },
+  {
+    label: "Resources",
+    links: [
+      { label: "Access", href: "#deploy" },
+      { label: "Docs", href: DOCS_URL, external: true },
+      { label: "Console", href: CONSOLE_URL },
+      { label: "Contact", href: "mailto:contact@spmos.ai" },
+    ],
+  },
+  {
+    label: "Legal",
+    links: [
+      { label: "Privacy", href: PRIVACY_URL, external: true },
+      { label: "Terms", href: TERMS_URL, external: true },
+    ],
+  },
+] as const;
 
 export function LandingPage() {
   return (
@@ -42,7 +79,7 @@ export function LandingPage() {
       <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <a href="/" className="flex items-center gap-2">
-            <Logo withSubtitle />
+            <LogoLockup className="h-12" />
           </a>
           <nav
             aria-label="Primary navigation"
@@ -106,10 +143,10 @@ function HeroSection() {
     <section className="relative overflow-hidden">
       <div className="relative mx-auto max-w-4xl px-6 pb-20 pt-24 text-center">
         <Reveal>
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/80 px-3 py-1 backdrop-blur">
-            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-foreground" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-              SPM · StellarPath Memory
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-2.5 py-1 backdrop-blur sm:gap-2 sm:px-3">
+            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-emerald-500" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground sm:text-[11px] sm:tracking-[0.18em]">
+              Current release · {PRODUCT_RELEASE}
             </span>
           </div>
         </Reveal>
@@ -123,19 +160,23 @@ function HeroSection() {
         </Reveal>
 
         <Reveal delay={180}>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            External memory should stand behind what it returns — not hide behind the LLM. SPM is a
-            provider proxy with governed long-term memory: point your agents at{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">
-              api.spmos.ai
-            </code>
-            , and every request gains evidence-gated recall, deterministic compression, and a signed
-            audit trail — without one extra LLM call in the hot path.
-          </p>
+          <div className="mx-auto mt-7">
+            <p className="mx-auto max-w-3xl text-balance text-lg font-medium leading-8 tracking-[-0.015em] text-foreground/80 md:text-xl">
+              External memory should stand behind what it returns — not hide behind the LLM.
+            </p>
+            <p className="mx-auto mt-4 max-w-[72ch] text-pretty text-base leading-7 tracking-[-0.008em] text-muted-foreground">
+              {PRODUCT_NAME} is a provider proxy with governed long-term memory: point your agents at{" "}
+              <code className="whitespace-nowrap rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">
+                api.spmos.ai
+              </code>
+              , and every request gains evidence-gated recall, deterministic compression, and a
+              signed audit trail — without one extra LLM call in the hot path.
+            </p>
+          </div>
         </Reveal>
 
         <Reveal delay={270}>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
               href={AUTH_URL}
               className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all hover:gap-3"
@@ -157,11 +198,16 @@ function HeroSection() {
         </Reveal>
 
         <Reveal delay={450}>
-          <p className="mx-auto mt-14 max-w-xl font-mono text-xs leading-relaxed tracking-wide text-muted-foreground">
-            Architecture and technology make SPM possible.
-            <br />
-            Fighting for the next 0.01% of retrieval precision is why SPM exists.
-          </p>
+          <div className="mx-auto mt-14 max-w-4xl">
+            <p className="text-base font-medium leading-7 tracking-[-0.01em] text-foreground/70">
+              Architecture and technology make SPM possible.
+            </p>
+            <p className="mt-2 text-balance text-lg font-semibold leading-7 tracking-[-0.015em] text-foreground md:text-xl md:leading-8">
+              Fighting for the next{" "}
+              <span className="font-mono font-semibold tabular-nums tracking-[-0.03em]">0.01%</span> of
+              retrieval precision is why SPM exists.
+            </p>
+          </div>
         </Reveal>
       </div>
     </section>
@@ -229,7 +275,7 @@ function ProviderMarquee() {
 const HOW_CARDS = [
   {
     title: "Recall with a gate",
-    body: "Candidates are filtered by tenancy, provenance, and placement before anything reaches the prompt. If no evidence survives the gate, SPM refuses instead of guessing.",
+    body: `Candidates are filtered by tenancy, provenance, and placement before anything reaches the prompt. If no evidence survives the gate, ${PRODUCT_NAME} refuses instead of guessing.`,
   },
   {
     title: "Compress without a generative model",
@@ -253,7 +299,7 @@ function HowSection() {
         </h2>
         <p className="mb-12 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Recall and provider forwarding are two explicitly separate stages. The provider never
-          decides what is remembered, ranked, or admitted — SPM does.
+          decides what is remembered, ranked, or admitted — {PRODUCT_NAME} does.
         </p>
       </Reveal>
       {/* Horizontal chain on desktop; vertical flow on mobile (the SVG's
@@ -289,7 +335,7 @@ function HowSection() {
       <div className="mt-14 grid gap-4 md:grid-cols-3">
         {HOW_CARDS.map((card, i) => (
           <Reveal key={card.title} delay={i * 100}>
-            <div className="group h-full rounded-2xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/40 hover:shadow-lg">
+            <div className="group h-full rounded-lg border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/40 hover:shadow-lg">
               <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
               <h3 className="mb-2 mt-4 text-lg font-semibold">{card.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{card.body}</p>
@@ -316,7 +362,7 @@ const ZERO_LLM_CARDS = [
   },
   {
     title: "Your provider bill stays yours",
-    body: "Your selected provider meters generative inference. SPM does not resell or mark up that inference; embedding and reranking remain part of the hosted memory service.",
+    body: `Your selected provider meters generative inference. ${PRODUCT_NAME} does not resell or mark up that inference; embedding and reranking remain part of the hosted memory service.`,
   },
 ] as const;
 
@@ -332,15 +378,15 @@ function ZeroLlmSection() {
             Memory without an inference bill.
           </h2>
           <p className="mb-12 max-w-2xl text-sm leading-relaxed text-[#a1a1aa]">
-            Most memory products add a generative call to remember. SPM doesn&rsquo;t — retrieval
-            uses dedicated embedding and reranking, while memory decisions and compression remain
-            code.
+            Most memory products add a generative call to remember. {PRODUCT_NAME} doesn&rsquo;t —
+            retrieval uses dedicated embedding and reranking, while memory decisions and
+            compression remain code.
           </p>
         </Reveal>
         <div className="grid gap-4 sm:grid-cols-2">
           {ZERO_LLM_CARDS.map((card, i) => (
             <Reveal key={card.title} delay={i * 90}>
-              <div className="h-full rounded-2xl border border-[#262626] bg-[#0a0a0a] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#525252]">
+              <div className="h-full rounded-lg border border-[#262626] bg-[#0a0a0a] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#525252]">
                 <h3 className="mb-2 font-semibold">{card.title}</h3>
                 <p className="text-sm leading-relaxed text-[#a1a1aa]">{card.body}</p>
               </div>
@@ -373,8 +419,8 @@ function IntegrationSection() {
           </h2>
           <p className="text-sm leading-relaxed text-[#a1a1aa]">
             Codex, Claude Code, or any OpenAI/Anthropic-compatible client keeps its own logic. Swap
-            the base URL and key — SPM handles recall, admission, compression, ingest, and the
-            request receipt behind a protocol-native API.
+            the base URL and key — {PRODUCT_NAME} handles recall, admission, compression, ingest,
+            and the request receipt behind a protocol-native API.
           </p>
           <ul className="mt-6 space-y-2 font-mono text-xs text-[#8a8a8a]">
             <li>· OpenAI Chat Completions &amp; Responses API</li>
@@ -384,7 +430,9 @@ function IntegrationSection() {
           </ul>
         </Reveal>
         <Reveal delay={140} className="min-w-0">
-          <CodeTabs />
+          <div className="lg:translate-y-8">
+            <CodeTabs />
+          </div>
         </Reveal>
       </div>
     </section>
@@ -430,7 +478,7 @@ function ArchitectureSection() {
         </Reveal>
       </div>
       <Reveal delay={200}>
-        <div className="mt-6 rounded-2xl border border-border bg-[#0a0a0a] px-8 py-6 text-center">
+        <div className="mt-6 rounded-lg border border-border bg-[#0a0a0a] px-8 py-6 text-center">
           <p className="text-lg font-medium text-[#fafafa]">
             The request path does not depend on console availability.
           </p>
@@ -456,7 +504,7 @@ function PlaneCard({
 }) {
   return (
     <div
-      className={`h-full rounded-2xl border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
+      className={`h-full rounded-lg border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
         dark
           ? "border-[#262626] bg-[#0a0a0a] text-[#fafafa]"
           : "border-border bg-card text-foreground"
@@ -491,7 +539,7 @@ function PlaneCard({
 const GOVERNANCE_CARDS = [
   {
     title: "UNKNOWN is an answer",
-    body: "The evidence gate fails closed. When nothing in memory supports the query, SPM says UNKNOWN with a gate reason — so your agent escalates instead of confabulating.",
+    body: `The evidence gate fails closed. When nothing in memory supports the query, ${PRODUCT_NAME} says UNKNOWN with a gate reason — so your agent escalates instead of confabulating.`,
   },
   {
     title: "Provenance has a ladder",
@@ -512,29 +560,29 @@ function GovernanceSection() {
     <section id="governance" className="border-y border-border bg-surface">
       <div className="mx-auto max-w-6xl px-6 py-24">
         <Reveal>
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
             Governance
           </p>
-          <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-            Memory you can audit, refuse, and prove gone.
-          </h2>
+          <div className="mt-12">
+            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl lg:whitespace-nowrap">
+              Memory you can audit, refuse, and prove gone.
+            </h2>
+            <p className="mt-6 max-w-3xl text-pretty leading-7 text-muted-foreground">
+              Most memory layers optimize for recall rate. {PRODUCT_NAME} optimizes for the moment
+              the right answer is silence — and gives you the receipt when data must disappear.
+            </p>
+          </div>
         </Reveal>
 
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <Reveal>
-            <p className="max-w-lg leading-relaxed text-muted-foreground">
-              Most memory layers optimize for recall rate. SPM optimizes for the moment the right
-              answer is silence — and gives you the receipt when data must disappear.
-            </p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {GOVERNANCE_CARDS.slice(0, 2).map((card, i) => (
-                <GovernanceCard key={card.title} card={card} delay={i * 100} />
-              ))}
-            </div>
-          </Reveal>
+        <div className="mt-16 grid gap-x-4 gap-y-8 lg:grid-cols-2 lg:items-end">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {GOVERNANCE_CARDS.slice(0, 2).map((card, i) => (
+              <GovernanceCard key={card.title} card={card} delay={i * 100} />
+            ))}
+          </div>
 
           <Reveal delay={150}>
-            <div className="space-y-3 rounded-2xl border border-border bg-background p-5">
+            <div className="space-y-3 rounded-lg border border-border bg-background p-5">
               <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-muted px-4 py-3 text-sm">
                 What&rsquo;s the maximum dosage of compound XJ-4 for a 40kg patient?
               </div>
@@ -584,7 +632,7 @@ function GovernanceCard({
 }) {
   return (
     <Reveal delay={delay} className={wide ? "" : "h-full"}>
-      <div className="h-full rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/40 hover:shadow-lg">
+      <div className="h-full rounded-lg border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/40 hover:shadow-lg">
         <h3 className="mb-2 font-semibold">{card.title}</h3>
         <p className="text-sm leading-relaxed text-muted-foreground">{card.body}</p>
       </div>
@@ -625,7 +673,7 @@ function ReliabilitySection() {
       <div className="grid gap-4 sm:grid-cols-2">
         {FAILURE_CARDS.map((card, i) => (
           <Reveal key={card.when} delay={i * 90}>
-            <div className="group h-full rounded-2xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/40 hover:shadow-lg">
+            <div className="group h-full rounded-lg border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/40 hover:shadow-lg">
               <h3 className="mb-2 font-mono text-sm font-semibold">{card.when}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{card.then}</p>
             </div>
@@ -645,15 +693,15 @@ function PricingSection() {
           Inference is yours. Memory is flat.
         </h2>
         <p className="mb-12 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Your models stay on your provider bill. SPM prices only the memory plane — no inference
-          markup, no automatic overage, no resale.
+          Your models stay on your provider bill. {PRODUCT_NAME} prices only the memory plane — no
+          inference markup, no automatic overage, no resale.
         </p>
       </Reveal>
       <div className="grid gap-4 md:grid-cols-4">
         {PLAN_CATALOG.map((tier, i) => (
           <Reveal key={tier.code} delay={i * 90}>
             <div
-              className={`flex h-full flex-col rounded-2xl border p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
+              className={`flex h-full flex-col rounded-lg border p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
                 tier.featured
                   ? "border-foreground bg-[#0a0a0a] text-[#fafafa]"
                   : "border-border bg-card"
@@ -700,20 +748,20 @@ function PricingSection() {
               </div>
               <ul className="mb-7 flex-1 space-y-2.5 text-sm">
                 {[
-                  tier.rateLimit,
-                  tier.monthlyWrites,
-                  tier.storedMemories,
-                  tier.providerChannels,
-                  tier.support,
-                ].map((f) => (
-                  <li key={f} className="flex gap-2.5">
+                  { id: "rate-limit", value: tier.rateLimit },
+                  { id: "monthly-writes", value: tier.monthlyWrites },
+                  { id: "stored-memories", value: tier.storedMemories },
+                  { id: "provider-channels", value: tier.providerChannels },
+                  { id: "support", value: tier.support },
+                ].map(({ id, value }) => (
+                  <li key={id} className="flex gap-2.5">
                     <span
                       className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${
                         tier.featured ? "bg-[#737373]" : "bg-foreground/50"
                       }`}
                     />
                     <span className={tier.featured ? "text-[#d4d4d4]" : "text-muted-foreground"}>
-                      {f}
+                      {value}
                     </span>
                   </li>
                 ))}
@@ -734,7 +782,7 @@ function PricingSection() {
       </div>
       <p className="mt-6 max-w-3xl font-mono text-[11px] leading-relaxed text-muted-foreground">
         No inference markup and no automatic overage. Provider usage is billed directly by your
-        provider; SPM plan allowances cover only the hosted memory service.
+        provider; {PRODUCT_NAME} plan allowances cover only the hosted memory service.
       </p>
     </section>
   );
@@ -763,15 +811,15 @@ function DeploySection() {
             Two doors in. Nothing to self-host.
           </h2>
           <p className="mb-12 max-w-2xl text-sm leading-relaxed text-[#a1a1aa]">
-            SPM is a hosted service. You integrate through the proxy or MCP — there is no appliance
-            to run, no cluster to babysit, and no fork of the memory plane drifting from its
-            guarantees.
+            {PRODUCT_NAME} is a hosted service. You integrate through the proxy or MCP — there is no
+            appliance to run, no cluster to babysit, and no fork of the memory plane drifting from
+            its guarantees.
           </p>
         </Reveal>
         <div className="grid gap-4 md:grid-cols-2">
           {ACCESS_CARDS.map((tier, i) => (
             <Reveal key={tier.name} delay={i * 100}>
-              <div className="h-full rounded-2xl border border-[#262626] bg-[#0a0a0a] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#525252]">
+              <div className="h-full rounded-lg border border-[#262626] bg-[#0a0a0a] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#525252]">
                 <div className="mb-4 flex items-center justify-between">
                   <h3 className="text-lg font-semibold">{tier.name}</h3>
                   <span className="font-mono text-xs text-[#737373]">0{i + 1}</span>
@@ -811,14 +859,14 @@ function UseCasesSection() {
     <section className="mx-auto max-w-6xl px-6 py-24">
       <Reveal>
         <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">Use cases</p>
-        <h2 className="mb-12 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
+        <h2 className="mb-12 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl lg:max-w-none lg:whitespace-nowrap">
           For teams that can&rsquo;t afford to make things up.
         </h2>
       </Reveal>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {USE_CASES.map((card, i) => (
           <Reveal key={card.title} delay={i * 90}>
-            <div className="h-full rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/40 hover:shadow-lg">
+            <div className="h-full rounded-lg border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/40 hover:shadow-lg">
               <h3 className="mb-1.5 font-semibold">{card.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{card.body}</p>
             </div>
@@ -870,65 +918,96 @@ function FinalCta() {
   );
 }
 
+function OfficialChannels() {
+  return (
+    <nav
+      aria-label="Official channels"
+      className="-ml-3 flex flex-wrap items-center justify-start gap-1"
+    >
+      {OFFICIAL_CHANNELS.map((channel) => (
+        <a
+          key={channel.label}
+          href={channel.href}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={channel.label}
+          title={channel.label}
+          className="group relative inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface focus-visible:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          <svg aria-hidden className="h-5 w-5 fill-current" viewBox="0 0 24 24">
+            <use href={`/social-icons.svg#${channel.icon}`} />
+          </svg>
+          <span
+            aria-hidden
+            className="pointer-events-none absolute bottom-full left-1/2 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded bg-foreground px-2 py-1 font-sans text-[10px] leading-none text-background opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+          >
+            {channel.label}
+          </span>
+        </a>
+      ))}
+    </nav>
+  );
+}
+
 function SiteFooter() {
   return (
     <footer className="border-t border-border bg-background">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 py-12 md:flex-row md:items-center">
-        <div>
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-24 lg:py-16">
+        <div className="flex h-full max-w-[30rem] flex-col">
           <a href="/" className="inline-flex items-center">
-            {/* Large enough that the "StellarPath Memory System" subtitle in
+            {/* Large enough that the "StellarPath Memory Operating System" subtitle in
                 the lockup stays legible (it is illegible below ~h-14). */}
-            <LogoLockup className="h-16" />
+            <LogoLockup className="h-14" />
           </a>
-          <p className="mt-2 font-mono text-xs text-muted-foreground">
-            StellarPath Memory · Provider Proxy · MCP
+          <p className="mt-7 max-w-[42ch] text-[0.9375rem] leading-7 tracking-[-0.012em] text-muted-foreground">
+            Long-term memory built to create value.
           </p>
+          <p className="mt-3 font-mono text-[0.6875rem] leading-5 uppercase tracking-[0.07em] text-muted-foreground">
+            {PRODUCT_RELEASE} · Provider Proxy · MCP
+          </p>
+          <div className="mt-auto max-w-[28rem] pt-7">
+            <p className="flex h-11 items-center text-[0.8125rem] leading-6 tracking-[-0.006em] text-muted-foreground">
+              SPM is a product of Veridical Tech, Inc., a Delaware C corporation.
+            </p>
+          </div>
         </div>
-        <nav
-          aria-label="Footer navigation"
-          className="flex flex-wrap gap-6 text-sm text-muted-foreground"
-        >
-          <a href="#how" className="transition-colors hover:text-foreground">
-            How it works
-          </a>
-          <a href="#architecture" className="transition-colors hover:text-foreground">
-            Architecture
-          </a>
-          <a href="#governance" className="transition-colors hover:text-foreground">
-            Governance
-          </a>
-          <a href="#bench" className="transition-colors hover:text-foreground">
-            Benchmarks
-          </a>
-          <a
-            href={DOCS_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="transition-colors hover:text-foreground"
+        <div className="lg:pt-2">
+          <nav
+            aria-label="Footer navigation"
+            className="grid grid-cols-2 gap-x-10 gap-y-10 sm:grid-cols-3 lg:gap-x-14"
           >
-            Docs
-          </a>
-          <a href={CONSOLE_URL} className="transition-colors hover:text-foreground">
-            Console
-          </a>
-          <a href={PRIVACY_URL} className="transition-colors hover:text-foreground">
-            Privacy
-          </a>
-          <a href={TERMS_URL} className="transition-colors hover:text-foreground">
-            Terms
-          </a>
-          <a href={DPA_URL} className="transition-colors hover:text-foreground">
-            DPA
-          </a>
-          <a href="mailto:contact@spmos.ai" className="transition-colors hover:text-foreground">
-            Contact
-          </a>
-        </nav>
+            {FOOTER_GROUPS.map((group) => (
+              <div key={group.label}>
+                <h2 className="font-mono text-[0.6875rem] leading-5 uppercase tracking-[0.16em] text-muted-foreground">
+                  {group.label}
+                </h2>
+                <ul className="mt-4 space-y-3">
+                  {group.links.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        {...("external" in link
+                          ? { target: "_blank", rel: "noreferrer" }
+                          : {})}
+                        className="text-[0.9375rem] leading-6 tracking-[-0.01em] text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+          <div className="mt-5">
+            <OfficialChannels />
+          </div>
+        </div>
       </div>
       <div className="border-t border-border">
-        <div className="mx-auto flex h-12 max-w-6xl items-center justify-between px-6 font-mono text-xs text-muted-foreground">
-          <span>© 2026 SPM · StellarPath Memory</span>
-          <span>memory with receipts</span>
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-center gap-2 px-6 py-5 font-mono text-[11px] leading-5 text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <span>© 2026 Veridical Tech, Inc. All rights reserved.</span>
+          <span>SPM · StellarPath Memory Operating System</span>
         </div>
       </div>
     </footer>

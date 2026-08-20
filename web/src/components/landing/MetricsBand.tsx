@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { PRODUCT_RELEASE } from "@/lib/product";
 
 /**
  * First-party headline metrics. Values track the 2026-08-14 scorecard
@@ -89,9 +90,10 @@ export function MetricsBand() {
   return (
     <section className="border-y border-border bg-surface/30">
       <div className="mx-auto max-w-6xl px-6 py-16">
-        <p className="mb-10 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          Measured, not marketed
-        </p>
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+          <p>Measured, not marketed</p>
+          <p>Current release · {PRODUCT_RELEASE}</p>
+        </div>
         <div
           ref={gridRef}
           className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-border md:grid-cols-4"

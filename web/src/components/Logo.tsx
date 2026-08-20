@@ -1,10 +1,10 @@
 import { cn } from "@/lib/utils";
 
 /**
- * SPM (StellarPath Memory) brand assets.
+ * SPM (StellarPath Memory Operating System) brand assets.
  *
- * Sources (alpha-processed from the delivered logo pack):
- *   public/orbit_light_upscaled.webp  — full lockup, dark artwork, for light surfaces
+ * Sources (from the delivered logo pack):
+ *   public/orbit-light-transparent.png — transparent full lockup for light surfaces
  *   public/orbit_dark_upscaled.webp   — full lockup, light artwork, for dark surfaces
  *   public/orbit-mark-light.webp      — orbit mark only, dark artwork
  *   public/orbit-mark-dark.webp       — orbit mark only, light artwork
@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 export function LogoMark({
   className,
-  title = "SPM — StellarPath Memory",
+  title = "SPM — StellarPath Memory Operating System",
   tone = "light",
 }: {
   className?: string;
@@ -39,7 +39,7 @@ export function Logo({
 }: {
   className?: string;
   tone?: "light" | "dark";
-  /** Stack the full "StellarPath Memory System" subtitle under the wordmark. */
+  /** Stack the full "StellarPath Memory Operating System" subtitle under the wordmark. */
   withSubtitle?: boolean;
 }) {
   return (
@@ -57,7 +57,7 @@ export function Logo({
           // Sized so the subtitle never outruns the SPM wordmark above it
           // (25 chars x 0.6em ≈ 82px at 5.5px, wordmark ≈ 85px wide).
           <span className="mt-px font-mono text-[5.5px] uppercase leading-none tracking-[0.02em] text-muted-foreground">
-            StellarPath Memory System
+            StellarPath Memory Operating System
           </span>
         )}
       </span>
@@ -65,7 +65,7 @@ export function Logo({
   );
 }
 
-/** Full delivered lockup: orbit + SPM + StellarPath Memory System subtitle. */
+/** Full delivered lockup: orbit + SPM + StellarPath Memory Operating System subtitle. */
 export function LogoLockup({
   className,
   tone = "light",
@@ -75,10 +75,10 @@ export function LogoLockup({
 }) {
   return (
     <img
-      src={tone === "light" ? "/orbit_light_upscaled.webp" : "/orbit_dark_upscaled.webp"}
-      alt="SPM — StellarPath Memory"
-      width={2919}
-      height={1282}
+      src={tone === "light" ? "/orbit-light-transparent.png" : "/orbit_dark_upscaled.webp"}
+      alt="SPM — StellarPath Memory Operating System"
+      width={480}
+      height={227}
       className={cn("w-auto shrink-0 object-contain object-left", className)}
     />
   );

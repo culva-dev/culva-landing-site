@@ -1,6 +1,6 @@
-# SPM Landing Site (spmos.ai)
+# SPM-Polaris Landing Site (spmos.ai)
 
-Standalone static build for the SPM marketing site. It reuses the console's
+Standalone static build for the SPM-Polaris product site under the StellarPath Memory Operating System brand. It reuses the console's
 React components read-only through the `@` alias (`web/src`), mirrored here
 for source provenance; no backend or console code is included.
 

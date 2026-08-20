@@ -16,7 +16,7 @@ const SNIPPETS: Record<string, { label: string; code: string }> = {
       "client.chat.completions.create(",
       '    model="deepseek-chat",   # any provider you wired up',
       "    messages=history,",
-      ")  # recall + compression + ingest happen inside SPM",
+      ")  # recall + compression + ingest happen inside SPM-Polaris",
     ].join("\n"),
   },
   anthropic: {
