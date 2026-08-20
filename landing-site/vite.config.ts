@@ -7,12 +7,14 @@ import { defineConfig } from "vite";
 
 // The landing (spmos.ai) is a standalone static build, isolated from the
 // console (web/ -> app.spmos.ai) and docs (docs-site/ -> docs.spmos.ai).
-// It reuses the console's React components read-only via the @ alias;
-// node_modules and public/ are symlinks into ../web.
+// It reuses the console's React components and public assets read-only via
+// explicit paths. Cloudflare builds from a clean checkout, so public assets
+// must not depend on the local-only landing-site/public symlink.
 const here = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  publicDir: path.resolve(here, "../web/public"),
   resolve: {
     alias: {
       "@": path.resolve(here, "../web/src"),
