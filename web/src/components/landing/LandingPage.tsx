@@ -932,13 +932,17 @@ function SiteFooter() {
           <p className="mt-3 font-mono text-[0.6875rem] leading-5 uppercase tracking-[0.07em] text-muted-foreground">
             {PRODUCT_RELEASE} · Provider Proxy · MCP
           </p>
+          <div className="mt-5 max-w-[44ch] space-y-2 text-[0.8125rem] leading-6 tracking-[-0.006em] text-muted-foreground">
+            <p>SPMOS.ai is the official website of the SPM product family.</p>
+            <p>SPM-Polaris is an SPM product—a provider proxy with governed long-term memory for AI agents.</p>
+          </div>
           <div className="mt-auto max-w-[28rem] pt-7">
             <p className="flex h-11 items-center text-[0.8125rem] leading-6 tracking-[-0.006em] text-muted-foreground">
               SPM is a product of Veridical Tech, Inc., a Delaware C corporation.
             </p>
           </div>
         </div>
-        <div className="lg:pt-2">
+        <div className="flex h-full flex-col lg:pt-6">
           <nav
             aria-label="Footer navigation"
             className="grid grid-cols-2 gap-x-10 gap-y-10 sm:grid-cols-3 lg:gap-x-14"
@@ -966,7 +970,7 @@ function SiteFooter() {
               </div>
             ))}
           </nav>
-          <div className="mt-5">
+          <div className="mt-5 lg:mt-auto lg:pt-7">
             <OfficialChannels />
           </div>
         </div>
