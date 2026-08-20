@@ -3,10 +3,12 @@ import { ArrowRight } from "lucide-react";
 import { LogoLockup } from "@/components/Logo";
 import { HeroTerminal } from "@/components/landing/HeroTerminal";
 import { CodeTabs } from "@/components/landing/CodeTabs";
+import { DeferredWorkspacePreview } from "@/components/landing/DeferredWorkspacePreview";
+import { LandingHeader } from "@/components/landing/LandingHeader";
 import { RequestChain } from "@/components/landing/RequestChain";
 import { Reveal } from "@/components/landing/Reveal";
 import { PAID_SKUS, PLAN_CATALOG } from "@/lib/billing/plan-catalog";
-import { PRODUCT_NAME, PRODUCT_RELEASE } from "@/lib/product";
+import { PRODUCT_NAME, PRODUCT_RELEASE, PRODUCT_VERSION, PUBLIC_BRAND_NAME } from "@/lib/product";
 
 const MetricsBand = lazy(() =>
   import("@/components/landing/MetricsBand").then((module) => ({ default: module.MetricsBand })),
@@ -18,12 +20,11 @@ const BenchmarkBars = lazy(() =>
 );
 
 const NAV = [
-  { id: "how", label: "How it works" },
+  { id: "workspace", label: "Product" },
   { id: "architecture", label: "Architecture" },
   { id: "governance", label: "Governance" },
   { id: "bench", label: "Benchmarks" },
   { id: "pricing", label: "Pricing" },
-  { id: "deploy", label: "Access" },
 ] as const;
 
 const DOCS_URL = "https://docs.spmos.ai";
@@ -77,45 +78,10 @@ const FOOTER_GROUPS = [
 export function LandingPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-          <a href="/" className="flex items-center gap-2">
-            <LogoLockup className="h-12" />
-          </a>
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center gap-8 text-sm text-muted-foreground md:flex"
-          >
-            {NAV.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className="transition-colors hover:text-foreground"
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href={DOCS_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="transition-colors hover:text-foreground"
-            >
-              Docs
-            </a>
-          </nav>
-          <div className="flex items-center gap-3">
-            <a
-              href={CONSOLE_URL}
-              className="rounded-full bg-foreground px-4 py-1.5 text-xs font-medium text-background transition-all hover:px-5"
-            >
-              Open console
-            </a>
-          </div>
-        </div>
-      </header>
+      <LandingHeader consoleUrl={CONSOLE_URL} docsUrl={DOCS_URL} navigation={NAV} />
       <main>
         <HeroSection />
+        <DeferredWorkspacePreview />
         <ProviderMarquee />
         <Suspense fallback={<div className="h-56 border-y border-border bg-surface/30" />}>
           <MetricsBand />
@@ -146,8 +112,8 @@ function HeroSection() {
         <Reveal>
           <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-2.5 py-1 backdrop-blur sm:gap-2 sm:px-3">
             <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-emerald-500" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground sm:text-[11px] sm:tracking-[0.18em]">
-              Current release · {PRODUCT_RELEASE}
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-muted-foreground sm:text-[11px] sm:tracking-[0.18em]">
+              {PUBLIC_BRAND_NAME} · Current release · {PRODUCT_VERSION}
             </span>
           </div>
         </Reveal>
@@ -156,7 +122,7 @@ function HeroSection() {
           <h1 className="mx-auto mt-7 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl md:text-6xl">
             A false memory is worse
             <br />
-            <span className="brand-gradient-text">than no memory.</span>
+            <span className="brand-gradient-text">than no memory</span>
           </h1>
         </Reveal>
 
@@ -296,7 +262,7 @@ function HowSection() {
           How it works
         </p>
         <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-          One request, six honest stages.
+          One request, six honest stages
         </h2>
         <p className="mb-12 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Recall and provider forwarding are two explicitly separate stages. The provider never
@@ -376,7 +342,7 @@ function ZeroLlmSection() {
             Zero-LLM memory
           </p>
           <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-            Memory without an inference bill.
+            Memory without an inference bill
           </h2>
           <p className="mb-12 max-w-2xl text-sm leading-relaxed text-[#a1a1aa]">
             Most memory products add a generative call to remember. {PRODUCT_NAME} doesn&rsquo;t —
@@ -416,7 +382,7 @@ function IntegrationSection() {
             Integration
           </p>
           <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
-            Two lines change. The agent stays dumb about memory.
+            Two lines change. The agent stays dumb about memory
           </h2>
           <p className="text-sm leading-relaxed text-[#a1a1aa]">
             Codex, Claude Code, or any OpenAI/Anthropic-compatible client keeps its own logic. Swap
@@ -463,7 +429,7 @@ function ArchitectureSection() {
           Architecture
         </p>
         <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-          Two planes. One blast-radius boundary.
+          Two planes. One blast-radius boundary
         </h2>
         <p className="mb-12 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           The console and the request path share nothing critical. Account work — keys, billing,
@@ -566,7 +532,7 @@ function GovernanceSection() {
           </p>
           <div className="mt-12">
             <h2 className="text-3xl font-semibold tracking-tight md:text-4xl lg:whitespace-nowrap">
-              Memory you can audit, refuse, and prove gone.
+              Memory you can audit, refuse, and prove gone
             </h2>
             <p className="mt-6 max-w-3xl text-pretty leading-7 text-muted-foreground">
               Most memory layers optimize for recall rate. {PRODUCT_NAME} optimizes for the moment
@@ -668,16 +634,16 @@ function ReliabilitySection() {
           Failure behavior
         </p>
         <h2 className="mb-12 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-          Designed for the day something breaks.
+          Designed for the day something breaks
         </h2>
       </Reveal>
       <div className="grid gap-4 sm:grid-cols-2">
         {FAILURE_CARDS.map((card, i) => (
           <Reveal key={card.when} delay={i * 90}>
-            <div className="group h-full rounded-lg border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/40 hover:shadow-lg">
+            <article className="group h-full rounded-lg border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/40 hover:shadow-lg">
               <h3 className="mb-2 font-mono text-sm font-semibold">{card.when}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{card.then}</p>
-            </div>
+            </article>
           </Reveal>
         ))}
       </div>
@@ -691,7 +657,7 @@ function PricingSection() {
       <Reveal>
         <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">Pricing</p>
         <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-          Inference is yours. Memory is flat.
+          Inference is yours. Memory is flat
         </h2>
         <p className="mb-12 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Your models stay on your provider bill. {PRODUCT_NAME} prices only the memory plane — no
@@ -809,7 +775,7 @@ function DeploySection() {
         <Reveal>
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#8a8a8a]">Access</p>
           <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-            Two doors in. Nothing to self-host.
+            Two doors in. Nothing to self-host
           </h2>
           <p className="mb-12 max-w-2xl text-sm leading-relaxed text-[#a1a1aa]">
             {PRODUCT_NAME} is a hosted service. You integrate through the proxy or MCP — there is no
@@ -861,7 +827,7 @@ function UseCasesSection() {
       <Reveal>
         <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">Use cases</p>
         <h2 className="mb-12 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl lg:max-w-none lg:whitespace-nowrap">
-          For teams that can&rsquo;t afford to make things up.
+          For teams that can&rsquo;t afford to make things up
         </h2>
       </Reveal>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -892,7 +858,7 @@ function FinalCta() {
       <div className="relative mx-auto max-w-4xl px-6 py-24 text-center text-[#fafafa]">
         <Reveal>
           <h2 className="mb-5 text-3xl font-semibold tracking-tight md:text-5xl">
-            Give your agents a memory that knows its limits.
+            Give your agents a memory that knows its limits
           </h2>
           <p className="mx-auto mb-8 max-w-xl text-[#a1a1aa]">
             Keep your provider. Keep your agent framework. Add the layer that remembers carefully
@@ -1008,7 +974,7 @@ function SiteFooter() {
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-center gap-2 px-6 py-5 font-mono text-[11px] leading-5 text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 Veridical Tech, Inc. All rights reserved.</span>
-          <span>SPM · StellarPath Memory Operating System</span>
+          <span>{PUBLIC_BRAND_NAME} · SPM · StellarPath Memory Operating System</span>
         </div>
       </div>
     </footer>

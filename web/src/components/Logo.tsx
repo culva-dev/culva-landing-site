@@ -42,15 +42,20 @@ export function Logo({
   className,
   tone = "light",
   withSubtitle = false,
+  size = "default",
 }: {
   className?: string;
   tone?: "light" | "dark";
   /** Stack the full "StellarPath Memory Operating System" subtitle under the wordmark. */
   withSubtitle?: boolean;
+  /** Match the roomier lockup used in the production workspace sidebar. */
+  size?: "default" | "workspace";
 }) {
+  const workspace = size === "workspace";
+
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark className="h-7 w-7" tone={tone} />
+    <span className={cn("inline-flex items-center", workspace ? "gap-2" : "gap-2.5", className)}>
+      <LogoMark className={workspace ? "h-11 w-11" : "h-7 w-7"} tone={tone} />
       <span className="flex flex-col justify-center">
         <img
           src={
@@ -61,12 +66,17 @@ export function Logo({
           alt="SPM"
           width={1522}
           height={360}
-          className="h-5 w-auto object-contain"
+          className={cn("w-auto object-contain", workspace ? "h-6" : "h-5")}
         />
         {withSubtitle && (
           // Sized so the subtitle never outruns the SPM wordmark above it
           // (25 chars x 0.6em ≈ 82px at 5.5px, wordmark ≈ 85px wide).
-          <span className="mt-px font-mono text-[5.5px] uppercase leading-none tracking-[0.02em] text-muted-foreground">
+          <span
+            className={cn(
+              "mt-px font-mono uppercase leading-none text-muted-foreground",
+              workspace ? "text-[5.75px] tracking-[0.035em]" : "text-[5.5px] tracking-[0.02em]",
+            )}
+          >
             StellarPath Memory Operating System
           </span>
         )}

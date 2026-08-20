@@ -76,7 +76,7 @@ export function BenchmarkBars() {
       <div className="mx-auto max-w-6xl px-6 py-24">
         <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">Scorecard</p>
         <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl lg:whitespace-nowrap">
-          Numbers we can defend, footnotes included.
+          Numbers we can defend, footnotes included
         </h2>
         <p className="mb-12 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Current release: {PRODUCT_RELEASE}. Figures below retain their original evidence dates and
