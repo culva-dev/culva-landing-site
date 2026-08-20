@@ -1,5 +1,7 @@
 import { cn } from "@/lib/utils";
 
+const BRAND_ASSET_REVISION = "20260820.1";
+
 /**
  * SPM (StellarPath Memory Operating System) brand assets.
  *
@@ -22,7 +24,11 @@ export function LogoMark({
 }) {
   return (
     <img
-      src={tone === "light" ? "/orbit-mark-light.webp" : "/orbit-mark-dark.webp"}
+      src={
+        tone === "light"
+          ? `/orbit-mark-light.webp?v=${BRAND_ASSET_REVISION}`
+          : `/orbit-mark-dark.webp?v=${BRAND_ASSET_REVISION}`
+      }
       alt={title}
       width={1238}
       height={1238}
@@ -47,7 +53,11 @@ export function Logo({
       <LogoMark className="h-7 w-7" tone={tone} />
       <span className="flex flex-col justify-center">
         <img
-          src={tone === "light" ? "/orbit-wordmark-light.webp" : "/orbit-wordmark-dark.webp"}
+          src={
+            tone === "light"
+              ? `/orbit-wordmark-light.webp?v=${BRAND_ASSET_REVISION}`
+              : `/orbit-wordmark-dark.webp?v=${BRAND_ASSET_REVISION}`
+          }
           alt="SPM"
           width={1522}
           height={360}
@@ -75,7 +85,11 @@ export function LogoLockup({
 }) {
   return (
     <img
-      src={tone === "light" ? "/orbit-light-transparent.png" : "/orbit_dark_upscaled.webp"}
+      src={
+        tone === "light"
+          ? `/orbit-light-transparent.png?v=${BRAND_ASSET_REVISION}`
+          : `/orbit_dark_upscaled.webp?v=${BRAND_ASSET_REVISION}`
+      }
       alt="SPM — StellarPath Memory Operating System"
       width={480}
       height={227}

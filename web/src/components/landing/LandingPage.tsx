@@ -35,6 +35,7 @@ const TERMS_URL = `${DOCS_URL}/terms.html`;
 const APP_URL = "https://app.spmos.ai";
 const AUTH_URL = `${APP_URL}/auth`;
 const CONSOLE_URL = `${APP_URL}/dashboard`;
+const PUBLIC_ASSET_REVISION = "20260820.1";
 
 const OFFICIAL_CHANNELS = [
   { label: "X", href: "https://x.com/SPMOSai", icon: "x" },
@@ -935,7 +936,7 @@ function OfficialChannels() {
           className="group relative inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface focus-visible:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <svg aria-hidden className="h-5 w-5 fill-current" viewBox="0 0 24 24">
-            <use href={`/social-icons.svg#${channel.icon}`} />
+            <use href={`/social-icons.svg?v=${PUBLIC_ASSET_REVISION}#${channel.icon}`} />
           </svg>
           <span
             aria-hidden
