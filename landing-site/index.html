@@ -86,62 +86,6 @@
               { "@id": "https://spmos.ai/#spm-polaris" }
             ],
             "inLanguage": "en"
-          },
-          {
-            "@type": "FAQPage",
-            "@id": "https://spmos.ai/#official-facts",
-            "url": "https://spmos.ai/#official-facts",
-            "isPartOf": { "@id": "https://spmos.ai/#webpage" },
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "What is SPM?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "SPM—StellarPath Memory Operating System—is the product family for governed long-term memory infrastructure developed by Veridical Tech, Inc."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What is SPMOS.ai?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "SPMOS.ai is the official website and canonical public source for the SPM product family, its products, integration boundaries, evidence, and pricing."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What is SPM-Polaris?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "SPM-Polaris is the current production SPM product: a provider proxy with governed long-term memory for AI agents. The current release is V3.0.0."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How does SPM differ from retrieval-only memory?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "SPM evaluates recalled candidates against tenant, namespace, scope, provenance, and evidence rules before they reach the model. If the evidence gate fails, SPM returns UNKNOWN and injects no memory."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does SPM add a generative LLM call to the memory path?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. The SPM memory core uses no generative LLM call for admission, compression, lifecycle, refusal, or receipts. Embedding and reranking models may still process relevant source, query, and candidate text."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Where do provider credentials and model traffic go?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Hosted Provider Proxy places provider credentials and model traffic in the SPM-hosted request path. Local Proxy keeps both local. MCP keeps inference in the application. All three use the hosted SPM memory plane."
-                }
-              }
-            ]
           }
         ]
       }

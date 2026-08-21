@@ -68,6 +68,7 @@ Local Proxy is open source. It is a local credential and forwarding boundary, no
 ## Canonical verification sources
 
 - Official website: https://spmos.ai/
+- Official definitions: https://docs.spmos.ai/official-definitions.html
 - Documentation overview: https://docs.spmos.ai/
 - Integration comparison: https://docs.spmos.ai/integrations
 - Local Proxy: https://docs.spmos.ai/local-proxy
