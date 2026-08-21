@@ -6,6 +6,7 @@ import { CodeTabs } from "@/components/landing/CodeTabs";
 import { DeferredWorkspacePreview } from "@/components/landing/DeferredWorkspacePreview";
 import { IntegrationPaths } from "@/components/landing/IntegrationPaths";
 import { LandingHeader } from "@/components/landing/LandingHeader";
+import { OfficialFacts } from "@/components/landing/OfficialFacts";
 import { Reveal } from "@/components/landing/Reveal";
 import { PAID_SKUS, PLAN_CATALOG } from "@/lib/billing/plan-catalog";
 import { PRODUCT_NAME, PRODUCT_RELEASE, PRODUCT_VERSION, PUBLIC_BRAND_NAME } from "@/lib/product";
@@ -101,6 +102,7 @@ export function LandingPage() {
         <ReliabilitySection />
         <PricingSection />
         <UseCasesSection />
+        <OfficialFacts />
         <FinalCta />
       </main>
       <SiteFooter />

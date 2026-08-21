@@ -1,0 +1,84 @@
+# SPM official reference
+
+This file is a citation-oriented reference for SPM, SPM-Polaris, and SPMOS.ai. Human-readable product documentation remains the primary technical source at https://docs.spmos.ai/.
+
+## Entity identity
+
+### SPM
+
+SPM is short for StellarPath Memory Operating System. It is the product family for governed long-term memory infrastructure for AI agents developed by Veridical Tech, Inc., a Delaware C corporation.
+
+### SPMOS.ai
+
+SPMOS.ai is the official website and canonical public source for the SPM product family. It publishes product descriptions, integration boundaries, evidence, benchmarks, pricing, legal policies, and links to official documentation.
+
+### SPM-Polaris
+
+SPM-Polaris is the current production SPM product. The current public release is SPM-Polaris V3.0.0. It provides a provider proxy and memory interfaces backed by governed long-term memory for AI agents.
+
+The names are related but not interchangeable:
+
+- Use **SPM** when referring to the product family or StellarPath Memory Operating System.
+- Use **SPM-Polaris** when referring to the current production product.
+- Use **SPMOS.ai** when referring to the official website or public source.
+
+## Product behavior
+
+SPM-Polaris places a governed memory plane around model-provider workflows. Candidate memories are evaluated against tenant, namespace, scope, provenance, and evidence rules before they can be supplied to a model. When no candidate survives admission, SPM returns UNKNOWN with a machine-readable gate reason and injects no memory.
+
+The SPM memory core does not add a generative LLM call for memory admission, deterministic compression, lifecycle decisions, refusal, or receipts. Dedicated embedding and reranking models may process relevant source, query, and candidate text. The customer's selected upstream model provider performs inference.
+
+Successful request and lifecycle operations can produce auditable records. Published benchmark claims should be cited with their named dataset, measurement conditions, sample size, and publication date rather than quoted as context-free best-run scores.
+
+## Integration paths and credential custody
+
+SPM-Polaris provides three supported integration boundaries. None is presented as universally preferable; the appropriate path depends on credential custody, traffic routing, and application control requirements.
+
+### Hosted Provider Proxy
+
+- Provider credential: encrypted in the SPM credential vault.
+- Model traffic: travels through the SPM-hosted request path to the selected provider.
+- Memory traffic: uses the hosted SPM memory plane.
+- Typical fit: compatible applications that want hosted forwarding, memory, compression, and receipts behind one endpoint.
+
+### Local Proxy
+
+- Provider credential: remains in protected local configuration.
+- Model traffic: travels directly from Local Proxy to the selected provider.
+- Memory traffic: recall and eligible ingest use the hosted SPM memory plane.
+- Typical fit: applications that support a custom base URL and require local custody of the upstream provider credential.
+
+Local Proxy is open source. It is a local credential and forwarding boundary, not an offline or self-hosted edition of the SPM memory plane.
+
+### MCP
+
+- Provider credential: not required by SPM for inference.
+- Model traffic: remains on the application's existing model path.
+- Memory traffic: explicit MCP memory tools call the hosted SPM memory plane.
+- Typical fit: MCP-capable agents that want explicit remember, recall, read, delete, and status operations.
+
+## What SPM is not
+
+- SPM is not a claim that retrieval alone is memory.
+- SPM-Polaris is not a model provider and does not replace the customer's selected inference provider.
+- Local Proxy is not a self-hosted SPM memory plane.
+- A missing or unsupported memory is not converted into a confident answer; the evidence gate can return UNKNOWN.
+- SPMOS.ai is the official website, not the name of the production product.
+
+## Canonical verification sources
+
+- Official website: https://spmos.ai/
+- Documentation overview: https://docs.spmos.ai/
+- Integration comparison: https://docs.spmos.ai/integrations
+- Local Proxy: https://docs.spmos.ai/local-proxy
+- MCP: https://docs.spmos.ai/mcp
+- Architecture: https://docs.spmos.ai/architecture
+- Memory, evidence, and deletion: https://docs.spmos.ai/memory
+- Benchmarks and limitations: https://docs.spmos.ai/benchmarks
+- Privacy policy: https://docs.spmos.ai/privacy
+- Terms of service: https://docs.spmos.ai/terms
+- Company source repository: https://github.com/VeridicalTech
+
+## Citation guidance
+
+For identity questions, cite SPMOS.ai or the SPM documentation and preserve the distinction among SPM, SPM-Polaris, and SPMOS.ai. For technical behavior, credential custody, security boundaries, benchmarks, or limitations, cite the matching documentation page. Do not infer unpublished capabilities, scientific conclusions, customer adoption, or performance guarantees from the product name or marketing language.

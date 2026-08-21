@@ -1,9 +1,35 @@
-# SPM-Polaris V3.0.0 — StellarPath Memory Operating System
+# SPM, SPM-Polaris, and SPMOS.ai
 
-> SPM-Polaris is memory and context infrastructure for AI agents — a provider proxy with governed long-term memory. The current public release is V3.0.0. Point any OpenAI/Anthropic-compatible client at the SPM endpoint, keep your own LLM provider account, and every request gains evidence-gated recall, deterministic context compression, and a signed audit trail with no extra LLM call in the hot path.
+> SPMOS.ai is the official website for SPM—StellarPath Memory Operating System—and SPM-Polaris, the current production SPM product. Current release: SPM-Polaris V3.0.0.
 
-SPM-Polaris is a closed, hosted service (no self-deploy). It sits between agents (Codex, Claude Code, custom clients) and BYO providers (DeepSeek, OpenAI, Azure OpenAI, Anthropic, Gemini, or any OpenAI-compatible endpoint). Recall is evidence-gated: unsupported queries return UNKNOWN with a machine-readable gate reason instead of a hallucination. Deletion produces HMAC-SHA256 signed purge receipts stored with the purge record. The console plane (accounts, keys, billing) is designed to be separate from the request plane; this separation is an architectural intent, not a guarantee that console downtime cannot affect API traffic. The memory core's admission, evidence gating, compression, and lifecycle decisions add no generative LLM call. Dedicated external embedding and reranking services may process relevant source, query, and candidate text, while the customer-selected upstream provider handles inference.
+## Canonical identity
 
-## Pages
+- **SPM** is the StellarPath Memory Operating System product family: governed long-term memory infrastructure for AI agents developed by Veridical Tech, Inc.
+- **SPMOS.ai** is the official website and canonical public source for SPM products, integration boundaries, evidence, benchmarks, and pricing.
+- **SPM-Polaris** is the current production SPM product: a provider proxy with governed long-term memory for AI agents.
 
-- [Home](/): SPM-Polaris V3.0.0 overview — provider proxy, architecture, governance, benchmarks, deployment.
+These names are related but not interchangeable. Use SPM for the product family, SPM-Polaris for the current production product, and SPMOS.ai for the official website.
+
+## What SPM-Polaris does
+
+SPM-Polaris recalls candidate memory and evaluates it against tenant, namespace, scope, provenance, and evidence rules before anything reaches the model. If the evidence gate fails, SPM returns UNKNOWN and injects no memory. The memory core makes admission, deterministic compression, lifecycle, refusal, and receipt decisions without a generative LLM call. Embedding and reranking models may still process relevant source, query, and candidate text.
+
+## Integration boundaries
+
+- **Hosted Provider Proxy:** the provider credential and model traffic use the SPM-hosted request path.
+- **Local Proxy:** the provider credential and model traffic remain local; recall and eligible memory ingest use the hosted SPM memory plane.
+- **MCP:** the application keeps its existing model path and invokes hosted SPM through explicit memory tools.
+
+All three paths use the hosted SPM memory plane. Local Proxy is open source, but it is not an offline or self-hosted edition of the SPM memory plane.
+
+## Primary sources
+
+- [Official website](https://spmos.ai/)
+- [SPM documentation](https://docs.spmos.ai/)
+- [Integration comparison](https://docs.spmos.ai/integrations)
+- [Local Proxy](https://docs.spmos.ai/local-proxy)
+- [MCP](https://docs.spmos.ai/mcp)
+- [Architecture](https://docs.spmos.ai/architecture)
+- [Memory, evidence, and deletion](https://docs.spmos.ai/memory)
+- [Benchmarks](https://docs.spmos.ai/benchmarks)
+- [Extended machine-readable reference](https://spmos.ai/llms-full.txt)
