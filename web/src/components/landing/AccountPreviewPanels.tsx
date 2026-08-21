@@ -52,7 +52,9 @@ function BillingPanel() {
               <div>
                 <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-[#7d7d7d]">Current plan</p>
                 <p className="mt-1 text-lg font-semibold tracking-[-0.03em]">Starter</p>
-                <p className="mt-1 text-[9px] text-[#777777]">Hosted memory · Provider proxy · MCP</p>
+                <p className="mt-1 text-[9px] text-[#777777]">
+                  Hosted memory · Hosted Proxy · Local Proxy · MCP
+                </p>
               </div>
               <div className="inline-flex rounded-md border border-[#dedede] bg-white p-1" aria-label="Billing cycle preview">
                 {(["monthly", "annual"] as const).map((option) => (

@@ -2,6 +2,22 @@
 @source "../src";
 @import "tw-animate-css";
 
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/geist-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+
 @custom-variant dark (&:is(.dark, .dark *));
 
 /*
@@ -320,6 +336,27 @@
   animation: float-y 7s ease-in-out infinite;
 }
 
+/* Low-frequency signal used by the integration process rows. */
+@keyframes integration-flow-signal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -50%, 0);
+  }
+  18% {
+    opacity: 0.8;
+  }
+  72% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(1.75rem, -50%, 0);
+  }
+}
+.integration-flow-signal {
+  animation: integration-flow-signal 3.8s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
@@ -331,7 +368,8 @@
   .animate-marquee-x,
   .animate-pulse-dot,
   .animate-float-y,
-  .animate-orbit-spin {
+  .animate-orbit-spin,
+  .integration-flow-signal {
     animation: none;
   }
 }

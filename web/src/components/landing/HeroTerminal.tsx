@@ -184,7 +184,7 @@ export function HeroTerminal() {
         </pre>
         {showResponse && (
           <pre className="mt-4 animate-fade-in whitespace-pre-wrap text-[#a3a3a3]">
-            <span className="text-[#737373]">← {scene.status} OK</span>
+            <span className="text-[#8a8a8a]">← {scene.status} OK</span>
             {"\n"}
             {scene.response.split("\n").map((line, i) => (
               <span

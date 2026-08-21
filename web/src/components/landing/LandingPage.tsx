@@ -4,8 +4,8 @@ import { LogoLockup } from "@/components/Logo";
 import { HeroTerminal } from "@/components/landing/HeroTerminal";
 import { CodeTabs } from "@/components/landing/CodeTabs";
 import { DeferredWorkspacePreview } from "@/components/landing/DeferredWorkspacePreview";
+import { IntegrationPaths } from "@/components/landing/IntegrationPaths";
 import { LandingHeader } from "@/components/landing/LandingHeader";
-import { RequestChain } from "@/components/landing/RequestChain";
 import { Reveal } from "@/components/landing/Reveal";
 import { PAID_SKUS, PLAN_CATALOG } from "@/lib/billing/plan-catalog";
 import { PRODUCT_NAME, PRODUCT_RELEASE, PRODUCT_VERSION, PUBLIC_BRAND_NAME } from "@/lib/product";
@@ -60,7 +60,11 @@ const FOOTER_GROUPS = [
   {
     label: "Resources",
     links: [
-      { label: "Access", href: "#deploy" },
+      {
+        label: "Local Proxy",
+        href: "https://docs.spmos.ai/local-proxy.html",
+        external: true,
+      },
       { label: "Docs", href: DOCS_URL, external: true },
       { label: "Console", href: CONSOLE_URL },
       { label: "Contact", href: "mailto:contact@spmos.ai" },
@@ -95,7 +99,6 @@ export function LandingPage() {
           <BenchmarkBars />
         </Suspense>
         <ReliabilitySection />
-        <DeploySection />
         <PricingSection />
         <UseCasesSection />
         <FinalCta />
@@ -109,7 +112,7 @@ function HeroSection() {
   return (
     <section className="relative overflow-hidden">
       <div className="relative mx-auto max-w-4xl px-6 pb-20 pt-24 text-center">
-        <Reveal>
+        <Reveal eager>
           <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-2.5 py-1 backdrop-blur sm:gap-2 sm:px-3">
             <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-emerald-500" />
             <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-muted-foreground sm:text-[11px] sm:tracking-[0.18em]">
@@ -118,7 +121,7 @@ function HeroSection() {
           </div>
         </Reveal>
 
-        <Reveal delay={90}>
+        <Reveal eager delay={90}>
           <h1 className="mx-auto mt-7 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl md:text-6xl">
             A false memory is worse
             <br />
@@ -126,23 +129,20 @@ function HeroSection() {
           </h1>
         </Reveal>
 
-        <Reveal delay={180}>
+        <Reveal eager delay={180}>
           <div className="mx-auto mt-7">
             <p className="mx-auto max-w-3xl text-balance text-lg font-medium leading-8 tracking-[-0.015em] text-foreground/80 md:text-xl">
               External memory should stand behind what it returns — not hide behind the LLM.
             </p>
             <p className="mx-auto mt-4 max-w-[72ch] text-pretty text-base leading-7 tracking-[-0.008em] text-muted-foreground">
-              {PRODUCT_NAME} is a provider proxy with governed long-term memory: point your agents at{" "}
-              <code className="whitespace-nowrap rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">
-                api.spmos.ai
-              </code>
-              , and every request gains evidence-gated recall, deterministic compression, and a
-              signed audit trail — without one extra LLM call in the hot path.
+              {PRODUCT_NAME} is governed long-term memory for AI agents. Connect through the Hosted
+              Provider Proxy, Local Proxy, or MCP for evidence-gated recall and deterministic
+              compression — without one extra LLM call in the hot path.
             </p>
           </div>
         </Reveal>
 
-        <Reveal delay={270}>
+        <Reveal eager delay={270}>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
               href={AUTH_URL}
@@ -160,11 +160,11 @@ function HeroSection() {
           </div>
         </Reveal>
 
-        <Reveal delay={360} className="relative mx-auto mt-16 max-w-3xl">
+        <Reveal eager delay={360} className="relative mx-auto mt-16 max-w-3xl">
           <HeroTerminal />
         </Reveal>
 
-        <Reveal delay={450}>
+        <Reveal eager delay={450}>
           <div className="mx-auto mt-14 max-w-4xl">
             <p className="text-base font-medium leading-7 tracking-[-0.01em] text-foreground/70">
               Architecture and technology make SPM possible.
@@ -207,7 +207,7 @@ function ProviderMarquee() {
   return (
     <section className="overflow-hidden border-y border-[#1a1a1a] bg-[#0a0a0a] py-10 text-[#fafafa]">
       <p className="mb-6 text-center font-mono text-[11px] uppercase tracking-[0.22em] text-[#8a8a8a]">
-        Bring your own provider — we never meter your inference
+        Bring your own provider — no inference markup
       </p>
       <div className="relative">
         {/* Two identical halves; each ends with pr-14 so the -50% loop point
@@ -239,21 +239,6 @@ function ProviderMarquee() {
   );
 }
 
-const HOW_CARDS = [
-  {
-    title: "Recall with a gate",
-    body: `Candidates are filtered by tenancy, provenance, and placement before anything reaches the prompt. If no evidence survives the gate, ${PRODUCT_NAME} refuses instead of guessing.`,
-  },
-  {
-    title: "Compress without a generative model",
-    body: "Context construction is deterministic code, not another generative LLM call. Retrieved memory is folded into the prompt at zero added inference cost — measured at 99.507% context reduction.",
-  },
-  {
-    title: "Ingest without blocking",
-    body: "After the response streams back, an outbox job extracts memory asynchronously: idempotent, retried, dead-lettered, tenant-isolated. A slow ingest never breaks a live request.",
-  },
-] as const;
-
 function HowSection() {
   return (
     <section id="how" className="mx-auto max-w-6xl px-6 py-24">
@@ -261,55 +246,16 @@ function HowSection() {
         <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">
           How it works
         </p>
-        <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-          One request, six honest stages
+        <h2 className="mb-4 max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">
+          Three paths. One governed memory plane
         </h2>
-        <p className="mb-12 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Recall and provider forwarding are two explicitly separate stages. The provider never
-          decides what is remembered, ranked, or admitted — {PRODUCT_NAME} does.
+        <p className="mb-12 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          Hosted Provider Proxy, Local Proxy, and MCP use the same governed memory system. They
+          differ in where model traffic flows, who holds the provider credential, and how memory
+          is invoked.
         </p>
       </Reveal>
-      {/* Horizontal chain on desktop; vertical flow on mobile (the SVG's
-          min width would otherwise clip the frame). */}
-      <Reveal delay={120}>
-        <div className="hidden md:block">
-          <RequestChain />
-        </div>
-        <ol className="space-y-0 md:hidden">
-          {[
-            ["Client", "Codex · Claude Code"],
-            ["Edge", "TLS · WAF · stream"],
-            ["Gateway", "auth · tenant · quota"],
-            ["Memory", "recall · gate · compress"],
-            ["Provider", "your BYO endpoint"],
-            ["Receipt", "usage · audit · ingest"],
-          ].map(([title, sub], i, arr) => (
-            <li key={title} className="relative flex gap-4 pb-6">
-              <div className="flex flex-col items-center">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-border font-mono text-[11px] text-muted-foreground">
-                  {i + 1}
-                </span>
-                {i < arr.length - 1 && <span className="w-px flex-1 bg-border" />}
-              </div>
-              <div className="pt-0.5">
-                <p className="text-sm font-semibold">{title}</p>
-                <p className="font-mono text-xs text-muted-foreground">{sub}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Reveal>
-      <div className="mt-14 grid gap-4 md:grid-cols-3">
-        {HOW_CARDS.map((card, i) => (
-          <Reveal key={card.title} delay={i * 100}>
-            <div className="group h-full rounded-lg border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/40 hover:shadow-lg">
-              <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
-              <h3 className="mb-2 mt-4 text-lg font-semibold">{card.title}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{card.body}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+      <IntegrationPaths />
     </section>
   );
 }
@@ -325,7 +271,7 @@ const ZERO_LLM_CARDS = [
   },
   {
     title: "8.4× leaner than replaying history",
-    body: "Measured against full-context replay on the LoCoMo arm: 20.2k reader tokens per query instead of the whole conversation, every time.",
+    body: "Measured against full-context replay on the LoCoMo arm: 20.2k reader tokens per query in the evaluated run.",
   },
   {
     title: "Your provider bill stays yours",
@@ -342,10 +288,10 @@ function ZeroLlmSection() {
             Zero-LLM memory
           </p>
           <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-            Memory without an inference bill
+            Memory without inference markup
           </h2>
           <p className="mb-12 max-w-2xl text-sm leading-relaxed text-[#a1a1aa]">
-            Most memory products add a generative call to remember. {PRODUCT_NAME} doesn&rsquo;t —
+            {PRODUCT_NAME} does not add a generative call to remember —
             retrieval uses dedicated embedding and reranking, while memory decisions and
             compression remain code.
           </p>
@@ -379,21 +325,21 @@ function IntegrationSection() {
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 px-6 py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <Reveal className="min-w-0">
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#8a8a8a]">
-            Integration
+            Hosted proxy example
           </p>
           <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
             Two lines change. The agent stays dumb about memory
           </h2>
           <p className="text-sm leading-relaxed text-[#a1a1aa]">
-            Codex, Claude Code, or any OpenAI/Anthropic-compatible client keeps its own logic. Swap
-            the base URL and key — {PRODUCT_NAME} handles recall, admission, compression, ingest,
-            and the request receipt behind a protocol-native API.
+            This example uses the Hosted Provider Proxy boundary. Codex, Claude Code, or any
+            OpenAI/Anthropic-compatible client keeps its own logic while {PRODUCT_NAME} handles
+            recall, admission, compression, ingest, and the request receipt.
           </p>
           <ul className="mt-6 space-y-2 font-mono text-xs text-[#8a8a8a]">
             <li>· OpenAI Chat Completions &amp; Responses API</li>
             <li>· Anthropic Messages</li>
-            <li>· MCP server for agent tooling</li>
-            <li>· Streaming passthrough, receipts attached</li>
+            <li>· Streaming passthrough</li>
+            <li>· Signed request receipts attached</li>
           </ul>
         </Reveal>
         <Reveal delay={140} className="min-w-0">
@@ -409,7 +355,7 @@ function IntegrationSection() {
 const CONTROL_PLANE = [
   "Accounts, sessions, organizations",
   "Tenants and memory namespaces",
-  "API keys and vaulted provider credentials",
+  "SPM API keys and hosted-proxy provider credentials",
   "Subscription, billing, usage metadata",
 ] as const;
 
@@ -755,53 +701,6 @@ function PricingSection() {
   );
 }
 
-const ACCESS_CARDS = [
-  {
-    name: "Provider proxy",
-    shape: "api.spmos.ai · OpenAI & Anthropic compatible",
-    note: "Swap base URL and key. Chat Completions, Responses, and Messages dialects, streaming passthrough, receipts attached.",
-  },
-  {
-    name: "MCP server",
-    shape: "api.spmos.ai/mcp · agent-native tooling",
-    note: "remember, recall, read, delete, status — Codex and Claude Code plug in as MCP clients.",
-  },
-] as const;
-
-function DeploySection() {
-  return (
-    <section id="deploy" className="border-y border-[#1a1a1a] bg-[#050505] text-[#fafafa]">
-      <div className="mx-auto max-w-6xl px-6 py-24">
-        <Reveal>
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#8a8a8a]">Access</p>
-          <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-            Two doors in. Nothing to self-host
-          </h2>
-          <p className="mb-12 max-w-2xl text-sm leading-relaxed text-[#a1a1aa]">
-            {PRODUCT_NAME} is a hosted service. You integrate through the proxy or MCP — there is no
-            appliance to run, no cluster to babysit, and no fork of the memory plane drifting from
-            its guarantees.
-          </p>
-        </Reveal>
-        <div className="grid gap-4 md:grid-cols-2">
-          {ACCESS_CARDS.map((tier, i) => (
-            <Reveal key={tier.name} delay={i * 100}>
-              <div className="h-full rounded-lg border border-[#262626] bg-[#0a0a0a] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#525252]">
-                <div className="mb-4 flex items-center justify-between">
-                  <h3 className="text-lg font-semibold">{tier.name}</h3>
-                  <span className="font-mono text-xs text-[#737373]">0{i + 1}</span>
-                </div>
-                <p className="font-mono text-xs leading-relaxed text-[#a3a3a3]">{tier.shape}</p>
-                <p className="mt-4 text-sm leading-relaxed text-[#8a8a8a]">{tier.note}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 const USE_CASES = [
   {
     title: "Coding agents",
@@ -930,7 +829,7 @@ function SiteFooter() {
             Long-term memory built to create value.
           </p>
           <p className="mt-3 font-mono text-[0.6875rem] leading-5 uppercase tracking-[0.07em] text-muted-foreground">
-            {PRODUCT_RELEASE} · Provider Proxy · MCP
+            {PRODUCT_RELEASE} · Hosted Proxy · Local Proxy · MCP
           </p>
           <div className="mt-5 max-w-[44ch] space-y-2 text-[0.8125rem] leading-6 tracking-[-0.006em] text-muted-foreground">
             <p>SPMOS.ai is the official website of the SPM product family.</p>

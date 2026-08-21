@@ -105,7 +105,7 @@ export function BenchmarkBars() {
                     className="h-full transition-[width] duration-1000 ease-out motion-reduce:transition-none"
                   />
                 </div>
-                <div className="mt-3 font-mono text-[11px] text-muted-foreground/70">
+                <div className="mt-3 font-mono text-[11px] text-muted-foreground">
                   {row.note}
                 </div>
               </div>

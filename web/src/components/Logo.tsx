@@ -1,12 +1,12 @@
 import { cn } from "@/lib/utils";
 
-const BRAND_ASSET_REVISION = "20260820.1";
+const BRAND_ASSET_REVISION = "20260822.1";
 
 /**
  * SPM (StellarPath Memory Operating System) brand assets.
  *
  * Sources (from the delivered logo pack):
- *   public/orbit-light-transparent.png — transparent full lockup for light surfaces
+ *   public/orbit-light-transparent.webp — transparent full lockup for light surfaces
  *   public/orbit_dark_upscaled.webp   — full lockup, light artwork, for dark surfaces
  *   public/orbit-mark-light.webp      — orbit mark only, dark artwork
  *   public/orbit-mark-dark.webp       — orbit mark only, light artwork
@@ -30,8 +30,9 @@ export function LogoMark({
           : `/orbit-mark-dark.webp?v=${BRAND_ASSET_REVISION}`
       }
       alt={title}
-      width={1238}
-      height={1238}
+      width={256}
+      height={256}
+      decoding="async"
       className={cn("h-8 w-8 shrink-0 object-contain", className)}
     />
   );
@@ -64,8 +65,9 @@ export function Logo({
               : `/orbit-wordmark-dark.webp?v=${BRAND_ASSET_REVISION}`
           }
           alt="SPM"
-          width={1522}
-          height={360}
+          width={384}
+          height={91}
+          decoding="async"
           className={cn("w-auto object-contain", workspace ? "h-6" : "h-5")}
         />
         {withSubtitle && (
@@ -97,12 +99,13 @@ export function LogoLockup({
     <img
       src={
         tone === "light"
-          ? `/orbit-light-transparent.png?v=${BRAND_ASSET_REVISION}`
+          ? `/orbit-light-transparent.webp?v=${BRAND_ASSET_REVISION}`
           : `/orbit_dark_upscaled.webp?v=${BRAND_ASSET_REVISION}`
       }
       alt="SPM — StellarPath Memory Operating System"
       width={480}
       height={227}
+      decoding="async"
       className={cn("w-auto shrink-0 object-contain object-left", className)}
     />
   );

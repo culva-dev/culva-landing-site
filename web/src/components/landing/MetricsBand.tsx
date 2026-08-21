@@ -110,7 +110,7 @@ export function MetricsBand() {
                 <Counter to={m.value} decimals={m.decimals} suffix={m.suffix} />
               </div>
               <div className="mt-2 text-sm text-muted-foreground">{m.label}</div>
-              <div className="mt-1 font-mono text-[11px] text-muted-foreground/70">{m.detail}</div>
+              <div className="mt-1 font-mono text-[11px] text-muted-foreground">{m.detail}</div>
             </div>
           ))}
         </div>
