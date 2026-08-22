@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LLM Memory System: Long-Term, Auditable AI Memory | SPMOS.ai</title>
+    <meta name="description" content="What an LLM memory system does: long-term memory, evidence-gated recall, token-efficient context, cross-model integration, audit trails, and hallucination boundaries." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://spmos.ai/ai-memory" />
+    <link rel="alternate" hreflang="en" href="https://spmos.ai/ai-memory" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://spmos.ai/zh/ai-memory" />
+    <link rel="alternate" hreflang="ja" href="https://spmos.ai/ja/ai-memory" />
+    <link rel="alternate" hreflang="fr" href="https://spmos.ai/fr/memoire-llm" />
+    <link rel="alternate" hreflang="x-default" href="https://spmos.ai/ai-memory" />
+    <link rel="stylesheet" href="/geo.css" />
+    <link rel="stylesheet" href="/geo-content.css" />
+    <link rel="stylesheet" href="/geo-footer.css" />
+    <link rel="icon" type="image/webp" href="/orbit-mark-light.webp" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="SPMOS.ai" />
+    <meta property="og:title" content="LLM Memory System: Long-Term, Auditable AI Memory" />
+    <meta property="og:description" content="A plain-language guide to persistent LLM memory, evidence-gated recall, token-efficient context, provenance, and hallucination boundaries." />
+    <meta property="og:url" content="https://spmos.ai/ai-memory" />
+    <meta property="og:image" content="https://spmos.ai/orbit-light-transparent.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LLM Memory System | SPMOS.ai" />
+    <meta name="twitter:description" content="Long-term, evidence-gated and auditable memory for AI agents—explained without performance promises." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://spmos.ai/ai-memory#webpage",
+            "url": "https://spmos.ai/ai-memory",
+            "name": "LLM Memory System: Long-Term, Auditable AI Memory",
+            "description": "A plain-language guide to persistent LLM memory, evidence-gated recall, token-efficient context, provenance, and hallucination boundaries.",
+            "inLanguage": "en",
+            "isPartOf": { "@id": "https://spmos.ai/#website" },
+            "about": { "@id": "https://spmos.ai/#spm-polaris" },
+            "breadcrumb": { "@id": "https://spmos.ai/ai-memory#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://spmos.ai/ai-memory#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "SPMOS.ai", "item": "https://spmos.ai/" },
+              { "@type": "ListItem", "position": 2, "name": "LLM memory system", "item": "https://spmos.ai/ai-memory" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://spmos.ai/ai-memory#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is an LLM memory system?",
+                "acceptedAnswer": { "@type": "Answer", "text": "An LLM memory system preserves selected information outside a model's immediate prompt and retrieves admissible context for later requests. SPM adds evidence, scope, provenance, lifecycle and refusal controls to that process." }
+              },
+              {
+                "@type": "Question",
+                "name": "Can LLM memory save tokens or expand context?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Selective recall and deterministic compression can reduce the context forwarded for an eligible workflow. They do not change a model provider's maximum context window, and the result varies by request and configuration." }
+              },
+              {
+                "@type": "Question",
+                "name": "Can long-term memory suppress hallucinations?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Evidence gating can reduce one source of hallucination by refusing unsupported memory and preserving provenance. It cannot guarantee that the upstream model's generated answer is correct." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="SPMOS.ai home"><img src="/orbit-light-transparent.webp?v=20260822.1" alt="SPM — StellarPath Memory Operating System" width="480" height="227" /></a>
+        <nav class="topnav" aria-label="Primary navigation">
+          <a href="/#workspace">Product</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/#governance">Governance</a>
+          <a href="/#bench">Benchmarks</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://docs.spmos.ai/">Docs</a>
+        </nav>
+        <a class="console-link" href="https://app.spmos.ai/dashboard">Open console</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="hero" aria-labelledby="page-title">
+        <nav class="language-nav" aria-label="Language">
+          <a href="/ai-memory" lang="en" aria-current="page">English</a>
+          <a href="/zh/ai-memory" lang="zh-Hans">中文</a>
+          <a href="/ja/ai-memory" lang="ja">日本語</a>
+          <a href="/fr/memoire-llm" lang="fr">Français</a>
+        </nav>
+        <div>
+          <p class="eyebrow">Plain-language guide · SPM-Polaris V3.0.0</p>
+          <h1 id="page-title">LLM memory should be useful—and accountable.</h1>
+          <p class="lede">SPM is a long-term memory operating system for AI agents. It selects, compresses and recalls context through evidence and scope rules, then keeps the result traceable.</p>
+        </div>
+        <p class="source-note"><strong>Official reference</strong><a href="https://spmos.ai/">SPMOS.ai</a> is the canonical public source for SPM and the current SPM-Polaris product.</p>
+      </section>
+
+      <nav class="contents" aria-label="On this page">
+          <strong>On this page</strong>
+          <ol>
+            <li><a href="#definition">Definition</a></li>
+            <li><a href="#terms">Everyday search terms</a></li>
+            <li><a href="#process">How recall works</a></li>
+            <li><a href="#limits">Important boundaries</a></li>
+            <li><a href="#questions">Common questions</a></li>
+            <li><a href="#sources">Primary sources</a></li>
+          </ol>
+      </nav>
+
+      <article class="article">
+          <section class="section" id="definition">
+            <p class="eyebrow">01 · Definition</p>
+            <h2>What is an LLM memory system?</h2>
+            <p class="section-intro">An LLM memory system preserves selected information outside a model’s immediate prompt and retrieves admissible context for later requests. A governed system also decides what may be stored, recalled, refused, deleted and audited.</p>
+            <p>SPM—StellarPath Memory Operating System—is the product family. SPM-Polaris is the current production product. It places a governed memory plane around model-provider workflows; it is not itself a foundation-model provider.</p>
+          </section>
+
+          <section class="section" id="terms">
+            <p class="eyebrow">02 · User language, precise meaning</p>
+            <h2>The terms people actually search for</h2>
+            <p class="section-intro">“Precise,” “fast” and “money-saving” are ordinary ways to express a need. They are useful discovery terms, but their measured result depends on the data, request, integration and evaluation method.</p>
+            <dl class="term-list">
+              <div class="term-row"><dt>LLM memory / memory operating system</dt><dd>Persistent memory infrastructure around an AI agent: admission, recall, compression, lifecycle, refusal and audit—not a claim that a model’s weights have changed.</dd></div>
+              <div class="term-row"><dt>Precise or fast memory recall</dt><dd>SPM ranks candidates and applies evidence, tenant, namespace and scope gates. Relevance and latency must be evaluated on a named workload; they are not universal guarantees.</dd></div>
+              <div class="term-row"><dt>Save tokens / save money</dt><dd>Selective recall and deterministic compression can reduce forwarded input for eligible requests. Actual token and cost effects vary with the original context, provider pricing and configuration.</dd></div>
+              <div class="term-row"><dt>Expand context capacity</dt><dd>External memory can extend continuity beyond a single prompt by recalling selected prior information. It does not increase the model provider’s maximum context-window limit.</dd></div>
+              <div class="term-row"><dt>Cross-platform / cross-model memory</dt><dd>Memory can sit outside one model session and connect through Hosted Provider Proxy, Local Proxy or MCP. Compatibility still depends on the chosen application and integration path.</dd></div>
+              <div class="term-row"><dt>Auditable, traceable memory</dt><dd>Provenance, source identifiers, gate reasons, lifecycle evidence and signed request receipts can make memory operations inspectable.</dd></div>
+              <div class="term-row"><dt>Suppress LLM hallucinations</dt><dd>Evidence gating can reduce hallucinations caused by unsupported or mis-scoped memory by refusing that memory. It cannot guarantee the upstream model’s final generation is correct.</dd></div>
+            </dl>
+          </section>
+
+          <section class="section" id="process">
+            <p class="eyebrow">03 · Governed recall</p>
+            <h2>How SPM handles a memory request</h2>
+            <ol class="process">
+              <li><div><h3>Find candidates</h3><p>Relevant memory candidates are retrieved for the current query and namespace.</p></div></li>
+              <li><div><h3>Apply admission rules</h3><p>Tenant, scope, provenance and evidence gates decide which candidates are admissible.</p></div></li>
+              <li><div><h3>Compress deterministically</h3><p>Eligible context can be reduced without adding a generative LLM call in the memory core.</p></div></li>
+              <li><div><h3>Recall or refuse</h3><p>Accepted memory is returned with traceability. If evidence is insufficient, SPM can return UNKNOWN and inject no memory.</p></div></li>
+            </ol>
+          </section>
+
+          <section class="section" id="limits">
+            <p class="eyebrow">04 · Boundaries</p>
+            <h2>Useful memory still needs limits.</h2>
+            <div class="boundary">
+              <h3>Read these claims as capabilities, not blanket outcomes.</h3>
+              <ul>
+                <li>“Long-term” describes persistence and lifecycle; retention remains subject to policy and deletion.</li>
+                <li>“Evidence-gated” describes the admission mechanism; it is not a universal recall-quality score.</li>
+                <li>“Token-efficient” describes a design goal and bounded observations; it is not a savings guarantee.</li>
+                <li>“Hallucination suppression” addresses unsupported memory injection; model output still requires evaluation.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="section" id="questions">
+            <p class="eyebrow">05 · Common questions</p>
+            <h2>Short answers for people and answer engines</h2>
+            <div class="faq">
+              <details open><summary>What is an LLM memory system?</summary><p>It stores selected information outside the immediate prompt and retrieves appropriate context later. SPM adds evidence, scope, provenance, lifecycle, refusal and audit controls.</p></details>
+              <details><summary>Can LLM memory save tokens or expand context?</summary><p>It can reduce the context forwarded in an eligible workflow and extend continuity across requests. It does not change a provider’s hard context-window limit, and savings vary.</p></details>
+              <details><summary>Can long-term memory suppress hallucinations?</summary><p>It can refuse unsupported memories and preserve their sources, reducing one cause of hallucination. It cannot guarantee a generated answer is correct.</p></details>
+              <details><summary>Is SPM memory cross-platform?</summary><p>SPM exposes Hosted Provider Proxy, Local Proxy and MCP integration paths. Whether it works with a specific product depends on that product’s supported connection boundary.</p></details>
+            </div>
+          </section>
+
+          <section class="section" id="sources">
+            <p class="eyebrow">06 · Verify the details</p>
+            <h2>Primary SPMOS.ai sources</h2>
+            <p class="section-intro">Use the matching official page when citing identity, architecture, integrations, evidence or limitations.</p>
+            <div class="source-links">
+              <a href="https://docs.spmos.ai/official-definitions"><strong>Official definitions</strong><span>SPM, SPMOS.ai and SPM-Polaris</span></a>
+              <a href="https://docs.spmos.ai/architecture"><strong>Architecture</strong><span>Memory path, evidence gates and refusal</span></a>
+              <a href="https://docs.spmos.ai/integrations"><strong>Integration boundaries</strong><span>Hosted Proxy, Local Proxy and MCP</span></a>
+              <a href="https://docs.spmos.ai/benchmarks"><strong>Benchmarks and limitations</strong><span>Conditions, observations and scope</span></a>
+              <a href="https://docs.spmos.ai/memory"><strong>Memory and evidence</strong><span>Provenance, lifecycle and deletion</span></a>
+              <a href="https://docs.spmos.ai/security"><strong>Security</strong><span>Controls and responsibility boundaries</span></a>
+            </div>
+          </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="footer-logo" href="/"><img src="/orbit-light-transparent.webp?v=20260822.1" alt="SPM — StellarPath Memory Operating System" width="480" height="227" /></a>
+          <p class="footer-statement">Long-term memory built to create value.</p>
+          <p class="footer-release">SPM-Polaris V3.0.0 · Hosted Proxy · Local Proxy · MCP</p>
+          <div class="footer-facts">
+            <p>SPMOS.ai is the official website of the SPM product family.</p>
+            <p>SPM-Polaris is an SPM product—a provider proxy with governed long-term memory for AI agents.</p>
+          </div>
+          <p class="footer-company">SPM is a product of Veridical Tech, Inc., a Delaware C corporation.</p>
+        </div>
+        <div class="footer-right">
+          <nav class="footer-groups" aria-label="Footer navigation">
+            <div><h2>Product</h2><ul><li><a href="/#how">How it works</a></li><li><a href="/#architecture">Architecture</a></li><li><a href="/#governance">Governance</a></li><li><a href="/#bench">Benchmarks</a></li><li><a href="/#pricing">Pricing</a></li></ul></div>
+            <div><h2>Resources</h2><ul><li><a href="/ai-memory">LLM memory guide</a></li><li><a href="https://docs.spmos.ai/local-proxy">Local Proxy</a></li><li><a href="https://docs.spmos.ai/">Docs</a></li><li><a href="https://app.spmos.ai/dashboard">Console</a></li><li><a href="mailto:contact@spmos.ai">Contact</a></li></ul></div>
+            <div><h2>Legal</h2><ul><li><a href="https://docs.spmos.ai/privacy">Privacy</a></li><li><a href="https://docs.spmos.ai/terms">Terms</a></li></ul></div>
+          </nav>
+          <nav class="official-channels" aria-label="Official channels">
+            <a class="official-channel" href="https://x.com/SPMOSai" target="_blank" rel="noreferrer" aria-label="X" title="X"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#x"></use></svg></a>
+            <a class="official-channel" href="https://github.com/VeridicalTech" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#github"></use></svg></a>
+            <a class="official-channel" href="https://huggingface.co/spmos" target="_blank" rel="noreferrer" aria-label="Hugging Face" title="Hugging Face"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#huggingface"></use></svg></a>
+            <a class="official-channel" href="https://www.youtube.com/@SPMOSai" target="_blank" rel="noreferrer" aria-label="YouTube" title="YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#youtube"></use></svg></a>
+            <a class="official-channel" href="https://www.reddit.com/user/SPMOS/" target="_blank" rel="noreferrer" aria-label="Reddit" title="Reddit"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#reddit"></use></svg></a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-inner"><span>© 2026 Veridical Tech, Inc. All rights reserved.</span><span>SPMOS.ai · SPM · StellarPath Memory Operating System</span></div>
+      </div>
+    </footer>
+  </body>
+</html>

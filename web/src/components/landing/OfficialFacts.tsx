@@ -32,14 +32,22 @@ export function OfficialFacts() {
               <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
                 Current production release · {PRODUCT_NAME} {PRODUCT_VERSION}
               </p>
-              <a
-                href="https://docs.spmos.ai/official-definitions"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 w-fit items-center gap-1.5 whitespace-nowrap font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-              >
-                Official definitions <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
-              </a>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <a
+                  href="/ai-memory"
+                  className="inline-flex min-h-11 w-fit items-center gap-1.5 whitespace-nowrap font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
+                >
+                  LLM memory guide <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href="https://docs.spmos.ai/official-definitions"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 w-fit items-center gap-1.5 whitespace-nowrap font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                >
+                  Official definitions <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

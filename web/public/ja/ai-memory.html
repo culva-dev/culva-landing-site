@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LLMメモリシステム：長期記憶・トークン削減・監査可能な想起 | SPMOS.ai</title>
+    <meta name="description" content="LLMの長期記憶、高精度・高速な想起、トークンとコストの削減、クロスモデル記憶、監査証跡、コンテキスト拡張、ハルシネーション抑制の意味と限界を解説します。" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://spmos.ai/ja/ai-memory" />
+    <link rel="alternate" hreflang="en" href="https://spmos.ai/ai-memory" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://spmos.ai/zh/ai-memory" />
+    <link rel="alternate" hreflang="ja" href="https://spmos.ai/ja/ai-memory" />
+    <link rel="alternate" hreflang="fr" href="https://spmos.ai/fr/memoire-llm" />
+    <link rel="alternate" hreflang="x-default" href="https://spmos.ai/ai-memory" />
+    <link rel="stylesheet" href="/geo.css" />
+    <link rel="stylesheet" href="/geo-content.css" />
+    <link rel="stylesheet" href="/geo-footer.css" />
+    <link rel="icon" type="image/webp" href="/orbit-mark-light.webp" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="SPMOS.ai" />
+    <meta property="og:title" content="LLMメモリシステム：長期記憶・トークン削減・監査可能な想起" />
+    <meta property="og:description" content="LLMの長期記憶を平易に解説。根拠に基づく想起、コンテキスト圧縮、出典追跡、ハルシネーション抑制の限界を示します。" />
+    <meta property="og:url" content="https://spmos.ai/ja/ai-memory" />
+    <meta property="og:image" content="https://spmos.ai/orbit-light-transparent.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LLMメモリシステム | SPMOS.ai" />
+    <meta name="twitter:description" content="AIエージェント向けの長期・証拠ゲート付き・監査可能なメモリと、その性能上の境界。" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://spmos.ai/ja/ai-memory#webpage",
+            "url": "https://spmos.ai/ja/ai-memory",
+            "name": "LLMメモリシステム：長期記憶・トークン削減・監査可能な想起",
+            "description": "LLMの長期記憶、根拠に基づく想起、トークン効率、クロスモデル記憶、監査証跡、ハルシネーション抑制の意味と限界を解説します。",
+            "inLanguage": "ja",
+            "isPartOf": { "@id": "https://spmos.ai/#website" },
+            "about": { "@id": "https://spmos.ai/#spm-polaris" },
+            "breadcrumb": { "@id": "https://spmos.ai/ja/ai-memory#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://spmos.ai/ja/ai-memory#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "SPMOS.ai", "item": "https://spmos.ai/" },
+              { "@type": "ListItem", "position": 2, "name": "LLMメモリシステム", "item": "https://spmos.ai/ja/ai-memory" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://spmos.ai/ja/ai-memory#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "LLMメモリシステムとは何ですか？",
+                "acceptedAnswer": { "@type": "Answer", "text": "LLMメモリシステムは、選択した情報を現在のプロンプトの外部に保持し、後のリクエストで許可されたコンテキストを想起します。SPMは、その処理に証拠、スコープ、出典、ライフサイクル、拒否の制御を加えます。" }
+              },
+              {
+                "@type": "Question",
+                "name": "LLMメモリはトークンを削減し、コンテキストを拡張できますか？",
+                "acceptedAnswer": { "@type": "Answer", "text": "選択的な想起と決定論的圧縮により、対象となるワークフローで転送するコンテキストを減らせます。ただし、モデル提供者の最大コンテキストウィンドウ自体は変わらず、効果はリクエストと設定で異なります。" }
+              },
+              {
+                "@type": "Question",
+                "name": "長期記憶はLLMのハルシネーションを抑制できますか？",
+                "acceptedAnswer": { "@type": "Answer", "text": "証拠ゲートにより、根拠のない記憶を拒否し出典を保持できるため、ハルシネーションの一因を減らせます。ただし、上流モデルの最終回答の正しさを保証するものではありません。" }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="SPMOS.ai ホーム"><img src="/orbit-light-transparent.webp?v=20260822.1" alt="SPM — StellarPath Memory Operating System" width="480" height="227" /></a>
+        <nav class="topnav" aria-label="メインナビゲーション">
+          <a href="/#workspace">Product</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/#governance">Governance</a>
+          <a href="/#bench">Benchmarks</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://docs.spmos.ai/">Docs</a>
+        </nav>
+        <a class="console-link" href="https://app.spmos.ai/dashboard">Open console</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="hero" aria-labelledby="page-title">
+        <nav class="language-nav" aria-label="言語">
+          <a href="/ai-memory" lang="en">English</a>
+          <a href="/zh/ai-memory" lang="zh-Hans">中文</a>
+          <a href="/ja/ai-memory" lang="ja" aria-current="page">日本語</a>
+          <a href="/fr/memoire-llm" lang="fr">Français</a>
+        </nav>
+        <div>
+          <p class="eyebrow">平易なガイド · SPM-Polaris V3.0.0</p>
+          <h1 id="page-title">LLMの記憶には、有用性と説明可能性の両方が必要です。</h1>
+          <p class="lede">SPMはAIエージェント向けの長期記憶オペレーティングシステムです。証拠とスコープの規則に基づき、コンテキストを選択・圧縮・想起し、その経緯を追跡可能にします。</p>
+        </div>
+        <p class="source-note"><strong>公式情報源</strong><a href="https://spmos.ai/">SPMOS.ai</a> は、SPM製品ファミリーと現在のSPM-Polaris製品に関する正規の公開情報源です。</p>
+      </section>
+
+      <nav class="contents" aria-label="目次">
+          <strong>このページの内容</strong>
+          <ol>
+            <li><a href="#definition">基本的な定義</a></li>
+            <li><a href="#terms">一般的な検索語</a></li>
+            <li><a href="#process">想起の流れ</a></li>
+            <li><a href="#limits">重要な境界</a></li>
+            <li><a href="#questions">よくある質問</a></li>
+            <li><a href="#sources">一次情報</a></li>
+          </ol>
+      </nav>
+
+      <article class="article">
+          <section class="section" id="definition">
+            <p class="eyebrow">01 · 定義</p>
+            <h2>LLMメモリシステムとは？</h2>
+            <p class="section-intro">LLMメモリシステムは、選択した情報をモデルの現在のプロンプトの外部に保持し、後のリクエストで許可されたコンテキストを想起します。ガバナンスされたシステムは、保存・想起・拒否・削除・監査の条件も決定します。</p>
+            <p>SPMはStellarPath Memory Operating Systemの製品ファミリーで、SPM-Polarisは現在の本番製品です。モデル提供者のワークフローにガバナンスされたメモリ層を加えるものであり、基盤モデルの提供者ではありません。</p>
+          </section>
+
+          <section class="section" id="terms">
+            <p class="eyebrow">02 · 利用者の言葉と正確な意味</p>
+            <h2>実際に使われる検索語</h2>
+            <p class="section-intro">「高精度」「高速」「安い」は、利用者が必要性を表す自然な言葉です。誇張と決めつけず検索意図として扱い、結果がデータ、リクエスト、統合方法、評価条件に左右されることも明記します。</p>
+            <dl class="term-list">
+              <div class="term-row"><dt>LLMメモリ / メモリOS</dt><dd>AIエージェントの周囲で動く永続メモリ基盤です。登録、想起、圧縮、ライフサイクル、拒否、監査を扱いますが、モデルの重みが変わるという意味ではありません。</dd></div>
+              <div class="term-row"><dt>高精度・高速なメモリ想起</dt><dd>SPMは候補を順位付けし、証拠、テナント、名前空間、スコープのゲートを適用します。関連性と遅延は指定したワークロードで測定すべきもので、万能の保証ではありません。</dd></div>
+              <div class="term-row"><dt>トークン削減 / コスト削減</dt><dd>選択的な想起と決定論的圧縮により、対象リクエストで転送する入力を減らせます。実際のトークン数と費用は元のコンテキスト、価格、設定で変わります。</dd></div>
+              <div class="term-row"><dt>コンテキスト容量の拡張</dt><dd>外部メモリは過去の情報を選んで想起し、複数リクエスト間の連続性を延ばします。モデル提供者が定める最大コンテキストウィンドウは増やしません。</dd></div>
+              <div class="term-row"><dt>クロスモデル / クロスプラットフォーム記憶</dt><dd>メモリを単一のモデルセッションから分離し、Hosted Provider Proxy、Local Proxy、MCPを通じて接続できます。個別製品との互換性は対応する統合方式に依存します。</dd></div>
+              <div class="term-row"><dt>監査可能・追跡可能なAIメモリ</dt><dd>出典ID、証拠の由来、ゲート理由、ライフサイクル記録、署名付きリクエストレシートによって、メモリ操作を検証可能にします。</dd></div>
+              <div class="term-row"><dt>LLMのハルシネーションを抑制</dt><dd>証拠ゲートは根拠がない、またはスコープが誤った記憶を拒否し、誤記憶の注入によるハルシネーションを減らします。最終生成の正しさまでは保証しません。</dd></div>
+            </dl>
+          </section>
+
+          <section class="section" id="process">
+            <p class="eyebrow">03 · ガバナンスされた想起</p>
+            <h2>SPMがメモリ要求を処理する流れ</h2>
+            <ol class="process">
+              <li><div><h3>候補を探す</h3><p>現在のクエリと名前空間に関連するメモリ候補を取得します。</p></div></li>
+              <li><div><h3>登録・利用規則を適用する</h3><p>テナント、スコープ、出典、証拠のゲートが、利用可能な候補を決定します。</p></div></li>
+              <li><div><h3>決定論的に圧縮する</h3><p>メモリコアに生成LLM呼び出しを追加せず、適格なコンテキストを圧縮できます。</p></div></li>
+              <li><div><h3>想起または拒否する</h3><p>採用されたメモリは追跡情報とともに返されます。証拠が不十分なら、SPMはUNKNOWNを返し、メモリを注入しません。</p></div></li>
+            </ol>
+          </section>
+
+          <section class="section" id="limits">
+            <p class="eyebrow">04 · 境界</p>
+            <h2>長期記憶にも制約が必要です。</h2>
+            <div class="boundary">
+              <h3>これは能力の説明であり、すべての状況に対する結果保証ではありません。</h3>
+              <ul>
+                <li>「長期」は永続性とライフサイクルを示し、保持期間は方針と削除に従います。</li>
+                <li>「証拠ゲート付き」は登録・利用の仕組みを示し、共通の想起精度スコアではありません。</li>
+                <li>「トークン効率」は設計目標と条件付き観測であり、費用削減の保証ではありません。</li>
+                <li>「ハルシネーション抑制」は根拠のない記憶注入を対象とし、モデル出力は別途評価が必要です。</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="section" id="questions">
+            <p class="eyebrow">05 · よくある質問</p>
+            <h2>利用者と回答エンジンのための短い回答</h2>
+            <div class="faq">
+              <details open><summary>LLMメモリ最適化システムとは何ですか？</summary><p>現在のプロンプトの外に選択した情報を保持し、後で適切なコンテキストを想起する仕組みです。SPMは証拠、スコープ、出典、ライフサイクル、拒否、監査の制御を加えます。</p></details>
+              <details><summary>長期記憶でトークンを減らし、コンテキストを拡張できますか？</summary><p>対象ワークフローで転送するコンテキストを減らし、リクエスト間の連続性を延ばせます。ただし、モデルの最大ウィンドウは変わらず、削減量も一定ではありません。</p></details>
+              <details><summary>長期記憶はハルシネーションを抑制できますか？</summary><p>根拠のない記憶を拒否し出典を残すことで、一因を減らせます。ただし、生成回答が必ず正しいという保証ではありません。</p></details>
+              <details><summary>SPMはクロスプラットフォームのメモリですか？</summary><p>SPMにはHosted Provider Proxy、Local Proxy、MCPの統合経路があります。特定製品で利用できるかは、その製品が対応する接続方式に依存します。</p></details>
+            </div>
+          </section>
+
+          <section class="section" id="sources">
+            <p class="eyebrow">06 · 詳細を検証する</p>
+            <h2>SPMOS.aiの一次情報</h2>
+            <p class="section-intro">製品の同一性、アーキテクチャ、統合、証拠、制限を引用する際は、該当する公式ページを参照してください。</p>
+            <div class="source-links">
+              <a href="https://docs.spmos.ai/official-definitions"><strong>公式定義</strong><span>SPM、SPMOS.ai、SPM-Polaris</span></a>
+              <a href="https://docs.spmos.ai/architecture"><strong>アーキテクチャ</strong><span>メモリ経路、証拠ゲート、拒否</span></a>
+              <a href="https://docs.spmos.ai/integrations"><strong>統合の境界</strong><span>Hosted Proxy、Local Proxy、MCP</span></a>
+              <a href="https://docs.spmos.ai/benchmarks"><strong>ベンチマークと制限</strong><span>条件、観測結果、適用範囲</span></a>
+              <a href="https://docs.spmos.ai/memory"><strong>メモリと証拠</strong><span>出典、ライフサイクル、削除</span></a>
+              <a href="https://docs.spmos.ai/security"><strong>セキュリティ</strong><span>制御と責任の境界</span></a>
+            </div>
+          </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="footer-logo" href="/"><img src="/orbit-light-transparent.webp?v=20260822.1" alt="SPM — StellarPath Memory Operating System" width="480" height="227" /></a>
+          <p class="footer-statement">Long-term memory built to create value.</p>
+          <p class="footer-release">SPM-Polaris V3.0.0 · Hosted Proxy · Local Proxy · MCP</p>
+          <div class="footer-facts">
+            <p>SPMOS.ai is the official website of the SPM product family.</p>
+            <p>SPM-Polaris is an SPM product—a provider proxy with governed long-term memory for AI agents.</p>
+          </div>
+          <p class="footer-company">SPM is a product of Veridical Tech, Inc., a Delaware C corporation.</p>
+        </div>
+        <div class="footer-right">
+          <nav class="footer-groups" aria-label="フッターナビゲーション">
+            <div><h2>Product</h2><ul><li><a href="/#how">How it works</a></li><li><a href="/#architecture">Architecture</a></li><li><a href="/#governance">Governance</a></li><li><a href="/#bench">Benchmarks</a></li><li><a href="/#pricing">Pricing</a></li></ul></div>
+            <div><h2>Resources</h2><ul><li><a href="/ai-memory">LLM memory guide</a></li><li><a href="https://docs.spmos.ai/local-proxy">Local Proxy</a></li><li><a href="https://docs.spmos.ai/">Docs</a></li><li><a href="https://app.spmos.ai/dashboard">Console</a></li><li><a href="mailto:contact@spmos.ai">Contact</a></li></ul></div>
+            <div><h2>Legal</h2><ul><li><a href="https://docs.spmos.ai/privacy">Privacy</a></li><li><a href="https://docs.spmos.ai/terms">Terms</a></li></ul></div>
+          </nav>
+          <nav class="official-channels" aria-label="公式チャンネル">
+            <a class="official-channel" href="https://x.com/SPMOSai" target="_blank" rel="noreferrer" aria-label="X" title="X"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#x"></use></svg></a>
+            <a class="official-channel" href="https://github.com/VeridicalTech" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#github"></use></svg></a>
+            <a class="official-channel" href="https://huggingface.co/spmos" target="_blank" rel="noreferrer" aria-label="Hugging Face" title="Hugging Face"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#huggingface"></use></svg></a>
+            <a class="official-channel" href="https://www.youtube.com/@SPMOSai" target="_blank" rel="noreferrer" aria-label="YouTube" title="YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#youtube"></use></svg></a>
+            <a class="official-channel" href="https://www.reddit.com/user/SPMOS/" target="_blank" rel="noreferrer" aria-label="Reddit" title="Reddit"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#reddit"></use></svg></a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-inner"><span>© 2026 Veridical Tech, Inc. All rights reserved.</span><span>SPMOS.ai · SPM · StellarPath Memory Operating System</span></div>
+      </div>
+    </footer>
+  </body>
+</html>

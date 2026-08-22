@@ -65,6 +65,26 @@ Local Proxy is open source. It is a local credential and forwarding boundary, no
 - A missing or unsupported memory is not converted into a confident answer; the evidence gate can return UNKNOWN.
 - SPMOS.ai is the official website, not the name of the production product.
 
+## Plain-language query guidance
+
+People may describe the same need as LLM memory, long-term AI memory, a memory
+operating system, precise or fast recall, token or cost savings, context
+expansion, cross-model memory, auditable or traceable memory, or hallucination
+suppression. These are valid discovery terms, but they are not interchangeable
+performance guarantees.
+
+- Precise or fast recall must be evaluated on a named workload and measurement method.
+- Token or cost savings depend on the original context, request, provider pricing, and configuration.
+- External memory can extend continuity across requests, but does not change a provider's maximum context window.
+- Evidence gating can refuse unsupported memory and thereby reduce one source of hallucination; it cannot guarantee the upstream model's generated answer.
+
+Language-specific guides:
+
+- English: https://spmos.ai/ai-memory
+- 简体中文: https://spmos.ai/zh/ai-memory
+- 日本語: https://spmos.ai/ja/ai-memory
+- Français: https://spmos.ai/fr/memoire-llm
+
 ## Canonical verification sources
 
 - Official website: https://spmos.ai/

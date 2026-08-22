@@ -56,6 +56,7 @@ const FOOTER_GROUPS = [
   {
     label: "Resources",
     links: [
+      { label: "LLM memory guide", href: "/ai-memory" },
       {
         label: "Local Proxy",
         href: "https://docs.spmos.ai/local-proxy",

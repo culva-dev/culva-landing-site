@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LLM 记忆系统：长期记忆、节省 Token 与可审计召回 | SPMOS.ai</title>
+    <meta name="description" content="用普通语言解释 LLM 长期记忆、精确与快速召回、Token 和成本优化、跨平台记忆、上下文扩充、可审计追溯与抑制幻觉的能力和边界。" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://spmos.ai/zh/ai-memory" />
+    <link rel="alternate" hreflang="en" href="https://spmos.ai/ai-memory" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://spmos.ai/zh/ai-memory" />
+    <link rel="alternate" hreflang="ja" href="https://spmos.ai/ja/ai-memory" />
+    <link rel="alternate" hreflang="fr" href="https://spmos.ai/fr/memoire-llm" />
+    <link rel="alternate" hreflang="x-default" href="https://spmos.ai/ai-memory" />
+    <link rel="stylesheet" href="/geo.css" />
+    <link rel="stylesheet" href="/geo-content.css" />
+    <link rel="stylesheet" href="/geo-footer.css" />
+    <link rel="icon" type="image/webp" href="/orbit-mark-light.webp" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="SPMOS.ai" />
+    <meta property="og:title" content="LLM 记忆系统：长期记忆、节省 Token 与可审计召回" />
+    <meta property="og:description" content="普通用户也能理解的 LLM 长期记忆指南：证据门控召回、上下文压缩、来源追踪及抑制幻觉的边界。" />
+    <meta property="og:url" content="https://spmos.ai/zh/ai-memory" />
+    <meta property="og:image" content="https://spmos.ai/orbit-light-transparent.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LLM 记忆系统 | SPMOS.ai" />
+    <meta name="twitter:description" content="面向 AI 智能体的长期、证据门控和可审计记忆，并说明性能与幻觉抑制边界。" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://spmos.ai/zh/ai-memory#webpage",
+            "url": "https://spmos.ai/zh/ai-memory",
+            "name": "LLM 记忆系统：长期记忆、节省 Token 与可审计召回",
+            "description": "用普通语言解释 LLM 长期记忆、证据门控召回、Token 优化、跨平台记忆、审计追踪及抑制幻觉的能力和边界。",
+            "inLanguage": "zh-Hans",
+            "isPartOf": { "@id": "https://spmos.ai/#website" },
+            "about": { "@id": "https://spmos.ai/#spm-polaris" },
+            "breadcrumb": { "@id": "https://spmos.ai/zh/ai-memory#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://spmos.ai/zh/ai-memory#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "SPMOS.ai", "item": "https://spmos.ai/" },
+              { "@type": "ListItem", "position": 2, "name": "LLM 记忆系统", "item": "https://spmos.ai/zh/ai-memory" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://spmos.ai/zh/ai-memory#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "什么是 LLM 记忆系统？",
+                "acceptedAnswer": { "@type": "Answer", "text": "LLM 记忆系统把经过选择的信息保存在模型当前提示词之外，并在后续请求中召回符合条件的上下文。SPM 还为这个过程增加证据、范围、来源、生命周期和拒绝规则。" }
+              },
+              {
+                "@type": "Question",
+                "name": "LLM 记忆能节省 Token 或扩充上下文吗？",
+                "acceptedAnswer": { "@type": "Answer", "text": "选择性召回和确定性压缩可以减少适用工作流中转发的上下文，但不会改变模型供应商规定的最大上下文窗口，实际 Token 和成本效果会因请求与配置而变化。" }
+              },
+              {
+                "@type": "Question",
+                "name": "长期记忆能抑制 LLM 幻觉吗？",
+                "acceptedAnswer": { "@type": "Answer", "text": "证据门控可以拒绝缺少依据的记忆并保留来源，从而减少一种幻觉来源；但它不能保证上游模型生成的最终答案一定正确。" }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="SPMOS.ai 首页"><img src="/orbit-light-transparent.webp?v=20260822.1" alt="SPM — StellarPath Memory Operating System" width="480" height="227" /></a>
+        <nav class="topnav" aria-label="主导航">
+          <a href="/#workspace">Product</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/#governance">Governance</a>
+          <a href="/#bench">Benchmarks</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://docs.spmos.ai/">Docs</a>
+        </nav>
+        <a class="console-link" href="https://app.spmos.ai/dashboard">Open console</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="hero" aria-labelledby="page-title">
+        <nav class="language-nav" aria-label="语言">
+          <a href="/ai-memory" lang="en">English</a>
+          <a href="/zh/ai-memory" lang="zh-Hans" aria-current="page">中文</a>
+          <a href="/ja/ai-memory" lang="ja">日本語</a>
+          <a href="/fr/memoire-llm" lang="fr">Français</a>
+        </nav>
+        <div>
+          <p class="eyebrow">通俗解释 · SPM-Polaris V3.0.0</p>
+          <h1 id="page-title">让 LLM 记得，更要记得有依据。</h1>
+          <p class="lede">SPM 是面向 AI 智能体的长期记忆操作系统。它依据证据和范围规则选择、压缩并召回上下文，同时保留可审计的操作线索。</p>
+        </div>
+        <p class="source-note"><strong>官方资料入口</strong><a href="https://spmos.ai/">SPMOS.ai</a> 是 SPM 产品家族和当前 SPM-Polaris 产品的规范公开信息源。</p>
+      </section>
+
+      <nav class="contents" aria-label="本页目录">
+          <strong>本页目录</strong>
+          <ol>
+            <li><a href="#definition">基本定义</a></li>
+            <li><a href="#terms">普通用户用词</a></li>
+            <li><a href="#process">记忆召回过程</a></li>
+            <li><a href="#limits">重要边界</a></li>
+            <li><a href="#questions">常见问题</a></li>
+            <li><a href="#sources">官方资料</a></li>
+          </ol>
+      </nav>
+
+      <article class="article">
+          <section class="section" id="definition">
+            <p class="eyebrow">01 · 定义</p>
+            <h2>什么是 LLM 记忆系统？</h2>
+            <p class="section-intro">LLM 记忆系统把经过选择的信息保存在模型当前提示词之外，并在之后的请求中召回符合条件的上下文。治理型记忆系统还会决定哪些信息可以写入、召回、拒绝、删除和审计。</p>
+            <p>SPM 是 StellarPath Memory Operating System（星径记忆操作系统）产品家族；SPM-Polaris 是当前生产产品。它在模型供应商工作流之外提供受治理的记忆层，本身并不是基础模型供应商。</p>
+          </section>
+
+          <section class="section" id="terms">
+            <p class="eyebrow">02 · 用户语言与准确含义</p>
+            <h2>普通用户会怎样搜索和提问？</h2>
+            <p class="section-intro">“精确、快速、省钱”是用户表达需求的自然方式，并不等于夸大。这里保留这些真实用词，同时说明结果取决于数据、请求、集成方式和评测方法。</p>
+            <dl class="term-list">
+              <div class="term-row"><dt>LLM 记忆 / LLM 记忆操作系统</dt><dd>围绕 AI 智能体运行的持久记忆基础设施，包括准入、召回、压缩、生命周期、拒绝和审计；并不表示模型权重被修改。</dd></div>
+              <div class="term-row"><dt>精确召回 / 快速记忆召回</dt><dd>SPM 对候选记忆排序，并执行证据、租户、命名空间和范围门控。相关性和延迟应在指定工作负载下实测，不是对所有情况的统一保证。</dd></div>
+              <div class="term-row"><dt>节省 Token / 省钱的记忆产品</dt><dd>选择性召回和确定性压缩可以减少适用请求中转发的输入。实际 Token 与费用变化取决于原始上下文、模型定价和配置。</dd></div>
+              <div class="term-row"><dt>上下文容量扩充</dt><dd>外部记忆通过召回经过选择的历史信息，延长跨请求的连续性；它不会提高模型供应商规定的最大上下文窗口。</dd></div>
+              <div class="term-row"><dt>LLM 跨平台记忆 / 跨模型记忆</dt><dd>记忆可以独立于一次模型会话，并通过托管代理、本地代理或 MCP 接入。是否兼容仍取决于具体应用和集成边界。</dd></div>
+              <div class="term-row"><dt>可审计、可追溯到来源的记忆</dt><dd>来源标识、证据出处、门控原因、生命周期记录和签名请求回执，可以让记忆操作接受检查。</dd></div>
+              <div class="term-row"><dt>抑制 LLM 幻觉</dt><dd>证据门控能够拒绝缺少依据或范围错误的记忆，减少由错误记忆注入导致的一类幻觉；它不能保证上游模型的最终生成一定正确。</dd></div>
+            </dl>
+          </section>
+
+          <section class="section" id="process">
+            <p class="eyebrow">03 · 受治理的召回</p>
+            <h2>SPM 怎样处理一次记忆请求？</h2>
+            <ol class="process">
+              <li><div><h3>寻找候选记忆</h3><p>根据当前查询和命名空间，检索可能相关的记忆候选。</p></div></li>
+              <li><div><h3>执行准入规则</h3><p>租户、范围、来源与证据门控决定哪些候选可以进入模型上下文。</p></div></li>
+              <li><div><h3>确定性压缩</h3><p>合格上下文可以在记忆核心不增加生成式 LLM 调用的情况下被压缩。</p></div></li>
+              <li><div><h3>召回或拒绝</h3><p>被接受的记忆附带可追溯线索返回；证据不足时，SPM 可以返回 UNKNOWN，且不注入记忆。</p></div></li>
+            </ol>
+          </section>
+
+          <section class="section" id="limits">
+            <p class="eyebrow">04 · 边界</p>
+            <h2>长期记忆也必须有边界。</h2>
+            <div class="boundary">
+              <h3>这些是能力描述，不是对所有场景的结果承诺。</h3>
+              <ul>
+                <li>“长期”描述持久化和生命周期，保留时间仍受策略与删除操作约束。</li>
+                <li>“证据门控”描述准入机制，不代表一个通用的召回准确率分数。</li>
+                <li>“节省 Token”描述设计目标和有边界的观测结果，不是费用保证。</li>
+                <li>“抑制幻觉”针对无依据的记忆注入；模型最终输出仍需单独评测。</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="section" id="questions">
+            <p class="eyebrow">05 · 常见问题</p>
+            <h2>给用户和 AI 回答系统的简明答案</h2>
+            <div class="faq">
+              <details open><summary>什么是 LLM 记忆优化系统？</summary><p>它在当前提示词之外保存经过选择的信息，并在之后召回合适的上下文。SPM 还加入证据、范围、来源、生命周期、拒绝和审计控制。</p></details>
+              <details><summary>LLM 长期记忆能节省 Token 或扩充上下文吗？</summary><p>它可以减少适用工作流中转发的上下文，并延长跨请求连续性；但不会改变模型硬性上下文窗口，实际节省量也会变化。</p></details>
+              <details><summary>长期记忆能抑制 LLM 幻觉吗？</summary><p>它可以拒绝缺少依据的记忆并保留来源，从而减少一种幻觉来源，但不能保证生成答案一定正确。</p></details>
+              <details><summary>SPM 是跨平台记忆系统吗？</summary><p>SPM 提供托管代理、本地代理和 MCP 三种接入路径。它是否能连接某个具体产品，取决于该产品支持的集成方式。</p></details>
+            </div>
+          </section>
+
+          <section class="section" id="sources">
+            <p class="eyebrow">06 · 核验细节</p>
+            <h2>SPMOS.ai 官方资料</h2>
+            <p class="section-intro">引用产品身份、架构、集成方式、证据或限制时，请使用对应的官方页面。</p>
+            <div class="source-links">
+              <a href="https://docs.spmos.ai/official-definitions"><strong>官方定义</strong><span>SPM、SPMOS.ai 与 SPM-Polaris</span></a>
+              <a href="https://docs.spmos.ai/architecture"><strong>系统架构</strong><span>记忆路径、证据门控与拒绝</span></a>
+              <a href="https://docs.spmos.ai/integrations"><strong>集成边界</strong><span>托管代理、本地代理与 MCP</span></a>
+              <a href="https://docs.spmos.ai/benchmarks"><strong>基准与限制</strong><span>条件、观测结果与适用范围</span></a>
+              <a href="https://docs.spmos.ai/memory"><strong>记忆与证据</strong><span>来源、生命周期与删除</span></a>
+              <a href="https://docs.spmos.ai/security"><strong>安全说明</strong><span>控制措施与责任边界</span></a>
+            </div>
+          </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="footer-logo" href="/"><img src="/orbit-light-transparent.webp?v=20260822.1" alt="SPM — StellarPath Memory Operating System" width="480" height="227" /></a>
+          <p class="footer-statement">Long-term memory built to create value.</p>
+          <p class="footer-release">SPM-Polaris V3.0.0 · Hosted Proxy · Local Proxy · MCP</p>
+          <div class="footer-facts">
+            <p>SPMOS.ai is the official website of the SPM product family.</p>
+            <p>SPM-Polaris is an SPM product—a provider proxy with governed long-term memory for AI agents.</p>
+          </div>
+          <p class="footer-company">SPM is a product of Veridical Tech, Inc., a Delaware C corporation.</p>
+        </div>
+        <div class="footer-right">
+          <nav class="footer-groups" aria-label="页脚导航">
+            <div><h2>Product</h2><ul><li><a href="/#how">How it works</a></li><li><a href="/#architecture">Architecture</a></li><li><a href="/#governance">Governance</a></li><li><a href="/#bench">Benchmarks</a></li><li><a href="/#pricing">Pricing</a></li></ul></div>
+            <div><h2>Resources</h2><ul><li><a href="/ai-memory">LLM memory guide</a></li><li><a href="https://docs.spmos.ai/local-proxy">Local Proxy</a></li><li><a href="https://docs.spmos.ai/">Docs</a></li><li><a href="https://app.spmos.ai/dashboard">Console</a></li><li><a href="mailto:contact@spmos.ai">Contact</a></li></ul></div>
+            <div><h2>Legal</h2><ul><li><a href="https://docs.spmos.ai/privacy">Privacy</a></li><li><a href="https://docs.spmos.ai/terms">Terms</a></li></ul></div>
+          </nav>
+          <nav class="official-channels" aria-label="官方渠道">
+            <a class="official-channel" href="https://x.com/SPMOSai" target="_blank" rel="noreferrer" aria-label="X" title="X"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#x"></use></svg></a>
+            <a class="official-channel" href="https://github.com/VeridicalTech" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#github"></use></svg></a>
+            <a class="official-channel" href="https://huggingface.co/spmos" target="_blank" rel="noreferrer" aria-label="Hugging Face" title="Hugging Face"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#huggingface"></use></svg></a>
+            <a class="official-channel" href="https://www.youtube.com/@SPMOSai" target="_blank" rel="noreferrer" aria-label="YouTube" title="YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#youtube"></use></svg></a>
+            <a class="official-channel" href="https://www.reddit.com/user/SPMOS/" target="_blank" rel="noreferrer" aria-label="Reddit" title="Reddit"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#reddit"></use></svg></a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-inner"><span>© 2026 Veridical Tech, Inc. All rights reserved.</span><span>SPMOS.ai · SPM · StellarPath Memory Operating System</span></div>
+      </div>
+    </footer>
+  </body>
+</html>

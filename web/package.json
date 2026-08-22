@@ -5,6 +5,7 @@
   "scripts": {
     "build": "cd ../landing-site && vite build",
     "dev": "cd ../landing-site && vite",
+    "typecheck": "cd ../landing-site && tsc --noEmit",
     "verify": "node ../landing-site/verify-build.mjs"
   },
   "dependencies": {
@@ -18,6 +19,7 @@
     "tw-animate-css": "^1.3.4"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.2.0",

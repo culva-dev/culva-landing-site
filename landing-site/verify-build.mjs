@@ -13,10 +13,42 @@ async function readText(name) {
   return readFile(path.resolve(dist, name), "utf8");
 }
 
+function bodyWithoutScripts(document, name) {
+  const bodyMatch = document.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+  assert(bodyMatch, `${name} body is missing`);
+  return bodyMatch[1].replace(/<script\b[\s\S]*?<\/script>/gi, "");
+}
+
+function localAssetReferences(document) {
+  return [
+    ...document.matchAll(/\bsrc="\/(?!\/)([^"?#]+)(?:[?#][^"]*)?"/g),
+    ...document.matchAll(/<link\b[^>]*\bhref="\/(?!\/)([^"?#]+)(?:[?#][^"]*)?"/g),
+  ].map((match) => match[1]);
+}
+
+function jsonLdTypes(document, name) {
+  const types = new Set();
+  const blocks = document.matchAll(
+    /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi,
+  );
+  for (const block of blocks) {
+    let data;
+    try {
+      data = JSON.parse(block[1]);
+    } catch (error) {
+      throw new Error(`${name} contains invalid JSON-LD: ${error.message}`);
+    }
+    const nodes = data["@graph"] ?? [data];
+    for (const node of nodes) {
+      const nodeTypes = Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]];
+      for (const type of nodeTypes) if (type) types.add(type);
+    }
+  }
+  return types;
+}
+
 const document = await readText("index.html");
-const bodyMatch = document.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
-assert(bodyMatch, "index.html body is missing");
-const body = bodyMatch[1].replace(/<script\b[\s\S]*?<\/script>/gi, "");
+const body = bodyWithoutScripts(document, "index.html");
 
 for (const entity of [
   "SPM",
@@ -37,6 +69,7 @@ for (const phrase of [
 }
 
 for (const destination of [
+  "/ai-memory",
   "https://docs.spmos.ai/official-definitions",
   "https://docs.spmos.ai/integrations",
   "https://docs.spmos.ai/benchmarks",
@@ -44,11 +77,139 @@ for (const destination of [
   assert(body.includes(`href="${destination}"`), `initial navigation is missing ${destination}`);
 }
 
+const officialFactsIndex = body.indexOf('id="official-facts"');
+const initialGuideLinks = [...body.matchAll(/href="\/ai-memory"/g)];
+assert(officialFactsIndex >= 0, "initial body HTML is missing the Official Facts section");
+assert(initialGuideLinks.length === 1, "initial body HTML must contain one answer-guide link");
+assert(
+  initialGuideLinks[0].index > officialFactsIndex,
+  "initial answer-guide link must remain in the late Official Facts section",
+);
+
 assert(
   document.includes('<link rel="canonical" href="https://spmos.ai/"'),
   "homepage self-canonical is missing",
 );
 assert(!document.includes('src="/main.tsx"'), "production HTML still references the source entry");
+
+const languageAlternates = [
+  ["en", "https://spmos.ai/ai-memory"],
+  ["zh-Hans", "https://spmos.ai/zh/ai-memory"],
+  ["ja", "https://spmos.ai/ja/ai-memory"],
+  ["fr", "https://spmos.ai/fr/memoire-llm"],
+  ["x-default", "https://spmos.ai/ai-memory"],
+];
+
+const localizedPageSpecs = [
+  {
+    file: "ai-memory.html",
+    lang: "en",
+    currentHref: "/ai-memory",
+    canonical: "https://spmos.ai/ai-memory",
+    phrases: [
+      "LLM memory system",
+      "Precise or fast memory recall",
+      "Save tokens / save money",
+      "Suppress LLM hallucinations",
+    ],
+  },
+  {
+    file: "zh/ai-memory.html",
+    lang: "zh-Hans",
+    currentHref: "/zh/ai-memory",
+    canonical: "https://spmos.ai/zh/ai-memory",
+    phrases: ["LLM 记忆系统", "精确召回 / 快速记忆召回", "节省 Token", "抑制 LLM 幻觉"],
+  },
+  {
+    file: "ja/ai-memory.html",
+    lang: "ja",
+    currentHref: "/ja/ai-memory",
+    canonical: "https://spmos.ai/ja/ai-memory",
+    phrases: ["LLMメモリシステム", "高精度・高速なメモリ想起", "トークン削減", "ハルシネーションを抑制"],
+  },
+  {
+    file: "fr/memoire-llm.html",
+    lang: "fr",
+    currentHref: "/fr/memoire-llm",
+    canonical: "https://spmos.ai/fr/memoire-llm",
+    phrases: ["système de mémoire pour LLM", "Rappel précis ou rapide", "Réduire les tokens", "Réduire les hallucinations"],
+  },
+];
+
+const localizedDocuments = [];
+const localizedTitles = new Set();
+const localizedDescriptions = new Set();
+for (const spec of localizedPageSpecs) {
+  const localizedDocument = await readText(spec.file);
+  const localizedBody = bodyWithoutScripts(localizedDocument, spec.file);
+  localizedDocuments.push(localizedDocument);
+
+  assert(
+    localizedDocument.includes(`<html lang="${spec.lang}">`),
+    `${spec.file} has the wrong document language`,
+  );
+  assert(
+    !localizedDocument.includes('type="module"'),
+    `${spec.file} unexpectedly depends on application JavaScript`,
+  );
+  assert(
+    localizedDocument.includes(
+      `<a href="${spec.currentHref}" lang="${spec.lang}" aria-current="page">`,
+    ),
+    `${spec.file} does not mark its current language link`,
+  );
+  for (const stylesheet of ["/geo.css", "/geo-content.css", "/geo-footer.css"]) {
+    assert(
+      localizedDocument.includes(`<link rel="stylesheet" href="${stylesheet}"`),
+      `${spec.file} is missing ${stylesheet}`,
+    );
+  }
+  assert(
+    localizedDocument.includes(`<link rel="canonical" href="${spec.canonical}"`),
+    `${spec.file} self-canonical is missing`,
+  );
+  for (const [hreflang, href] of languageAlternates) {
+    assert(
+      localizedDocument.includes(
+        `<link rel="alternate" hreflang="${hreflang}" href="${href}"`,
+      ),
+      `${spec.file} is missing hreflang ${hreflang}`,
+    );
+  }
+  for (const phrase of spec.phrases) {
+    assert(localizedBody.includes(phrase), `${spec.file} body is missing ${phrase}`);
+  }
+  for (const destination of [
+    "https://spmos.ai/",
+    "https://docs.spmos.ai/official-definitions",
+    "https://docs.spmos.ai/architecture",
+    "https://docs.spmos.ai/integrations",
+    "https://docs.spmos.ai/benchmarks",
+    "https://docs.spmos.ai/memory",
+    "https://docs.spmos.ai/security",
+  ]) {
+    assert(
+      localizedBody.includes(`href="${destination}"`),
+      `${spec.file} is missing primary source ${destination}`,
+    );
+  }
+
+  const title = localizedDocument.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = localizedDocument.match(
+    /<meta\s+name="description"\s+content="([^"]+)"\s*\/>/i,
+  )?.[1];
+  assert(title, `${spec.file} title is missing`);
+  assert(description, `${spec.file} description is missing`);
+  assert(!localizedTitles.has(title), `${spec.file} title is not unique`);
+  assert(!localizedDescriptions.has(description), `${spec.file} description is not unique`);
+  localizedTitles.add(title);
+  localizedDescriptions.add(description);
+
+  const types = jsonLdTypes(localizedDocument, spec.file);
+  for (const requiredType of ["WebPage", "BreadcrumbList", "FAQPage"]) {
+    assert(types.has(requiredType), `${spec.file} JSON-LD is missing ${requiredType}`);
+  }
+}
 
 const assetDirectory = path.resolve(dist, "assets");
 const bundledJavaScript = (
@@ -58,7 +219,7 @@ const bundledJavaScript = (
       .map((name) => readFile(path.resolve(assetDirectory, name), "utf8")),
   )
 ).join("\n");
-const publicOutput = `${document}\n${bundledJavaScript}`;
+const publicOutput = `${document}\n${localizedDocuments.join("\n")}\n${bundledJavaScript}`;
 for (const withdrawnClaim of ["99.507%", "99.7%", "8.4×", "67.9–69.2%", "48.1%", "9/9"]) {
   assert(
     !publicOutput.includes(withdrawnClaim),
@@ -66,9 +227,7 @@ for (const withdrawnClaim of ["99.507%", "99.7%", "8.4×", "67.9–69.2%", "48.1
   );
 }
 
-const localAssets = [
-  ...document.matchAll(/(?:src|href)="\/(?!\/)([^"?#]+)(?:[?#][^"]*)?"/g),
-].map((match) => match[1]);
+const localAssets = [document, ...localizedDocuments].flatMap(localAssetReferences);
 for (const asset of new Set(localAssets)) {
   if (!asset) continue;
   await access(path.resolve(dist, asset));
@@ -81,10 +240,27 @@ assert(robots.includes("Sitemap: https://spmos.ai/sitemap.xml"), "robots sitemap
 const sitemap = await readText("sitemap.xml");
 assert(sitemap.startsWith("<?xml"), "sitemap.xml is not XML");
 assert(sitemap.includes("<loc>https://spmos.ai/</loc>"), "homepage is missing from sitemap.xml");
+for (const spec of localizedPageSpecs) {
+  assert(
+    sitemap.includes(`<loc>${spec.canonical}</loc>`),
+    `${spec.canonical} is missing from sitemap.xml`,
+  );
+}
+for (const [hreflang, href] of languageAlternates) {
+  assert(
+    sitemap.includes(`hreflang="${hreflang}" href="${href}"`),
+    `sitemap.xml is missing hreflang ${hreflang}`,
+  );
+}
 
 const llms = await readText("llms.txt");
 for (const entity of ["SPM", "SPMOS.ai", "SPM-Polaris", "StellarPath Memory Operating System"]) {
   assert(llms.includes(entity), `llms.txt is missing ${entity}`);
 }
+for (const spec of localizedPageSpecs) {
+  assert(llms.includes(spec.canonical), `llms.txt is missing ${spec.canonical}`);
+}
 
-console.log(`PASS initial body, metadata, navigation, ${new Set(localAssets).size} assets, and machine files verified`);
+console.log(
+  `PASS homepage, ${localizedPageSpecs.length} localized answer pages, metadata, hreflang, schema, ${new Set(localAssets).size} assets, and machine files verified`,
+);

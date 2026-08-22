@@ -25,6 +25,10 @@ All three paths use the hosted SPM memory plane. Local Proxy is open source, but
 ## Primary sources
 
 - [Official website](https://spmos.ai/)
+- [LLM memory system guide — English](https://spmos.ai/ai-memory)
+- [LLM 记忆系统指南 — 中文](https://spmos.ai/zh/ai-memory)
+- [LLMメモリシステムガイド — 日本語](https://spmos.ai/ja/ai-memory)
+- [Guide de la mémoire LLM — Français](https://spmos.ai/fr/memoire-llm)
 - [Official definitions](https://docs.spmos.ai/official-definitions)
 - [SPM documentation](https://docs.spmos.ai/)
 - [Integration comparison](https://docs.spmos.ai/integrations)
