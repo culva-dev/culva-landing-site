@@ -24,7 +24,7 @@ export function UsageQuotaPanel() {
           </p>
         </div>
         <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#d8d8d8] bg-white px-2.5 py-1 font-mono text-[8px] font-medium text-[#242424]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#181818]" /> VERIFIED TEST
+          <span className="h-1.5 w-1.5 rounded-full bg-[#181818]" /> BOUNDED OBSERVATION
         </span>
       </div>
 
@@ -104,9 +104,9 @@ export function UsageQuotaPanel() {
 
             <div className="mt-4 grid grid-cols-3 border-t border-[#e5e5e5] pt-3">
               {[
-                ["Settled requests", "308"],
-                ["Recalls", "224"],
-                ["Refusal rate", "1.8%"],
+                ["Settled requests", "—"],
+                ["Recalls", "—"],
+                ["Refusal rate", "—"],
               ].map(([label, value], index) => (
                 <div key={label} className={index > 0 ? "border-l border-[#e5e5e5] pl-3" : ""}>
                   <p className="text-[8px] text-[#7d7d7d]">{label}</p>
@@ -144,7 +144,18 @@ export function UsageQuotaPanel() {
       </section>
 
       <p className="mt-2.5 font-mono text-[8px] leading-4 text-[#818181]">
-        Compression values are displayed exactly as reported by the production test team. Quota telemetry is a fixed interface preview.
+        Context-reduction values reproduce one bounded production observation; they are not a
+        guarantee or SLO. Remaining quota and telemetry values are an illustrative interface
+        preview, not live account data. Methodology and limitations: {" "}
+        <a
+          href="https://docs.spmos.ai/benchmarks"
+          target="_blank"
+          rel="noreferrer"
+          className="underline decoration-[#c8c8c8] underline-offset-2 hover:decoration-[#555555]"
+        >
+          benchmark evidence
+        </a>
+        .
       </p>
     </div>
   );

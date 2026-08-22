@@ -1,4 +1,4 @@
-import { access, readFile } from "node:fs/promises";
+import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -49,6 +49,22 @@ assert(
   "homepage self-canonical is missing",
 );
 assert(!document.includes('src="/main.tsx"'), "production HTML still references the source entry");
+
+const assetDirectory = path.resolve(dist, "assets");
+const bundledJavaScript = (
+  await Promise.all(
+    (await readdir(assetDirectory))
+      .filter((name) => name.endsWith(".js"))
+      .map((name) => readFile(path.resolve(assetDirectory, name), "utf8")),
+  )
+).join("\n");
+const publicOutput = `${document}\n${bundledJavaScript}`;
+for (const withdrawnClaim of ["99.507%", "99.7%", "8.4×", "67.9–69.2%", "48.1%", "9/9"]) {
+  assert(
+    !publicOutput.includes(withdrawnClaim),
+    `withdrawn unsupported claim remains in the production output: ${withdrawnClaim}`,
+  );
+}
 
 const localAssets = [
   ...document.matchAll(/(?:src|href)="\/(?!\/)([^"?#]+)(?:[?#][^"]*)?"/g),

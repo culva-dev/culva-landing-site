@@ -14,11 +14,6 @@ import { PRODUCT_NAME, PRODUCT_RELEASE, PRODUCT_VERSION, PUBLIC_BRAND_NAME } fro
 const MetricsBand = lazy(() =>
   import("@/components/landing/MetricsBand").then((module) => ({ default: module.MetricsBand })),
 );
-const BenchmarkBars = lazy(() =>
-  import("@/components/landing/BenchmarkBars").then((module) => ({
-    default: module.BenchmarkBars,
-  })),
-);
 
 const NAV = [
   { id: "workspace", label: "Product" },
@@ -96,9 +91,6 @@ export function LandingPage() {
         <IntegrationSection />
         <ArchitectureSection />
         <GovernanceSection />
-        <Suspense fallback={<div className="h-80" />}>
-          <BenchmarkBars />
-        </Suspense>
         <ReliabilitySection />
         <PricingSection />
         <UseCasesSection />
@@ -272,8 +264,8 @@ const ZERO_LLM_CARDS = [
     body: "DeepSeek today, Claude tomorrow, mixed fleets by route. Switch or combine models freely — the context layer stays exactly where it is.",
   },
   {
-    title: "8.4× leaner than replaying history",
-    body: "Measured against full-context replay on the LoCoMo arm: 20.2k reader tokens per query in the evaluated run.",
+    title: "Compression only when continuity is proven",
+    body: "Old exchanges are removed only when admitted evidence covers the exact removal set. Empty, degraded, or unrelated recall preserves the complete request.",
   },
   {
     title: "Your provider bill stays yours",
