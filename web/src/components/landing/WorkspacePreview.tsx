@@ -19,7 +19,7 @@ export function WorkspacePreview() {
   const ActiveIcon = activeItem.icon;
 
   return (
-    <section className="overflow-hidden border-y border-[#1b1b1b] bg-[#070707] text-[#f5f5f5]">
+    <section className="selection-on-dark overflow-hidden border-y border-[#1b1b1b] bg-[#070707] text-[#f5f5f5]">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
         <Reveal>
           <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">

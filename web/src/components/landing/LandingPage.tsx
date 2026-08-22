@@ -207,7 +207,7 @@ const PROVIDERS = [
 
 function ProviderMarquee() {
   return (
-    <section className="overflow-hidden border-y border-[#1a1a1a] bg-[#0a0a0a] py-10 text-[#fafafa]">
+    <section className="selection-on-dark overflow-hidden border-y border-[#1a1a1a] bg-[#0a0a0a] py-10 text-[#fafafa]">
       <p className="mb-6 text-center font-mono text-[11px] uppercase tracking-[0.22em] text-[#8a8a8a]">
         Bring your own provider — no inference markup
       </p>
@@ -283,7 +283,7 @@ const ZERO_LLM_CARDS = [
 
 function ZeroLlmSection() {
   return (
-    <section className="border-y border-[#1a1a1a] bg-[#050505] text-[#fafafa]">
+    <section className="selection-on-dark border-y border-[#1a1a1a] bg-[#050505] text-[#fafafa]">
       <div className="mx-auto max-w-6xl px-6 py-24">
         <Reveal>
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#8a8a8a]">
@@ -315,7 +315,7 @@ function ZeroLlmSection() {
 
 function IntegrationSection() {
   return (
-    <section className="relative overflow-hidden bg-[#050505] text-[#fafafa]">
+    <section className="selection-on-dark relative overflow-hidden bg-[#050505] text-[#fafafa]">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.05]"
@@ -393,7 +393,7 @@ function ArchitectureSection() {
         </Reveal>
       </div>
       <Reveal delay={200}>
-        <div className="mt-6 rounded-lg border border-border bg-[#0a0a0a] px-8 py-6 text-center">
+        <div className="selection-on-dark mt-6 rounded-lg border border-border bg-[#0a0a0a] px-8 py-6 text-center">
           <p className="text-lg font-medium text-[#fafafa]">
             The request path does not depend on console availability.
           </p>
@@ -421,7 +421,7 @@ function PlaneCard({
     <div
       className={`h-full rounded-lg border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
         dark
-          ? "border-[#262626] bg-[#0a0a0a] text-[#fafafa]"
+          ? "selection-on-dark border-[#262626] bg-[#0a0a0a] text-[#fafafa]"
           : "border-border bg-card text-foreground"
       }`}
     >
@@ -618,7 +618,7 @@ function PricingSection() {
             <div
               className={`flex h-full flex-col rounded-lg border p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
                 tier.featured
-                  ? "border-foreground bg-[#0a0a0a] text-[#fafafa]"
+                  ? "selection-on-dark border-foreground bg-[#0a0a0a] text-[#fafafa]"
                   : "border-border bg-card"
               }`}
             >
@@ -747,7 +747,7 @@ function UseCasesSection() {
 
 function FinalCta() {
   return (
-    <section className="relative overflow-hidden bg-[#0a0a0a]">
+    <section className="selection-on-dark relative overflow-hidden bg-[#0a0a0a]">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.05]"

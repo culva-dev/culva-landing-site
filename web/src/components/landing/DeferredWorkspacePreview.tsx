@@ -10,7 +10,7 @@ function WorkspacePreviewPlaceholder() {
   return (
     <section
       aria-label="Loading product workspace preview"
-      className="min-h-[44rem] border-y border-[#1b1b1b] bg-[#070707]"
+      className="selection-on-dark min-h-[44rem] border-y border-[#1b1b1b] bg-[#070707]"
     >
       <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="h-3 w-32 rounded-full bg-[#1a1a1a]" />
