@@ -49,6 +49,17 @@ function jsonLdTypes(document, name) {
 
 const document = await readText("index.html");
 const body = bodyWithoutScripts(document, "index.html");
+const notFoundDocument = await readText("404.html");
+const notFoundBody = bodyWithoutScripts(notFoundDocument, "404.html");
+
+assert(
+  notFoundDocument.includes('<meta name="robots" content="noindex, follow"'),
+  "404.html must be noindex, follow",
+);
+assert(!notFoundDocument.includes('rel="canonical"'), "404.html must not declare a canonical URL");
+assert(!notFoundDocument.includes('type="module"'), "404.html must not depend on application JavaScript");
+assert(notFoundBody.includes("The requested page does not exist."), "404.html content is missing");
+assert(notFoundBody.includes('href="/"'), "404.html must link to the homepage");
 
 for (const entity of [
   "SPM",
@@ -227,7 +238,7 @@ for (const withdrawnClaim of ["99.507%", "99.7%", "8.4×", "67.9–69.2%", "48.1
   );
 }
 
-const localAssets = [document, ...localizedDocuments].flatMap(localAssetReferences);
+const localAssets = [document, notFoundDocument, ...localizedDocuments].flatMap(localAssetReferences);
 for (const asset of new Set(localAssets)) {
   if (!asset) continue;
   await access(path.resolve(dist, asset));
@@ -236,6 +247,14 @@ for (const asset of new Set(localAssets)) {
 const robots = await readText("robots.txt");
 assert(!robots.toLowerCase().includes("<html"), "robots.txt contains HTML");
 assert(robots.includes("Sitemap: https://spmos.ai/sitemap.xml"), "robots sitemap is missing");
+
+const headers = await readText("_headers");
+assert(
+  headers.includes(
+    "Cache-Control: public, max-age=300, stale-while-revalidate=300, stale-if-error=86400",
+  ),
+  "bounded public cache policy is missing",
+);
 
 const sitemap = await readText("sitemap.xml");
 assert(sitemap.startsWith("<?xml"), "sitemap.xml is not XML");
@@ -262,5 +281,5 @@ for (const spec of localizedPageSpecs) {
 }
 
 console.log(
-  `PASS homepage, ${localizedPageSpecs.length} localized answer pages, metadata, hreflang, schema, ${new Set(localAssets).size} assets, and machine files verified`,
+  `PASS homepage, ${localizedPageSpecs.length} localized answer pages, 404 contract, metadata, hreflang, schema, ${new Set(localAssets).size} assets, and machine files verified`,
 );

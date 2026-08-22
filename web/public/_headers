@@ -1,5 +1,6 @@
 # Cloudflare Pages headers for the public landing site.
 /*
+  Cache-Control: public, max-age=300, stale-while-revalidate=300, stale-if-error=86400
   Strict-Transport-Security: max-age=63072000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
