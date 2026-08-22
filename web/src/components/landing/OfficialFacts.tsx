@@ -11,13 +11,14 @@ export function OfficialFacts() {
   return (
     <section id="official-facts" className="border-t border-border bg-background">
       <div className="mx-auto max-w-6xl px-6 py-14 sm:py-16">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-end">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-start">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.28em] text-muted-foreground">
               Official reference
             </p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">
-              {PRODUCT_FAMILY_NAME}, {PUBLIC_BRAND_NAME}, and {PRODUCT_NAME}
+            <h2 className="mt-4 max-w-[20ch] text-2xl font-semibold leading-[1.16] tracking-[-0.035em] sm:text-[1.625rem]">
+              {PRODUCT_FAMILY_NAME}, {PUBLIC_BRAND_NAME}, and{" "}
+              <span className="whitespace-nowrap">{PRODUCT_NAME}</span>
             </h2>
           </div>
 
