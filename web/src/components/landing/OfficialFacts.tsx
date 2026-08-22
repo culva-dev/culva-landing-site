@@ -33,7 +33,7 @@ export function OfficialFacts() {
                 Current production release · {PRODUCT_NAME} {PRODUCT_VERSION}
               </p>
               <a
-                href="https://docs.spmos.ai/official-definitions.html"
+                href="https://docs.spmos.ai/official-definitions"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex min-h-11 w-fit items-center gap-1.5 whitespace-nowrap font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"

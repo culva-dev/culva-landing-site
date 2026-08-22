@@ -93,7 +93,54 @@
     <link rel="icon" type="image/webp" href="/orbit-mark-light.webp" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="min-h-screen bg-background text-foreground">
+        <header class="border-b border-border bg-background">
+          <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+            <a href="/" aria-label="SPMOS.ai home" class="font-semibold">SPMOS.ai</a>
+            <nav aria-label="Primary navigation" class="flex items-center gap-5 text-sm">
+              <a href="https://docs.spmos.ai/official-definitions">Definitions</a>
+              <a href="https://docs.spmos.ai/integrations">Integrations</a>
+              <a href="https://docs.spmos.ai/benchmarks">Benchmarks</a>
+              <a href="https://docs.spmos.ai/">Docs</a>
+            </nav>
+          </div>
+        </header>
+        <main>
+          <section class="mx-auto max-w-4xl px-6 pb-20 pt-24 text-center">
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              SPMOS.ai · Current release · V3.0.0
+            </p>
+            <h1 class="mx-auto mt-7 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl md:text-6xl">
+              A false memory is worse than no memory
+            </h1>
+            <p class="mx-auto mt-7 max-w-3xl text-lg font-medium leading-8 text-foreground/80">
+              SPM-Polaris is governed long-term memory for AI agents, with evidence-gated recall and deterministic compression.
+            </p>
+            <div class="mx-auto mt-10 max-w-3xl space-y-4 text-left text-base leading-7 text-muted-foreground">
+              <p><strong>SPM</strong>—StellarPath Memory Operating System—is the governed long-term-memory product family developed by Veridical Tech, Inc.</p>
+              <p><strong>SPMOS.ai</strong> is the official website and canonical public source for the SPM product family.</p>
+              <p><strong>SPM-Polaris V3.0.0</strong> is the current production SPM product: a provider proxy with governed long-term memory for AI agents.</p>
+            </div>
+            <div class="mx-auto mt-12 max-w-3xl text-left">
+              <h2 class="text-2xl font-semibold tracking-tight">Core capabilities</h2>
+              <ul class="mt-4 space-y-2 text-sm leading-6 text-muted-foreground">
+                <li>Evidence-gated recall with explicit refusal when memory cannot support an answer.</li>
+                <li>Deterministic context compression without an added generative LLM call in the memory path.</li>
+                <li>Provenance, tenant and namespace controls, deletion evidence, and signed request receipts.</li>
+                <li>Hosted Provider Proxy, Local Proxy, and MCP integration boundaries.</li>
+              </ul>
+            </div>
+          </section>
+        </main>
+        <footer class="border-t border-border bg-background">
+          <div class="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <p>SPM is a product of Veridical Tech, Inc., a Delaware C corporation.</p>
+            <p>SPMOS.ai · SPM · StellarPath Memory Operating System</p>
+          </div>
+        </footer>
+      </div>
+    </div>
     <script type="module" src="/main.tsx"></script>
   </body>
 </html>

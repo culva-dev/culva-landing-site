@@ -25,7 +25,7 @@ All three paths use the hosted SPM memory plane. Local Proxy is open source, but
 ## Primary sources
 
 - [Official website](https://spmos.ai/)
-- [Official definitions](https://docs.spmos.ai/official-definitions.html)
+- [Official definitions](https://docs.spmos.ai/official-definitions)
 - [SPM documentation](https://docs.spmos.ai/)
 - [Integration comparison](https://docs.spmos.ai/integrations)
 - [Local Proxy](https://docs.spmos.ai/local-proxy)

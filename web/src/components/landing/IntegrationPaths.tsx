@@ -2,8 +2,8 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/landing/Reveal";
 
 const LOCAL_PROXY_SOURCE_URL = "https://github.com/VeridicalTech/spm-local-proxy";
-const LOCAL_PROXY_DOCS_URL = "https://docs.spmos.ai/local-proxy.html";
-const MCP_DOCS_URL = "https://docs.spmos.ai/mcp.html";
+const LOCAL_PROXY_DOCS_URL = "https://docs.spmos.ai/local-proxy";
+const MCP_DOCS_URL = "https://docs.spmos.ai/mcp";
 
 type Stage = {
   name: string;

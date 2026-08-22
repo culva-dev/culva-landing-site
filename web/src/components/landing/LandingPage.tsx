@@ -29,8 +29,8 @@ const NAV = [
 ] as const;
 
 const DOCS_URL = "https://docs.spmos.ai";
-const PRIVACY_URL = `${DOCS_URL}/privacy.html`;
-const TERMS_URL = `${DOCS_URL}/terms.html`;
+const PRIVACY_URL = `${DOCS_URL}/privacy`;
+const TERMS_URL = `${DOCS_URL}/terms`;
 
 // Console (app.spmos.ai) owns auth and the dashboard. The landing is static
 // and must never render its own login page.
@@ -63,7 +63,7 @@ const FOOTER_GROUPS = [
     links: [
       {
         label: "Local Proxy",
-        href: "https://docs.spmos.ai/local-proxy.html",
+        href: "https://docs.spmos.ai/local-proxy",
         external: true,
       },
       { label: "Docs", href: DOCS_URL, external: true },

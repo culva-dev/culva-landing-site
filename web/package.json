@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "cd ../landing-site && vite build",
-    "dev": "cd ../landing-site && vite"
+    "dev": "cd ../landing-site && vite",
+    "verify": "node ../landing-site/verify-build.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.1",
