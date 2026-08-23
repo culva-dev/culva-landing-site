@@ -127,7 +127,8 @@ function HeroSection() {
         <Reveal eager delay={180}>
           <div className="mx-auto mt-7">
             <p className="mx-auto max-w-3xl text-balance text-lg font-medium leading-8 tracking-[-0.015em] text-foreground/80 md:text-xl">
-              External memory should stand behind what it returns — not hide behind the LLM.
+              External memory should deliver precise context—not raw recall for the LLM to sort
+              through.
             </p>
             <p className="mx-auto mt-4 max-w-[72ch] text-pretty text-base leading-7 tracking-[-0.008em] text-muted-foreground">
               {PRODUCT_NAME} is governed long-term memory for AI agents. Connect through the Hosted
