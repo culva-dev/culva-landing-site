@@ -87,6 +87,7 @@ export function LandingPage() {
         <Suspense fallback={<div className="h-56 border-y border-border bg-surface/30" />}>
           <MetricsBand />
         </Suspense>
+        <VisibleSavingsSection />
         <HowSection />
         <ZeroLlmSection />
         <IntegrationSection />
@@ -230,6 +231,48 @@ function ProviderMarquee() {
           aria-hidden
           className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#0a0a0a] to-transparent"
         />
+      </div>
+    </section>
+  );
+}
+
+function VisibleSavingsSection() {
+  return (
+    <section className="mx-auto max-w-6xl px-6 py-24">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <Reveal className="min-w-0">
+          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">
+            Visible savings
+          </p>
+          <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
+            See the receipt, not a promise.
+          </h2>
+          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Every forwarded request can show original and delivered input in the console. One
+            observed production request reduced 66,265 input tokens to 365; it is an example, not
+            an average.
+          </p>
+        </Reveal>
+        <Reveal delay={140} className="min-w-0">
+          <div className="rounded-lg border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+              Example receipt
+            </p>
+            <p className="mt-4 font-mono text-2xl font-semibold tabular-nums tracking-tight text-foreground md:text-3xl">
+              66,265 tok <span className="text-muted-foreground">→</span> 365 tok
+            </p>
+            <p className="mt-3 font-mono text-[11px] leading-5 text-muted-foreground">
+              one observed production request · not an average
+            </p>
+            <a
+              href={CONSOLE_URL}
+              className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary transition-all hover:gap-3"
+            >
+              View your dashboard
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </a>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
