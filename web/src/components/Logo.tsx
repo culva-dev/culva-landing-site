@@ -111,7 +111,7 @@ export function LogoLockup({
   );
 }
 
-/** Veridical Tech, Inc. corporate mark (triangle lockup, works on light and dark). */
+/** Veridical Tech, Inc. corporate lockup (triangle mark + wordmark, for light surfaces). */
 export function VeridicalTechMark({
   className,
   title = "Veridical Tech, Inc.",
@@ -121,12 +121,12 @@ export function VeridicalTechMark({
 }) {
   return (
     <img
-      src={`/veridicaltech-mark.webp?v=${BRAND_ASSET_REVISION}`}
+      src={`/veridicaltech-lockup.webp?v=${BRAND_ASSET_REVISION}`}
       alt={title}
-      width={256}
-      height={256}
+      width={768}
+      height={192}
       decoding="async"
-      className={cn("h-8 w-8 shrink-0 object-contain", className)}
+      className={cn("h-8 w-auto shrink-0 object-contain", className)}
     />
   );
 }

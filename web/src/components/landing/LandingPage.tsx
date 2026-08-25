@@ -874,7 +874,7 @@ function SiteFooter() {
               title="Veridical Tech, Inc."
               className="inline-flex items-center transition-opacity hover:opacity-70"
             >
-              <VeridicalTechMark className="h-10 w-10" />
+              <VeridicalTechMark className="h-9" />
             </a>
           </div>
           <p className="mt-7 max-w-[42ch] text-[0.9375rem] leading-7 tracking-[-0.012em] text-muted-foreground">
