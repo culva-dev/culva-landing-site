@@ -136,6 +136,8 @@
               <div class="term-row"><dt>上下文容量扩充</dt><dd>外部记忆通过召回经过选择的历史信息，延长跨请求的连续性；它不会提高模型供应商规定的最大上下文窗口。</dd></div>
               <div class="term-row"><dt>LLM 跨平台记忆 / 跨模型记忆</dt><dd>记忆可以独立于一次模型会话，并通过托管代理、本地代理或 MCP 接入。是否兼容仍取决于具体应用和集成边界。</dd></div>
               <div class="term-row"><dt>可审计、可追溯到来源的记忆</dt><dd>来源标识、证据出处、门控原因、生命周期记录和签名请求回执，可以让记忆操作接受检查。</dd></div>
+              <div class="term-row"><dt>分级召回（fast / auto / deep）</dt><dd>默认 auto 路由把高置信查询走零 provider token 的 fast 路径；只有低置信查询才进入 deep 多轮证据收集，费用在请求回执中逐项可见。</dd></div>
+              <div class="term-row"><dt>会演化的记忆</dt><dd>相关事实巩固为观测，呈现当前状态并保留历史，不做静默覆盖；自动捕获的环境内容先经隔离环带质检，合格后才晋升进长期记忆。</dd></div>
               <div class="term-row"><dt>抑制 LLM 幻觉</dt><dd>证据门控能够拒绝缺少依据或范围错误的记忆，减少由错误记忆注入导致的一类幻觉；它不能保证上游模型的最终生成一定正确。</dd></div>
             </dl>
           </section>
@@ -199,10 +201,10 @@
           <p class="footer-statement">Long-term memory built to create value.</p>
           <p class="footer-release">SPM-Polaris V3.0.0 · Hosted Proxy · Local Proxy · MCP</p>
           <div class="footer-facts">
-            <p>SPMOS.ai is the official website of the SPM product family.</p>
-            <p>SPM-Polaris is an SPM product—a provider proxy with governed long-term memory for AI agents.</p>
+            <p>SPMOS.ai is the official website of SPMOS.</p>
+            <p>SPM-Polaris is the current SPMOS product—a provider proxy with governed long-term memory for AI agents.</p>
           </div>
-          <p class="footer-company">SPM is a product of Veridical Tech, Inc., a Delaware C corporation.</p>
+          <p class="footer-company">SPMOS is developed by Veridical Tech, Inc., a Delaware C corporation.</p>
         </div>
         <div class="footer-right">
           <nav class="footer-groups" aria-label="页脚导航">

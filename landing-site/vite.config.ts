@@ -11,10 +11,44 @@ import { defineConfig } from "vite";
 // explicit paths. Cloudflare builds from a clean checkout, so public assets
 // must not depend on the local-only landing-site/public symlink.
 const here = path.dirname(fileURLToPath(import.meta.url));
+const publicDir = path.resolve(here, "../web/public");
+
+// Dev/preview-only parity with Cloudflare Pages extensionless URLs:
+// /ai-memory must serve public/ai-memory.html instead of falling through to
+// the SPA fallback (which made the "LLM memory guide" link look broken in
+// local preview). Production behavior is unchanged.
+function extensionlessHtml(middlewares: any, ) {
+  middlewares.use((req: any, _res: any, next: any) => {
+    const url = (req.url || "").split(/[?#]/)[0];
+    if (
+      url.length > 1 &&
+      !url.endsWith("/") &&
+      !path.extname(url) &&
+      !url.startsWith("/@") &&
+      !url.startsWith("/src")
+    ) {
+      req.url = `${url}.html`;
+    }
+    next();
+  });
+}
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
-  publicDir: path.resolve(here, "../web/public"),
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: "extensionless-html-parity",
+      apply: "serve",
+      configureServer(server) {
+        extensionlessHtml(server.middlewares);
+      },
+      configurePreviewServer(server) {
+        extensionlessHtml(server.middlewares);
+      },
+    },
+  ],
+  publicDir,
   resolve: {
     alias: {
       "@": path.resolve(here, "../web/src"),

@@ -136,6 +136,8 @@
               <div class="term-row"><dt>コンテキスト容量の拡張</dt><dd>外部メモリは過去の情報を選んで想起し、複数リクエスト間の連続性を延ばします。モデル提供者が定める最大コンテキストウィンドウは増やしません。</dd></div>
               <div class="term-row"><dt>クロスモデル / クロスプラットフォーム記憶</dt><dd>メモリを単一のモデルセッションから分離し、Hosted Provider Proxy、Local Proxy、MCPを通じて接続できます。個別製品との互換性は対応する統合方式に依存します。</dd></div>
               <div class="term-row"><dt>監査可能・追跡可能なAIメモリ</dt><dd>出典ID、証拠の由来、ゲート理由、ライフサイクル記録、署名付きリクエストレシートによって、メモリ操作を検証可能にします。</dd></div>
+              <div class="term-row"><dt>階層型リコール（fast / auto / deep）</dt><dd>既定の auto ルーティングは高信頼クエリをプロバイダートークンゼロの fast パスへ送り、低信頼クエリのみ deep の多段エビデンス収集へ。費用はリクエストレシートに明記されます。</dd></div>
+              <div class="term-row"><dt>進化するメモリ</dt><dd>関連する事実はオブザベーションに集約され、履歴を保ったまま現在状態を示します（静かな上書きはありません）。自動キャプチャされた内容は検疫リングで品質チェック後にのみ長期メモリへ昇格します。</dd></div>
               <div class="term-row"><dt>LLMのハルシネーションを抑制</dt><dd>証拠ゲートは根拠がない、またはスコープが誤った記憶を拒否し、誤記憶の注入によるハルシネーションを減らします。最終生成の正しさまでは保証しません。</dd></div>
             </dl>
           </section>
@@ -199,10 +201,10 @@
           <p class="footer-statement">Long-term memory built to create value.</p>
           <p class="footer-release">SPM-Polaris V3.0.0 · Hosted Proxy · Local Proxy · MCP</p>
           <div class="footer-facts">
-            <p>SPMOS.ai is the official website of the SPM product family.</p>
-            <p>SPM-Polaris is an SPM product—a provider proxy with governed long-term memory for AI agents.</p>
+            <p>SPMOS.ai is the official website of SPMOS.</p>
+            <p>SPM-Polaris is the current SPMOS product—a provider proxy with governed long-term memory for AI agents.</p>
           </div>
-          <p class="footer-company">SPM is a product of Veridical Tech, Inc., a Delaware C corporation.</p>
+          <p class="footer-company">SPMOS is developed by Veridical Tech, Inc., a Delaware C corporation.</p>
         </div>
         <div class="footer-right">
           <nav class="footer-groups" aria-label="フッターナビゲーション">

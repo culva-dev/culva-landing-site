@@ -33,6 +33,10 @@ SPM-Polaris places a governed memory plane around model-provider workflows. Cand
 
 The SPM memory core does not add a generative LLM call for memory admission, deterministic compression, lifecycle decisions, refusal, or receipts. Dedicated embedding and reranking models may process relevant source, query, and candidate text. The customer's selected upstream model provider performs inference.
 
+Recall is tiered into fast, auto (default), and deep depths. The fast path spends zero provider tokens. Auto routing sends only low-confidence queries to deep, multi-round evidence collection; on the frozen 2026-08-25 two-arm probe this was about 55% of queries at 52–66% of deep cost. When deep runs, its provider tokens are itemized on the request receipt.
+
+Memory lifecycle: related facts consolidate into observations that present current state with history preserved (no silent overwrites), and auto-captured ambient content passes a quarantine ring with quality checks before promotion into long-term memory. Deleted identifiers are not reused within the same memory generation.
+
 Successful request and lifecycle operations can produce auditable records. Published benchmark claims should be cited with their named dataset, measurement conditions, sample size, and publication date rather than quoted as context-free best-run scores.
 
 ## Integration paths and credential custody

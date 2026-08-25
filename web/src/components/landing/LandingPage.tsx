@@ -134,7 +134,8 @@ function HeroSection() {
             <p className="mx-auto mt-4 max-w-[72ch] text-pretty text-base leading-7 tracking-[-0.008em] text-muted-foreground">
               {PRODUCT_NAME} is governed long-term memory for AI agents. Connect through the Hosted
               Provider Proxy, Local Proxy, or MCP for evidence-gated recall and deterministic
-              compression — without one extra LLM call in the hot path.
+              compression. Fast recall adds no generative LLM call; deep evidence collection
+              runs only when a query truly needs it — and shows up on the receipt.
             </p>
           </div>
         </Reveal>
@@ -301,8 +302,16 @@ function HowSection() {
 
 const ZERO_LLM_CARDS = [
   {
-    title: "No generative LLM in the memory core",
-    body: "Admission, evidence gating, compression, lifecycle, and receipts are deterministic code. Dedicated embedding and reranking models support retrieval without adding a generative inference call.",
+    title: "No generative LLM in fast recall",
+    body: "Admission, evidence gating, compression, lifecycle, and receipts are deterministic code. The zero-cost fast path recalls with dedicated embedding and reranking models only.",
+  },
+  {
+    title: "Tiered recall: fast, auto, deep",
+    body: "Default auto routing sends high-confidence queries down the zero-cost fast path and pays for deep, multi-round evidence collection only on low-confidence queries — measured at 52–66% of deep cost on the frozen 2026-08-25 probe.",
+  },
+  {
+    title: "Deep spend is visible, not hidden",
+    body: "When deep evidence collection does run, its provider tokens are itemized on the request receipt. Cost-bearing recall is an auditable event, never a silent surcharge.",
   },
   {
     title: "One memory, every provider",
@@ -324,15 +333,15 @@ function ZeroLlmSection() {
       <div className="mx-auto max-w-6xl px-6 py-24">
         <Reveal>
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#8a8a8a]">
-            Zero-LLM memory
+            Tiered recall, honest cost
           </p>
           <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-            Memory without inference markup
+            A zero-LLM fast path. Deep only when it pays off
           </h2>
           <p className="mb-12 max-w-2xl text-sm leading-relaxed text-[#a1a1aa]">
-            {PRODUCT_NAME} does not add a generative call to remember —
-            retrieval uses dedicated embedding and reranking, while memory decisions and
-            compression remain code.
+            Fast recall adds no generative call to remember — retrieval uses dedicated embedding
+            and reranking, and memory decisions stay code. Auto escalates only low-confidence
+            queries to deep evidence collection, whose spend is itemized on the receipt.
           </p>
         </Reveal>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -498,8 +507,16 @@ const GOVERNANCE_CARDS = [
     body: "Every memory is stamped user, assistant, or derived at write time. Conflicts resolve by authority rank, and the model can never promote its own claims.",
   },
   {
+    title: "Memory evolves without silent overwrites",
+    body: "Related facts consolidate into observations. When a preference changes, the observation shows the current state and keeps its history — “uses Vue (previously: React)” — with proof counts and provenance attached.",
+  },
+  {
+    title: "Quarantine before promotion",
+    body: "Auto-captured ambient content lands in an isolated ring first and is promoted into long-term memory only after quality checks — agent noise never pollutes the memory pool.",
+  },
+  {
     title: "Deletion leaves a signature",
-    body: "Each successful purge returns an HMAC-SHA256 receipt stored with the purge record — counters, scope, and key id included. Verify it later; don’t trust, check.",
+    body: "Each successful purge returns an HMAC-SHA256 receipt stored with the purge record — counters, scope, and key id included. Deleted identifiers are never reused within the same memory generation, so purged content cannot be revived by an old receipt.",
   },
   {
     title: "Tenants are fenced, not filtered",
@@ -522,6 +539,9 @@ function GovernanceSection() {
             <p className="mt-6 max-w-3xl text-pretty leading-7 text-muted-foreground">
               Most memory layers optimize for recall rate. {PRODUCT_NAME} optimizes for the moment
               the right answer is silence — and gives you the receipt when data must disappear.
+              Recall depth, capture switches, compression mode, and budgets are self-serve in
+              console Settings and take effect across all three integration paths in about a
+              minute.
             </p>
           </div>
         </Reveal>

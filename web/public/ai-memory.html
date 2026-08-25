@@ -136,6 +136,8 @@
               <div class="term-row"><dt>Expand context capacity</dt><dd>External memory can extend continuity beyond a single prompt by recalling selected prior information. It does not increase the model provider’s maximum context-window limit.</dd></div>
               <div class="term-row"><dt>Cross-platform / cross-model memory</dt><dd>Memory can sit outside one model session and connect through Hosted Provider Proxy, Local Proxy or MCP. Compatibility still depends on the chosen application and integration path.</dd></div>
               <div class="term-row"><dt>Auditable, traceable memory</dt><dd>Provenance, source identifiers, gate reasons, lifecycle evidence and signed request receipts can make memory operations inspectable.</dd></div>
+              <div class="term-row"><dt>Tiered recall (fast / auto / deep)</dt><dd>Default auto routing sends high-confidence queries down a zero-provider-token fast path; only low-confidence queries pay for deep, multi-round evidence collection, itemized on the request receipt.</dd></div>
+              <div class="term-row"><dt>Memory that evolves</dt><dd>Related facts consolidate into observations that present current state with history preserved—no silent overwrites. Auto-captured ambient content passes a quarantine ring before promotion into long-term memory.</dd></div>
               <div class="term-row"><dt>Suppress LLM hallucinations</dt><dd>Evidence gating can reduce hallucinations caused by unsupported or mis-scoped memory by refusing that memory. It cannot guarantee the upstream model’s final generation is correct.</dd></div>
             </dl>
           </section>
@@ -199,10 +201,10 @@
           <p class="footer-statement">Long-term memory built to create value.</p>
           <p class="footer-release">SPM-Polaris V3.0.0 · Hosted Proxy · Local Proxy · MCP</p>
           <div class="footer-facts">
-            <p>SPMOS.ai is the official website of the SPM product family.</p>
-            <p>SPM-Polaris is an SPM product—a provider proxy with governed long-term memory for AI agents.</p>
+            <p>SPMOS.ai is the official website of SPMOS.</p>
+            <p>SPM-Polaris is the current SPMOS product—a provider proxy with governed long-term memory for AI agents.</p>
           </div>
-          <p class="footer-company">SPM is a product of Veridical Tech, Inc., a Delaware C corporation.</p>
+          <p class="footer-company">SPMOS is developed by Veridical Tech, Inc., a Delaware C corporation.</p>
         </div>
         <div class="footer-right">
           <nav class="footer-groups" aria-label="Footer navigation">

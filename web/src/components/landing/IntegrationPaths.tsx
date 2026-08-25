@@ -89,7 +89,9 @@ export function IntegrationPaths() {
       <div className="flex flex-col gap-4 border-t border-border py-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-xl text-xs leading-5 text-muted-foreground">
           The memory plane is the same. Choose by provider-traffic boundary, credential custody,
-          and the operating responsibility your system can support.
+          and the operating responsibility your system can support. Current Local Proxy release:
+          @spmos/local-proxy 0.1.1. Tenant preferences set in the console apply uniformly across
+          all three paths.
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-2">
           <ReferenceLink href={LOCAL_PROXY_SOURCE_URL}>Local Proxy on GitHub</ReferenceLink>

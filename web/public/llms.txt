@@ -13,7 +13,9 @@ These names are related but not interchangeable. Use SPMOS for the brand and sys
 
 ## What SPM-Polaris does
 
-SPM-Polaris recalls candidate memory and evaluates it against tenant, namespace, scope, provenance, and evidence rules before anything reaches the model. If the evidence gate fails, SPM-Polaris returns UNKNOWN and injects no memory. The memory core makes admission, deterministic compression, lifecycle, refusal, and receipt decisions without a generative LLM call. Embedding and reranking models may still process relevant source, query, and candidate text.
+SPM-Polaris recalls candidate memory and evaluates it against tenant, namespace, scope, provenance, and evidence rules before anything reaches the model. If the evidence gate fails, SPM-Polaris returns UNKNOWN and injects no memory. Memory admission, deterministic compression, lifecycle, refusal, and receipt decisions are deterministic code without a generative LLM call. Embedding and reranking models may still process relevant source, query, and candidate text.
+
+Recall is tiered: fast, auto (default), and deep. The fast path adds zero provider tokens; auto routes only low-confidence queries to deep, multi-round evidence collection, and deep spend is itemized on the request receipt. Related facts consolidate into observations that evolve without silent overwrites, and auto-captured ambient content passes a quarantine ring before promotion into long-term memory.
 
 ## Integration boundaries
 

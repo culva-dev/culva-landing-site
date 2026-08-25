@@ -8,6 +8,16 @@ const OBSERVATIONS = [
     detail: "66,265 original → 365 forwarded; 279 recalled · one eligible hosted request",
   },
   {
+    value: "43k–53k tok",
+    label: "Tool output removed per request",
+    detail: "About 85% of removable tool output · sampled production agentic sessions, 2026-08",
+  },
+  {
+    value: "~2 min → ~35 s",
+    label: "Upstream response time",
+    detail: "Same agentic sample after tool-output removal · observation, not an SLO",
+  },
+  {
     value: "30 / 45",
     label: "Starter burst accepted",
     detail: "15 requests returned HTTP 429 · one measured 30 req/min window",
@@ -21,6 +31,30 @@ const OBSERVATIONS = [
     value: "Byte-for-byte",
     label: "MCP read integrity",
     detail: "Stored and read text matched · one production remember-to-read round trip",
+  },
+] as const;
+
+const RECALL_DEPTHS = [
+  {
+    depth: "fast",
+    refused: "23/23",
+    hit: "15/15",
+    tokens: "0",
+    latency: "~3 ms",
+  },
+  {
+    depth: "auto (default)",
+    refused: "all passed",
+    hit: "all passed",
+    tokens: "only ~55% low-confidence queries pay · 52–66% of deep cost",
+    latency: "~3.5 ms",
+  },
+  {
+    depth: "deep",
+    refused: "all passed",
+    hit: "all passed",
+    tokens: "highest · multi-round evidence collection",
+    latency: "~1.3 s",
   },
 ] as const;
 
@@ -63,7 +97,7 @@ export function MetricsBand() {
         </p>
         <div
           ref={gridRef}
-          className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-border md:grid-cols-4"
+          className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-border md:grid-cols-3"
         >
           {OBSERVATIONS.map((observation, index) => (
             <div
@@ -82,6 +116,43 @@ export function MetricsBand() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="mt-10">
+          <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+            Recall depth: cost–quality Pareto · frozen probe 2026-08-25, two arms, reproducible in
+            repo
+          </p>
+          <div className="overflow-x-auto rounded-lg border border-border">
+            <table className="w-full min-w-[40rem] text-left text-sm">
+              <thead>
+                <tr className="border-b border-border bg-surface/50 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                  <th className="px-4 py-3 font-medium">Depth</th>
+                  <th className="px-4 py-3 font-medium">Unanswerable refused</th>
+                  <th className="px-4 py-3 font-medium">Answerable hit</th>
+                  <th className="px-4 py-3 font-medium">Provider tokens</th>
+                  <th className="px-4 py-3 font-medium">Typical latency</th>
+                </tr>
+              </thead>
+              <tbody>
+                {RECALL_DEPTHS.map((row) => (
+                  <tr key={row.depth} className="border-b border-border last:border-b-0">
+                    <td className="px-4 py-3 font-mono text-xs font-semibold">{row.depth}</td>
+                    <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
+                      {row.refused}
+                    </td>
+                    <td className="px-4 py-3 font-mono text-xs text-muted-foreground">{row.hit}</td>
+                    <td className="px-4 py-3 text-xs leading-5 text-muted-foreground">
+                      {row.tokens}
+                    </td>
+                    <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
+                      {row.latency}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
         <p className="mt-6 font-mono text-xs text-[var(--tertiary-foreground)]">
           Scope and limitations: {" "}
