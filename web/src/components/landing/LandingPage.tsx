@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { ArrowRight } from "lucide-react";
-import { LogoLockup } from "@/components/Logo";
+import { LogoLockup, VeridicalTechMark } from "@/components/Logo";
 import { HeroTerminal } from "@/components/landing/HeroTerminal";
 import { CodeTabs } from "@/components/landing/CodeTabs";
 import { DeferredWorkspacePreview } from "@/components/landing/DeferredWorkspacePreview";
@@ -859,11 +859,24 @@ function SiteFooter() {
     <footer className="border-t border-border bg-background">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-24 lg:py-16">
         <div className="flex h-full max-w-[30rem] flex-col">
-          <a href="/" className="inline-flex items-center">
-            {/* Large enough that the "StellarPath Memory Operating System" subtitle in
-                the lockup stays legible (it is illegible below ~h-14). */}
-            <LogoLockup className="h-14" />
-          </a>
+          <div className="flex items-center gap-5">
+            <a href="/" className="inline-flex items-center">
+              {/* Large enough that the "StellarPath Memory Operating System" subtitle in
+                  the lockup stays legible (it is illegible below ~h-14). */}
+              <LogoLockup className="h-14" />
+            </a>
+            <span aria-hidden className="h-9 w-px bg-border" />
+            <a
+              href="https://www.veridicaltech.com/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Veridical Tech, Inc. — company website"
+              title="Veridical Tech, Inc."
+              className="inline-flex items-center transition-opacity hover:opacity-70"
+            >
+              <VeridicalTechMark className="h-10 w-10" />
+            </a>
+          </div>
           <p className="mt-7 max-w-[42ch] text-[0.9375rem] leading-7 tracking-[-0.012em] text-muted-foreground">
             Long-term memory built to create value.
           </p>
