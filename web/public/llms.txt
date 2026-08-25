@@ -1,18 +1,19 @@
-# SPM, SPM-Polaris, and SPMOS.ai
+# SPMOS, SPM-Polaris, and SPMOS.ai
 
-> SPMOS.ai is the official website for SPM—StellarPath Memory Operating System—and SPM-Polaris, the current production SPM product. Current release: SPM-Polaris V3.0.0.
+> SPMOS.ai is the official website of SPMOS—StellarPath Memory Operating System—and SPM-Polaris, the current production SPMOS product. Current release: SPM-Polaris V3.0.0.
 
 ## Canonical identity
 
-- **SPM** is the StellarPath Memory Operating System product family: governed long-term memory infrastructure for AI agents developed by Veridical Tech, Inc.
-- **SPMOS.ai** is the official website and canonical public source for SPM products, integration boundaries, evidence, benchmarks, and pricing.
-- **SPM-Polaris** is the current production SPM product: a provider proxy with governed long-term memory for AI agents.
+- **SPMOS**—StellarPath Memory Operating System—is the governed long-term-memory system developed by Veridical Tech, Inc., and the master brand for its products, prototypes, and official surfaces.
+- **SPM-Polaris** is the current production SPMOS product: a provider proxy with governed long-term memory for AI agents.
+- **SPMOS.ai** is the official website and canonical public source of SPMOS: products, integration boundaries, evidence, benchmarks, and pricing.
+- **SPM** is the approved short form of SPMOS, used in the logo lettermark, spoken language, product-line names such as SPM-Polaris, and legacy titles; it is not a separate product, family, or entity.
 
-These names are related but not interchangeable. Use SPM for the product family, SPM-Polaris for the current production product, and SPMOS.ai for the official website.
+These names are related but not interchangeable. Use SPMOS for the brand and system, SPM-Polaris for the current production product, SPMOS.ai for the official website, and SPM only as the short form of SPMOS.
 
 ## What SPM-Polaris does
 
-SPM-Polaris recalls candidate memory and evaluates it against tenant, namespace, scope, provenance, and evidence rules before anything reaches the model. If the evidence gate fails, SPM returns UNKNOWN and injects no memory. The memory core makes admission, deterministic compression, lifecycle, refusal, and receipt decisions without a generative LLM call. Embedding and reranking models may still process relevant source, query, and candidate text.
+SPM-Polaris recalls candidate memory and evaluates it against tenant, namespace, scope, provenance, and evidence rules before anything reaches the model. If the evidence gate fails, SPM-Polaris returns UNKNOWN and injects no memory. The memory core makes admission, deterministic compression, lifecycle, refusal, and receipt decisions without a generative LLM call. Embedding and reranking models may still process relevant source, query, and candidate text.
 
 ## Integration boundaries
 

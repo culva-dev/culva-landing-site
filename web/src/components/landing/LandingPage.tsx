@@ -884,12 +884,12 @@ function SiteFooter() {
             {PRODUCT_RELEASE} · Hosted Proxy · Local Proxy · MCP
           </p>
           <div className="mt-5 max-w-[44ch] space-y-2 text-[0.8125rem] leading-6 tracking-[-0.006em] text-muted-foreground">
-            <p>SPMOS.ai is the official website of the SPM product family.</p>
-            <p>SPM-Polaris is an SPM product—a provider proxy with governed long-term memory for AI agents.</p>
+            <p>SPMOS.ai is the official website of SPMOS.</p>
+            <p>SPM-Polaris is the current SPMOS product—a provider proxy with governed long-term memory for AI agents.</p>
           </div>
           <div className="mt-auto max-w-[28rem] pt-7">
             <p className="flex h-11 items-center text-[0.8125rem] leading-6 tracking-[-0.006em] text-muted-foreground">
-              SPM is a product of Veridical Tech, Inc., a Delaware C corporation.
+              SPMOS is developed by Veridical Tech, Inc., a Delaware C corporation.
             </p>
           </div>
         </div>
@@ -929,7 +929,7 @@ function SiteFooter() {
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-center gap-2 px-6 py-5 font-mono text-[11px] leading-5 text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 Veridical Tech, Inc. All rights reserved.</span>
-          <span>{PUBLIC_BRAND_NAME} · SPM · StellarPath Memory Operating System</span>
+          <span>{PUBLIC_BRAND_NAME} · SPMOS · StellarPath Memory Operating System</span>
         </div>
       </div>
     </footer>

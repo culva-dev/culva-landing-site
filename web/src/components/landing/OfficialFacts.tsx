@@ -1,7 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import {
+  BRAND_SHORT_FORM,
+  MASTER_BRAND_NAME,
   OPERATING_SYSTEM_NAME,
-  PRODUCT_FAMILY_NAME,
   PRODUCT_NAME,
   PRODUCT_VERSION,
   PUBLIC_BRAND_NAME,
@@ -17,16 +18,17 @@ export function OfficialFacts() {
               Official reference
             </p>
             <h2 className="mt-4 max-w-[20ch] text-2xl font-semibold leading-[1.16] tracking-[-0.035em] sm:text-[1.625rem]">
-              {PRODUCT_FAMILY_NAME}, {PUBLIC_BRAND_NAME}, and{" "}
+              {MASTER_BRAND_NAME}, {PUBLIC_BRAND_NAME}, and{" "}
               <span className="whitespace-nowrap">{PRODUCT_NAME}</span>
             </h2>
           </div>
 
           <div className="max-w-3xl">
             <p className="text-sm leading-6 text-muted-foreground sm:text-[0.9375rem] sm:leading-7">
-              {PRODUCT_FAMILY_NAME}—{OPERATING_SYSTEM_NAME}—is the product family. {" "}
-              {PUBLIC_BRAND_NAME} is its official website. {PRODUCT_NAME} is the current
-              production product for governed long-term memory.
+              {MASTER_BRAND_NAME}—{OPERATING_SYSTEM_NAME}—is the governed long-term-memory
+              system developed by Veridical Tech, Inc. {PUBLIC_BRAND_NAME} is its official
+              website. {PRODUCT_NAME} is the current production {MASTER_BRAND_NAME} product,
+              and {BRAND_SHORT_FORM} is the approved short form of {MASTER_BRAND_NAME}.
             </p>
             <div className="mt-5 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">

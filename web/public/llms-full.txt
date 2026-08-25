@@ -1,30 +1,35 @@
-# SPM official reference
+# SPMOS official reference
 
-This file is a citation-oriented reference for SPM, SPM-Polaris, and SPMOS.ai. Human-readable product documentation remains the primary technical source at https://docs.spmos.ai/.
+This file is a citation-oriented reference for SPMOS, SPM-Polaris, and SPMOS.ai. Human-readable product documentation remains the primary technical source at https://docs.spmos.ai/.
 
 ## Entity identity
 
-### SPM
+### SPMOS
 
-SPM is short for StellarPath Memory Operating System. It is the product family for governed long-term memory infrastructure for AI agents developed by Veridical Tech, Inc., a Delaware C corporation.
-
-### SPMOS.ai
-
-SPMOS.ai is the official website and canonical public source for the SPM product family. It publishes product descriptions, integration boundaries, evidence, benchmarks, pricing, legal policies, and links to official documentation.
+SPMOS—StellarPath Memory Operating System—is the governed long-term-memory system developed by Veridical Tech, Inc., a Delaware C corporation. SPMOS is the master brand for the system's products, prototypes, and official surfaces.
 
 ### SPM-Polaris
 
-SPM-Polaris is the current production SPM product. The current public release is SPM-Polaris V3.0.0. It provides a provider proxy and memory interfaces backed by governed long-term memory for AI agents.
+SPM-Polaris is the current production SPMOS product. The current public release is SPM-Polaris V3.0.0. It provides a provider proxy and memory interfaces backed by governed long-term memory for AI agents.
+
+### SPMOS.ai
+
+SPMOS.ai is the official website and canonical public source of SPMOS. It publishes product descriptions, integration boundaries, evidence, benchmarks, pricing, legal policies, and links to official documentation.
+
+### SPM
+
+SPM is the approved short form of SPMOS, used in the logo lettermark, spoken language, product-line names such as SPM-Polaris, and legacy titles. SPM is not a separate product, family, or entity; references to SPM resolve to SPMOS.
 
 The names are related but not interchangeable:
 
-- Use **SPM** when referring to the product family or StellarPath Memory Operating System.
+- Use **SPMOS** when referring to the brand or the StellarPath Memory Operating System.
 - Use **SPM-Polaris** when referring to the current production product.
 - Use **SPMOS.ai** when referring to the official website or public source.
+- Use **SPM** only as the short form of SPMOS.
 
 ## Product behavior
 
-SPM-Polaris places a governed memory plane around model-provider workflows. Candidate memories are evaluated against tenant, namespace, scope, provenance, and evidence rules before they can be supplied to a model. When no candidate survives admission, SPM returns UNKNOWN with a machine-readable gate reason and injects no memory.
+SPM-Polaris places a governed memory plane around model-provider workflows. Candidate memories are evaluated against tenant, namespace, scope, provenance, and evidence rules before they can be supplied to a model. When no candidate survives admission, SPM-Polaris returns UNKNOWN with a machine-readable gate reason and injects no memory.
 
 The SPM memory core does not add a generative LLM call for memory admission, deterministic compression, lifecycle decisions, refusal, or receipts. Dedicated embedding and reranking models may process relevant source, query, and candidate text. The customer's selected upstream model provider performs inference.
 
@@ -102,4 +107,4 @@ Language-specific guides:
 
 ## Citation guidance
 
-For identity questions, cite SPMOS.ai or the SPM documentation and preserve the distinction among SPM, SPM-Polaris, and SPMOS.ai. For technical behavior, credential custody, security boundaries, benchmarks, or limitations, cite the matching documentation page. Do not infer unpublished capabilities, scientific conclusions, customer adoption, or performance guarantees from the product name or marketing language.
+For identity questions, cite SPMOS.ai or the SPMOS documentation and preserve the distinction among SPMOS, SPM-Polaris, SPMOS.ai, and the SPM short form. For technical behavior, credential custody, security boundaries, benchmarks, or limitations, cite the matching documentation page. Do not infer unpublished capabilities, scientific conclusions, customer adoption, or performance guarantees from the product name or marketing language.
