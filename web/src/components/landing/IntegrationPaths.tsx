@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/landing/Reveal";
 
@@ -17,7 +18,7 @@ const PATHS = [
     summary: "SPM operates both the provider request path and the governed memory plane",
     stages: [
       { name: "Client", detail: "request" },
-      { name: "SPM hosted proxy", detail: "credential · routing" },
+      { name: "SPM hosted proxy", detail: "credential · routing", connector: "bidirectional" },
       { name: "Memory plane", detail: "recall · gate · compress" },
       { name: "Provider", detail: "inference" },
       { name: "Receipt", detail: "usage · audit · ingest" },
@@ -46,7 +47,7 @@ const PATHS = [
     stages: [
       { name: "Application", detail: "model request" },
       { name: "Provider", detail: "model traffic + key", connector: "separate" },
-      { name: "Application", detail: "memory tool call" },
+      { name: "Application", detail: "memory tool call", connector: "bidirectional" },
       { name: "SPM MCP tools", detail: "remember · recall · read · delete" },
     ],
     credential: "Remains inside your application or provider SDK",
@@ -64,10 +65,10 @@ const PATHS = [
 
 export function IntegrationPaths() {
   return (
-    <div className="border-y border-border">
+    <div className="integration-paths border-y border-border">
       {PATHS.map((path, index) => (
         <Reveal key={path.name} delay={index * 70}>
-          <article className="grid gap-7 border-b border-border py-8 last:border-b-0 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8">
+          <article className="grid gap-7 border-b border-border py-8 last:border-b-0 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-6">
             <div>
               <h3 className="text-base font-semibold tracking-tight">{path.name}</h3>
               <p className="mt-2 text-xs leading-5 text-muted-foreground">{path.summary}</p>
@@ -89,9 +90,8 @@ export function IntegrationPaths() {
       <div className="flex flex-col gap-4 border-t border-border py-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-xl text-xs leading-5 text-muted-foreground">
           The memory plane is the same. Choose by provider-traffic boundary, credential custody,
-          and the operating responsibility your system can support. Current Local Proxy release:
-          @spmos/local-proxy 0.1.1. Tenant preferences set in the console apply uniformly across
-          all three paths.
+          and the operating responsibility your system can support. Tenant preferences set in the
+          console apply uniformly across all three paths.
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-2">
           <ReferenceLink href={LOCAL_PROXY_SOURCE_URL}>Local Proxy on GitHub</ReferenceLink>
@@ -103,23 +103,81 @@ export function IntegrationPaths() {
   );
 }
 
+/* Slow semantic pipeline for the process rows (styles.css `integration-*`).
+   One 12s cycle: a request advances stage by stage (black fill), memory legs
+   run blue with a return trip, and the source node flashes blue when the
+   return leg arrives. Delays are derived from the stage list so edits to the
+   flows cannot desynchronize the timeline. */
+const FLOW_STEP_SECONDS = 1.2;
+const FLOW_CONNECTOR_OFFSET_SECONDS = 0.2;
+const FLOW_RETURN_OFFSET_SECONDS = 1.6;
+const FLOW_RETURN_TRAVEL_SECONDS = 1.1;
+
 function ProcessLine({ name, stages }: { name: string; stages: readonly Stage[] }) {
+  const nodeDelays: number[] = [];
+  const connectors: { kind: NonNullable<Stage["connector"]>; delay: number }[] = [];
+  const returnGlowAt = new Map<number, number>();
+  const memoryNodes = new Set<number>();
+
+  let t = 0;
+  let gapAfterMemory = false;
+  stages.forEach((stage, index) => {
+    nodeDelays.push(t);
+    if (index === stages.length - 1) return;
+    if (gapAfterMemory) {
+      t += FLOW_RETURN_OFFSET_SECONDS;
+      gapAfterMemory = false;
+    }
+    const kind = stage.connector ?? "forward";
+    if (kind === "separate") {
+      connectors.push({ kind, delay: 0 });
+      t += FLOW_STEP_SECONDS;
+      return;
+    }
+    const delay = t + FLOW_CONNECTOR_OFFSET_SECONDS;
+    connectors.push({ kind, delay });
+    if (kind === "bidirectional") {
+      returnGlowAt.set(index, delay + FLOW_RETURN_OFFSET_SECONDS + FLOW_RETURN_TRAVEL_SECONDS);
+      memoryNodes.add(index + 1);
+      t = delay + FLOW_STEP_SECONDS;
+      gapAfterMemory = true;
+    } else {
+      t += FLOW_STEP_SECONDS;
+    }
+  });
+
   return (
     <div className="overflow-x-auto pb-1" aria-label={`${name} request and memory process`}>
       <ol className="flex min-w-max items-center" role="list">
-        {stages.map((stage, index) => (
-          <li key={`${stage.name}-${index}`} className="flex items-center">
-            <div className="min-w-[6.5rem] rounded-md border border-border bg-background px-2.5 py-2.5">
-              <p className="text-xs font-semibold tracking-tight">{stage.name}</p>
-              <p className="mt-1 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.08em] text-muted-foreground">
-                {stage.detail}
-              </p>
-            </div>
-            {index < stages.length - 1 && (
-              <FlowConnector kind={stage.connector ?? "forward"} delay={index * 320} />
-            )}
-          </li>
-        ))}
+        {stages.map((stage, index) => {
+          const nodeDelay = nodeDelays[index];
+          const returnDelay = returnGlowAt.get(index);
+          const nodeStyle = {
+            "--nd": `${nodeDelay.toFixed(1)}s`,
+            ...(returnDelay !== undefined ? { "--rd": `${returnDelay.toFixed(1)}s` } : {}),
+          } as CSSProperties;
+          const nodeClass = [
+            "integration-node min-w-[6.5rem] rounded-md border border-border bg-background px-2.5 py-2.5",
+            memoryNodes.has(index) ? "integration-node-mem" : "",
+            returnDelay !== undefined ? "integration-node-ret" : "",
+          ]
+            .filter(Boolean)
+            .join(" ");
+
+          return (
+            <li key={`${stage.name}-${index}`} className="flex items-center">
+              <div className={nodeClass} style={nodeStyle}>
+                <p className="text-xs font-semibold tracking-tight">{stage.name}</p>
+                <p className="mt-1 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.08em] text-muted-foreground">
+                  {stage.detail}
+                </p>
+              </div>
+              {index < stages.length - 1 && (
+                <FlowConnector kind={connectors[index].kind} delay={connectors[index].delay} />
+              )}
+            </li>
+          );
+        })}
       </ol>
     </div>
   );
@@ -144,14 +202,15 @@ function FlowConnector({
   }
 
   return (
-    <span aria-hidden className="relative mx-1.5 h-px w-5 shrink-0 bg-border">
-      <span
-        className="integration-flow-signal absolute left-0 top-1/2 h-1 w-1 -translate-y-1/2 rounded-full bg-foreground"
-        style={{ animationDelay: `${delay}ms` }}
-      />
-      <span className="absolute -right-0.5 top-1/2 -translate-y-1/2 font-mono text-[10px] text-muted-foreground">
-        {kind === "bidirectional" ? "↔" : "›"}
-      </span>
+    <span
+      aria-hidden
+      className={`integration-connector relative mx-1.5 h-0.5 w-6 shrink-0 rounded-full${
+        kind === "bidirectional" ? " integration-connector-mem" : ""
+      }`}
+      style={{ "--fd": `${delay.toFixed(1)}s` } as CSSProperties}
+    >
+      <i className="integration-head integration-head-fwd" />
+      {kind === "bidirectional" && <i className="integration-head integration-head-bwd" />}
     </span>
   );
 }

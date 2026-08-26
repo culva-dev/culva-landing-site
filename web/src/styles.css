@@ -342,25 +342,212 @@
   animation: float-y 7s ease-in-out infinite;
 }
 
-/* Low-frequency signal used by the integration process rows. */
-@keyframes integration-flow-signal {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, -50%, 0);
-  }
-  18% {
-    opacity: 0.8;
-  }
-  72% {
-    opacity: 0.8;
-  }
+/* Integration process rows: slow semantic pipeline, one 12s cycle.
+   Black = model/request traffic advancing stage by stage; blue = memory
+   traffic with a return trip whose arrival re-lights the source node.
+   Timings are driven by `--nd`/`--rd`/`--fd` custom properties set in
+   IntegrationPaths.tsx. */
+.integration-paths {
+  --integration-memory: #2563eb;
+}
+
+@keyframes integration-node-glow {
+  0%,
   100% {
-    opacity: 0;
-    transform: translate3d(1.75rem, -50%, 0);
+    border-color: var(--border);
+    box-shadow: none;
+    background-color: var(--background);
+  }
+  2%,
+  7% {
+    border-color: var(--foreground);
+    box-shadow: 0 0 0 4px rgba(10, 10, 10, 0.08);
+    background-color: var(--surface);
+  }
+  11% {
+    border-color: var(--border);
+    box-shadow: none;
+    background-color: var(--background);
   }
 }
-.integration-flow-signal {
-  animation: integration-flow-signal 3.8s linear infinite;
+@keyframes integration-node-glow-mem {
+  0%,
+  100% {
+    border-color: var(--border);
+    box-shadow: none;
+    background-color: var(--background);
+  }
+  2%,
+  7% {
+    border-color: var(--integration-memory);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    background-color: #f8faff;
+  }
+  11% {
+    border-color: var(--border);
+    box-shadow: none;
+    background-color: var(--background);
+  }
+}
+.integration-node {
+  animation: integration-node-glow 12s ease-in-out infinite;
+  animation-delay: var(--nd, 0s);
+}
+.integration-node-mem {
+  animation-name: integration-node-glow-mem;
+}
+/* Source node of a memory leg: black glow on the outbound pass, blue glow
+   when the return leg arrives. */
+.integration-node-ret {
+  animation:
+    integration-node-glow 12s ease-in-out infinite,
+    integration-node-glow-mem 12s ease-in-out infinite;
+  animation-delay: var(--nd, 0s), var(--rd, 0s);
+}
+
+/* Fills and arrowheads animate with transform/opacity only (composited, no
+   layout work). Travel distances assume the fixed w-6 (24px) connector. */
+@keyframes integration-fill {
+  0%,
+  100% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  1.5% {
+    opacity: 1;
+  }
+  9% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  13% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes integration-fill-back {
+  0%,
+  100% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  1.5% {
+    opacity: 0.75;
+  }
+  9% {
+    transform: scaleX(1);
+    opacity: 0.75;
+  }
+  13% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+.integration-connector {
+  background: var(--border);
+}
+.integration-connector::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  border-radius: 2px;
+  background: var(--foreground);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: integration-fill 12s ease-in-out infinite;
+  animation-delay: var(--fd, 0s);
+}
+.integration-connector-mem {
+  background: rgba(37, 99, 235, 0.14);
+}
+.integration-connector-mem::after {
+  background: var(--integration-memory);
+}
+.integration-connector-mem::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  border-radius: 2px;
+  background: var(--integration-memory);
+  opacity: 0;
+  z-index: 1;
+  transform: scaleX(0);
+  transform-origin: right center;
+  animation: integration-fill-back 12s ease-in-out infinite;
+  animation-delay: calc(var(--fd, 0s) + 1.6s);
+}
+
+/* Traveling arrowheads; the point direction matches the flow direction. */
+@keyframes integration-head-fwd {
+  0%,
+  100% {
+    transform: translate(-3px, -50%);
+    opacity: 0;
+  }
+  1.5% {
+    opacity: 1;
+  }
+  9% {
+    transform: translate(17px, -50%);
+    opacity: 1;
+  }
+  13% {
+    transform: translate(17px, -50%);
+    opacity: 0;
+  }
+}
+@keyframes integration-head-bwd {
+  0%,
+  100% {
+    transform: translate(3px, -50%);
+    opacity: 0;
+  }
+  1.5% {
+    opacity: 1;
+  }
+  9% {
+    transform: translate(-17px, -50%);
+    opacity: 1;
+  }
+  13% {
+    transform: translate(-17px, -50%);
+    opacity: 0;
+  }
+}
+.integration-head {
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  opacity: 0;
+  z-index: 2;
+}
+.integration-head-fwd {
+  left: 0;
+  border-width: 4px 0 4px 7px;
+  border-color: transparent transparent transparent var(--foreground);
+  transform: translate(-3px, -50%);
+  animation: integration-head-fwd 12s ease-in-out infinite;
+  animation-delay: var(--fd, 0s);
+}
+.integration-connector-mem .integration-head-fwd {
+  border-left-color: var(--integration-memory);
+}
+.integration-head-bwd {
+  right: 0;
+  border-width: 4px 7px 4px 0;
+  border-color: transparent var(--integration-memory) transparent transparent;
+  transform: translate(3px, -50%);
+  animation: integration-head-bwd 12s ease-in-out infinite;
+  animation-delay: calc(var(--fd, 0s) + 1.6s);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -375,7 +562,10 @@
   .animate-pulse-dot,
   .animate-float-y,
   .animate-orbit-spin,
-  .integration-flow-signal {
+  .integration-node,
+  .integration-connector::after,
+  .integration-connector-mem::before,
+  .integration-head {
     animation: none;
   }
 }
