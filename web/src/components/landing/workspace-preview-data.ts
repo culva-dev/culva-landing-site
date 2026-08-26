@@ -8,7 +8,6 @@ import {
   KeyRound,
   SearchCheck,
   Settings2,
-  ShieldX,
   UserRound,
   WalletCards,
 } from "lucide-react";
@@ -16,7 +15,6 @@ import {
 export type ViewId =
   | "overview"
   | "recall"
-  | "refusals"
   | "keys"
   | "usage"
   | "channels"
@@ -31,24 +29,26 @@ export type NavItem = { id: ViewId; label: string; icon: LucideIcon };
 export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
   { label: "Overview", items: [{ id: "overview", label: "Dashboard", icon: CircleGauge }] },
   {
-    label: "Core features",
+    label: "Memory",
     items: [
+      { id: "memories", label: "Stored Memories", icon: Database },
       { id: "recall", label: "Recall Playground", icon: SearchCheck },
-      { id: "refusals", label: "Refusals", icon: ShieldX },
+      { id: "audit", label: "Activity", icon: FileCheck2 },
+    ],
+  },
+  {
+    label: "Usage",
+    items: [
+      { id: "usage", label: "Usage Records", icon: Activity },
+      { id: "channels", label: "Channel Status", icon: Braces },
     ],
   },
   {
     label: "Developer",
-    items: [
-      { id: "keys", label: "API Keys", icon: KeyRound },
-      { id: "usage", label: "Usage & Quota", icon: Activity },
-      { id: "channels", label: "Channel Status", icon: Braces },
-      { id: "audit", label: "Evidence & Audit", icon: FileCheck2 },
-      { id: "memories", label: "Stored Memories", icon: Database },
-    ],
+    items: [{ id: "keys", label: "API Keys", icon: KeyRound }],
   },
   {
-    label: "Account & billing",
+    label: "Account",
     items: [
       { id: "billing", label: "Billing", icon: WalletCards },
       { id: "profile", label: "Profile", icon: UserRound },

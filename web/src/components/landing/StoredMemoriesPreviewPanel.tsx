@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { CheckCircle2, Clock3, Database, FileWarning, Search, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Clock3, Database, Search, ShieldCheck } from "lucide-react";
 
-type MemoryTab = "sources" | "jobs" | "failed";
+type MemoryTab = "sources" | "jobs";
 
 const SOURCES = [
   { name: "product-handbook-v3", type: "docs", hygiene: "governed", status: "active", ingested: "08-20 07:42", docs: 142 },
@@ -14,11 +14,6 @@ const JOBS = [
   { id: "job_demo_81f2", source: "product-handbook-v3", extracted: 142, duration: "42s", status: "complete" },
   { id: "job_demo_07ac", source: "mcp-workspace-policy", extracted: 38, duration: "11s", status: "complete" },
   { id: "job_demo_4e91", source: "support-runbook", extracted: 64, duration: "18s", status: "complete" },
-] as const;
-
-const FAILURES = [
-  { source: "legacy-notes-import", reason: "schema_mismatch", lastAttempt: "08-20 05:40", next: "manual review" },
-  { source: "stale-mcp-session", reason: "source_unreachable", lastAttempt: "08-19 22:18", next: "retry queued" },
 ] as const;
 
 export function StoredMemoriesPreviewPanel() {
@@ -45,11 +40,11 @@ export function StoredMemoriesPreviewPanel() {
           <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7f7f7f]">Stored memories</p>
           <h3 className="mt-1.5 text-2xl font-semibold tracking-[-0.035em]">The authoritative record, not the index</h3>
           <p className="mt-1.5 max-w-2xl text-[11px] leading-4 text-[#696969]">
-            Inspect source scope, extraction work, hygiene state, and the records admitted into memory.
+            View the data sources and memory extraction jobs imported into SPM for this tenant.
           </p>
         </div>
         <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#d8d8d8] bg-white px-2.5 py-1 font-mono text-[8px] text-[#686868]">
-          <Database className="h-3 w-3" strokeWidth={1.5} /> 19 MEMORIES
+          <Database className="h-3 w-3" strokeWidth={1.5} /> DEMO SNAPSHOT
         </span>
       </div>
 
@@ -57,7 +52,6 @@ export function StoredMemoriesPreviewPanel() {
         {[
           ["sources", "Sources", SOURCES.length],
           ["jobs", "Jobs", JOBS.length],
-          ["failed", "Failed sources", FAILURES.length],
         ].map(([id, label, count]) => (
           <button
             key={String(id)}
@@ -166,26 +160,6 @@ export function StoredMemoriesPreviewPanel() {
               ))}
             </div>
           </div>
-        </section>
-      )}
-
-      {tab === "failed" && (
-        <section className="mt-3 overflow-hidden rounded-lg border border-[#d8d8d8] bg-white">
-          {FAILURES.map((failure) => (
-            <div key={failure.source} className="flex items-start gap-3 border-b border-[#ececec] p-3.5 last:border-0">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[#dedede] bg-white text-[#242424]">
-                <FileWarning className="h-3.5 w-3.5" strokeWidth={1.6} />
-              </span>
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-[10px] font-semibold">{failure.source}</p>
-                  <span className="font-mono text-[8px] text-[#7b7b7b]">{failure.lastAttempt}</span>
-                </div>
-                <p className="mt-1 font-mono text-[8px] font-semibold text-[#242424]">{failure.reason}</p>
-                <p className="mt-1 text-[8px] text-[#7d7d7d]">Next action: {failure.next}</p>
-              </div>
-            </div>
-          ))}
         </section>
       )}
 

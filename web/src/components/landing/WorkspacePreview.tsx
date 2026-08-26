@@ -2,7 +2,6 @@ import { useState } from "react";
 import {
   Archive,
   ChevronRight,
-  MemoryStick,
   RefreshCw,
 } from "lucide-react";
 import { LogoLockup } from "@/components/Logo";
@@ -91,13 +90,13 @@ export function WorkspacePreview() {
                 </nav>
                 <div className="border-t border-[#dedede] p-3">
                   <div className="flex items-center justify-between font-mono text-[8px] text-[#646464]">
-                    <span>Starter</span>
-                    <span>19 / 10,000</span>
+                    <span>Free</span>
+                    <span>0 / 1,000</span>
                   </div>
                   <div className="mt-2 h-1 overflow-hidden rounded-full border border-[#d7d7d7] bg-white">
-                    <span className="block h-full min-w-px bg-[#181818]" style={{ width: "0.19%" }} />
+                    <span className="block h-full min-w-px bg-[#181818]" style={{ width: "0%" }} />
                   </div>
-                  <p className="mt-1.5 text-[8px] text-[#888888]">9,981 memories left</p>
+                  <p className="mt-1.5 text-[8px] text-[#888888]">1,000 memories left</p>
                 </div>
               </aside>
 
@@ -142,7 +141,7 @@ export function WorkspacePreview() {
                       <StoredMemoriesPreviewPanel />
                     ) : view === "billing" || view === "profile" || view === "settings" ? (
                       <AccountPreviewPanel view={view} />
-                    ) : view === "recall" || view === "refusals" || view === "keys" || view === "usage" || view === "channels" ? (
+                    ) : view === "recall" || view === "keys" || view === "usage" || view === "channels" ? (
                       <OperationalPreviewPanel view={view} />
                     ) : (
                       null
@@ -166,8 +165,8 @@ function OverviewPanel() {
           <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7f7f7f]">Control plane</p>
           <h3 className="mt-1.5 text-2xl font-semibold tracking-[-0.035em]">Workspace overview</h3>
           <p className="mt-1.5 max-w-2xl text-[11px] leading-4 text-[#696969]">
-            Configure one provider, issue one SPM key, and send standard provider requests. Memory
-            and receipts stay behind the endpoint.
+            Configure one provider, issue one SPM key, and send standard provider requests. Memory,
+            context construction, compression, and receipts stay behind the endpoint.
           </p>
         </div>
         <button type="button" className="inline-flex w-fit items-center gap-2 rounded-md border border-[#d7d7d7] bg-white px-2.5 py-1.5 text-[9px] font-medium text-[#4d4d4d]">
@@ -202,10 +201,14 @@ function OverviewPanel() {
             </div>
           </div>
           <div className="p-4">
-            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#777777]">Runtime quota</p>
+            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#777777]">Memory ingest quota</p>
+            <p className="mt-1 text-[8px] leading-3.5 text-[#8b8b8b]">
+              These counters move when SPM stores memory. Proxy requests are counted in token savings
+              and request receipts.
+            </p>
             <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3">
               {[
-                ["Ingest requests", "0 / 30"],
+                ["Ingest requests", "0 / 10"],
                 ["Ingest bytes", "0 B / 976.6 KiB"],
                 ["Running jobs", "0 / 4"],
                 ["Queue depth", "0 / 100"],
@@ -225,9 +228,9 @@ function OverviewPanel() {
           <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#777777]">Setup path</p>
           <div className="mt-3 space-y-0.5">
             {[
-              ["Connect a provider", "Credential held outside memory", true],
-              ["Create an SPM key", "Scoped request-plane access", true],
-              ["Send your first request", "Receipt appears after delivery", false],
+              ["Connect a provider", "Your secret stays in the control-plane vault and is never written to memory.", true],
+              ["Create an SPM key", "Use the scoped key with api.spmos.ai instead of exposing provider credentials.", true],
+              ["Send your first request", "OpenAI-compatible, Anthropic-compatible, and MCP entry points share the same memory.", false],
             ].map(([title, note, complete], index) => (
               <div key={String(title)} className="flex gap-2.5 rounded-md px-2 py-2 hover:shadow-[inset_2px_0_0_#111]">
                 <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full font-mono text-[8px] ${complete ? "bg-[#171717] text-white" : "border border-[#cfcfcf] text-[#777]"}`}>
@@ -245,14 +248,25 @@ function OverviewPanel() {
         <div className="rounded-lg border border-[#d8d8d8] bg-white p-4">
           <div className="flex items-center justify-between">
             <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#777777]">Token savings</p>
-            <span className="font-mono text-[9px] text-[#8b8b8b]">No requests yet</span>
+            <span className="font-mono text-[9px] text-[#8b8b8b]">Share savings</span>
           </div>
-          <div className="mt-3 grid min-h-20 place-items-center rounded-md border border-dashed border-[#d8d8d8] bg-white px-4 text-center">
-            <div>
-              <MemoryStick className="mx-auto h-5 w-5 text-[#a2a2a2]" strokeWidth={1.4} />
-              <p className="mt-2 text-[10px] font-medium text-[#555555]">Savings begin with the first proxied request.</p>
-              <p className="mt-1 text-[9px] text-[#929292]">Original, forwarded, and injected tokens will resolve here.</p>
-            </div>
+          <p className="mt-1 text-[8px] leading-3.5 text-[#8b8b8b]">
+            Original and forwarded input are gateway-side estimates recorded before provider delivery.
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">
+            {[
+              ["Requests", "0"],
+              ["Original input", "0 tok"],
+              ["Forwarded input", "0 tok"],
+              ["Net input change", "unchanged"],
+              ["Estimated input savings", "US$0.00"],
+              ["Memory injected", "0 tok"],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <p className="text-[9px] text-[#777777]">{label}</p>
+                <p className="mt-1 font-mono text-[10px] font-medium text-[#303030]">{value}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -7,15 +7,13 @@ import {
   Play,
   RefreshCw,
   SearchCheck,
-  ShieldX,
 } from "lucide-react";
 import { UsageQuotaPanel } from "@/components/landing/UsageQuotaPanel";
 
-type OperationalView = "recall" | "refusals" | "keys" | "usage" | "channels";
+type OperationalView = "recall" | "keys" | "usage" | "channels";
 
 export function OperationalPreviewPanel({ view }: { view: OperationalView }) {
   if (view === "recall") return <RecallPanel />;
-  if (view === "refusals") return <RefusalsPanel />;
   if (view === "keys") return <KeysPanel />;
   if (view === "usage") return <UsageQuotaPanel />;
   return <ChannelPanel />;
@@ -33,71 +31,76 @@ function PageIntro({ eyebrow, title, body }: { eyebrow: string; title: string; b
 
 function RecallPanel() {
   const [ran, setRan] = useState(false);
+  const [tab, setTab] = useState<"playground" | "history">("playground");
   return (
     <div className="mx-auto max-w-4xl">
-      <PageIntro eyebrow="RECALL PLAYGROUND" title="Try SPM before the model sees it" body="Store a memory, ask a question, and inspect what the evidence gate admits or refuses." />
-      <div className="mt-5 grid gap-3 lg:grid-cols-2">
+      <PageIntro eyebrow="RECALL PLAYGROUND" title="Try SPM before the model sees it" body="Try SPM. Store a memory, ask a question, watch SPM pass or honestly refuse." />
+      <div className="mt-4 flex w-fit rounded-md border border-[#d8d8d8] bg-white p-0.5" role="tablist" aria-label="Recall views">
+        {(["playground", "history"] as const).map((item) => (
+          <button
+            key={item}
+            type="button"
+            role="tab"
+            aria-selected={tab === item}
+            onClick={() => setTab(item)}
+            className={`rounded-[5px] px-3 py-1.5 text-[10px] font-medium capitalize transition-colors duration-150 ${
+              tab === item ? "bg-[#161616] text-white" : "text-[#6f6f6f] hover:text-[#222]"
+            }`}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+      {tab === "history" ? (
+        <section className="mt-3 rounded-lg border border-[#d8d8d8] bg-white p-4">
+          <p className="text-[10px] text-[#848484]">Recall history appears here after the first run.</p>
+        </section>
+      ) : (
+      <>
+      <div className="mt-3 grid gap-3 lg:grid-cols-2">
         <section className="rounded-lg border border-[#d8d8d8] bg-white p-4">
           <div className="flex items-center gap-2 text-[11px] font-semibold"><span className="grid h-5 w-5 place-items-center rounded-full bg-[#171717] font-mono text-[8px] text-white">1</span>Ingest a memory</div>
           <label className="mt-3 block text-[9px] text-[#737373]">Memory text</label>
           <div className="mt-1.5 min-h-20 rounded-md border border-[#d8d8d8] bg-white p-3 text-[10px] leading-4 text-[#4f4f4f]">The Polaris release candidate completed its evidence-gate review on August 18.</div>
-          <button type="button" className="mt-3 rounded-md border border-[#d7d7d7] bg-white px-3 py-1.5 text-[9px] font-medium">Stored in demo workspace</button>
+          <button type="button" className="mt-3 rounded-md border border-[#d7d7d7] bg-white px-3 py-1.5 text-[9px] font-medium">Store</button>
         </section>
         <section className="rounded-lg border border-[#d8d8d8] bg-white p-4">
           <div className="flex items-center gap-2 text-[11px] font-semibold"><span className="grid h-5 w-5 place-items-center rounded-full bg-[#171717] font-mono text-[8px] text-white">2</span>Ask a question</div>
           <label className="mt-3 block text-[9px] text-[#737373]">Question</label>
           <div className="mt-1.5 min-h-20 rounded-md border border-[#d8d8d8] bg-white p-3 text-[10px] leading-4 text-[#4f4f4f]">When did the Polaris release candidate complete evidence-gate review?</div>
-          <button type="button" onClick={() => setRan(true)} className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-[#151515] px-3 py-1.5 text-[9px] font-medium text-white"><Play className="h-3 w-3" fill="currentColor" />Run recall</button>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <button type="button" onClick={() => setRan(true)} className="inline-flex items-center gap-1.5 rounded-md bg-[#151515] px-3 py-1.5 text-[9px] font-medium text-white"><Play className="h-3 w-3" fill="currentColor" />Recall</button>
+            <span className="text-[8px] text-[#9a9a9a]">Try keywords: secret · draft · other tenant</span>
+          </div>
         </section>
       </div>
       <section className="mt-3 rounded-lg border border-[#d8d8d8] bg-white p-4" aria-live="polite">
-        <div className="flex items-center justify-between"><p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#777777]">Result trace</p><span className="font-mono text-[8px] text-[#8a8a8a]">FIXED DEMO</span></div>
+        <div className="flex items-center justify-between"><p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#777777]">Result</p><span className="font-mono text-[8px] text-[#8a8a8a]">FIXED DEMO</span></div>
         {ran ? (
           <div className="mt-3 grid gap-2.5 sm:grid-cols-[1fr_auto] sm:items-center">
             <div><p className="text-[11px] font-semibold">August 18.</p><p className="mt-1 text-[9px] leading-4 text-[#747474]">1 candidate admitted · exact source span attached · no unsupported candidates forwarded.</p></div>
             <span className="rounded-full border border-[#d8d8d8] bg-white px-2.5 py-1 font-mono text-[8px] font-semibold text-[#242424]">PASS · 0.982</span>
           </div>
-        ) : <p className="mt-3 text-[10px] text-[#848484]">Run the fixed question to reveal its evidence trace.</p>}
+        ) : <p className="mt-3 text-[10px] text-[#848484]">Run a recall to see SPM in action.</p>}
       </section>
-    </div>
-  );
-}
-
-const REFUSALS = [
-  ["req_demo_7f21", "no_candidate", "0", "14:32:18"],
-  ["req_demo_39ac", "below_threshold", "2", "13:08:44"],
-  ["req_demo_12d8", "source_conflict", "3", "11:51:06"],
-] as const;
-
-function RefusalsPanel() {
-  const [selected, setSelected] = useState(0);
-  return (
-    <div className="mx-auto max-w-4xl">
-      <PageIntro eyebrow="REFUSALS" title="Silence is an observable outcome" body="Every refusal retains its gate reason, evidence count, and request receipt." />
-      <div className="mt-5 grid grid-cols-3 gap-2.5">
-        {[["Refusals", "7"], ["Refusal rate", "2.3%"], ["Unsupported passes", "0"]].map(([label, value]) => <div key={label} className="rounded-lg border border-[#d8d8d8] bg-white p-3"><p className="text-[8px] text-[#7b7b7b]">{label}</p><p className="mt-1 font-mono text-lg font-semibold">{value}</p></div>)}
-      </div>
-      <div className="mt-3 overflow-hidden rounded-lg border border-[#d8d8d8] bg-white">
-        <div className="grid grid-cols-[1.15fr_1.2fr_.55fr_.7fr] border-b border-[#e2e2e2] bg-white px-3 py-2 font-mono text-[8px] uppercase tracking-[0.12em] text-[#7b7b7b]"><span>Request</span><span>Gate reason</span><span>Evidence</span><span>Time</span></div>
-        {REFUSALS.map((row, index) => <button key={row[0]} type="button" onClick={() => setSelected(index)} className={`grid w-full grid-cols-[1.15fr_1.2fr_.55fr_.7fr] items-center bg-white px-3 py-2.5 text-left font-mono text-[9px] ${selected === index ? "shadow-[inset_2px_0_0_#111]" : "hover:shadow-[inset_2px_0_0_#111]"}`}><span>{row[0]}</span><span>{row[1]}</span><span>{row[2]}</span><span>{row[3]}</span></button>)}
-      </div>
-      <div className="mt-3 flex items-start gap-3 rounded-lg border border-[#d8d8d8] bg-white p-3.5"><ShieldX className="mt-0.5 h-4 w-4 text-[#777777]" strokeWidth={1.5} /><div><p className="text-[10px] font-semibold">{REFUSALS[selected][1]}</p><p className="mt-1 text-[9px] leading-4 text-[#767676]">The request stopped at the evidence gate. Nothing was handed downstream to the LLM.</p></div></div>
+      </>
+      )}
     </div>
   );
 }
 
 const ROUTES = [
-  ["GET", "/health", "Service and embedding mode"],
-  ["POST", "/v1/chat/completions", "OpenAI-compatible chat"],
-  ["POST", "/v1/responses", "OpenAI-compatible responses"],
-  ["POST", "/v1/messages", "Anthropic-compatible messages"],
+  ["GET", "/health", "Service mode and embedding mode."],
+  ["POST", "/v1/chat/completions", "OpenAI-compatible Chat Completions with context compression."],
+  ["POST", "/v1/responses", "OpenAI-compatible Responses with context compression."],
+  ["POST", "/v1/messages", "Anthropic-compatible Messages with context compression."],
 ] as const;
 
 function KeysPanel() {
   const [copied, setCopied] = useState("");
   return (
     <div className="mx-auto max-w-4xl">
-      <PageIntro eyebrow="API & TOKENS" title="Public Gateway API" body="Use scoped SPM keys with the supported provider-compatible endpoints. Provider credentials stay outside memory." />
+      <PageIntro eyebrow="API & TOKENS" title="Public Gateway API" body="Use your SPM key with the supported OpenAI and Anthropic-compatible /v1 endpoints. /v2 is an internal console/BFF contract — do not call it directly." />
       <div className="mt-5 overflow-hidden rounded-lg border border-[#d8d8d8] bg-white">
         {ROUTES.map(([method, path, note]) => <div key={path} className="grid grid-cols-[42px_1fr_auto] items-center gap-2 border-b border-[#e4e4e4] px-3 py-2.5 last:border-0"><span className="font-mono text-[8px] font-semibold text-[#5f5f5f]">{method}</span><div><code className="text-[10px] font-semibold">{path}</code><p className="mt-0.5 text-[8px] text-[#868686]">{note}</p></div><button type="button" onClick={() => setCopied(path)} aria-label={`Copy ${path}`} className="rounded-md p-1.5 text-[#777777] hover:ring-1 hover:ring-[#d8d8d8]"><Copy className="h-3 w-3" />{copied === path && <span className="sr-only">Copied</span>}</button></div>)}
       </div>
@@ -114,7 +117,7 @@ function ChannelPanel() {
   const details = [["Service", "ok"], ["Runtime", "saas"], ["Memory vectorization", "provider"], ["Active tier", "L1"], ["Region", "local"]];
   return (
     <div className="mx-auto max-w-4xl">
-      <div className="flex items-start justify-between gap-3"><PageIntro eyebrow="CHANNEL STATUS" title="Health, without guesswork" body="Live-shaped service state mirrors the production health contract without connecting this preview to production." /><button type="button" onClick={() => setRefreshed(true)} className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#d7d7d7] bg-white px-2.5 py-1.5 text-[9px] font-medium"><RefreshCw className={`h-3 w-3 ${refreshed ? "animate-spin" : ""}`} />Refresh</button></div>
+      <div className="flex items-start justify-between gap-3"><PageIntro eyebrow="CHANNEL STATUS" title="Health, without guesswork" body="Live channel status from the service health contract. This preview mirrors the production shape without connecting to production." /><button type="button" onClick={() => setRefreshed(true)} className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#d7d7d7] bg-white px-2.5 py-1.5 text-[9px] font-medium"><RefreshCw className={`h-3 w-3 ${refreshed ? "animate-spin" : ""}`} />Refresh</button></div>
       <section className="mt-5 overflow-hidden rounded-lg border border-[#d8d8d8] bg-white">
         <div className="flex items-center justify-between border-b border-[#e1e1e1] bg-white px-4 py-3"><code className="text-[10px] font-semibold">GET /health</code><span className="inline-flex items-center gap-1.5 rounded-full border border-[#d8d8d8] bg-white px-2.5 py-1 font-mono text-[8px] font-semibold text-[#242424]"><span className="h-1.5 w-1.5 rounded-full bg-[#181818]" />200 OK</span></div>
         <dl className="divide-y divide-[#e8e8e8]">{details.map(([label, value]) => <div key={label} className="grid grid-cols-[1fr_auto] items-center px-4 py-3"><dt className="text-[10px] text-[#696969]">{label}</dt><dd className="inline-flex items-center gap-2 font-mono text-[10px] font-medium"><Check className="h-3 w-3 text-[#303030]" />{value}</dd></div>)}</dl>

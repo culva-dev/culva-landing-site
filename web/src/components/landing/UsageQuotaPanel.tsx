@@ -7,9 +7,9 @@ const FLOW = [
 ] as const;
 
 const QUOTAS = [
-  { label: "Ingest requests", value: "0 / 30", note: "active window", used: "0%" },
+  { label: "Ingest requests", value: "0 / 10", note: "active window", used: "0%" },
   { label: "Ingest bytes", value: "0 B / 976.6 KiB", note: "active window", used: "0%" },
-  { label: "Stored memories", value: "19 / 10,000", note: "starter plan", used: "0.19%" },
+  { label: "Stored memories", value: "0 / 1,000", note: "free plan", used: "0%" },
 ] as const;
 
 export function UsageQuotaPanel() {
@@ -20,7 +20,7 @@ export function UsageQuotaPanel() {
           <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7f7f7f]">Usage &amp; quota</p>
           <h3 className="mt-1.5 text-2xl font-semibold tracking-[-0.035em]">Request telemetry, at a glance</h3>
           <p className="mt-1.5 max-w-2xl text-[11px] leading-4 text-[#696969]">
-            Compression, recall activity, and allowance state resolve into one fixed instrument panel.
+            Recall, ingest, and refusal counts for the current quota window.
           </p>
         </div>
         <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#d8d8d8] bg-white px-2.5 py-1 font-mono text-[8px] font-medium text-[#242424]">
