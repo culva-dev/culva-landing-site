@@ -127,9 +127,10 @@
               <h2 class="text-2xl font-semibold tracking-tight">Core capabilities</h2>
               <ul class="mt-4 space-y-2 text-sm leading-6 text-muted-foreground">
                 <li>Evidence-gated recall with explicit refusal when memory cannot support an answer.</li>
-                <li>Deterministic context compression without an added generative LLM call in the memory path.</li>
+                <li>Deterministic context compression — zero LLM calls in compression. Deep evidence review runs on SPM-operated models, never your provider; your provider is only called to generate the answer, and only that call appears as provider tokens on your receipt.</li>
                 <li>Provenance, tenant and namespace controls, deletion evidence, and signed request receipts.</li>
                 <li>Hosted Provider Proxy, Local Proxy, and MCP integration boundaries.</li>
+                <li>Memory that evolves: when a preference, configuration, or decision changes, SPM records the current state and keeps the earlier state as history — nothing is silently overwritten.</li>
               </ul>
             </div>
           </section>

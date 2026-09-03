@@ -135,7 +135,7 @@ function HeroSection() {
               {PRODUCT_NAME} is governed long-term memory for AI agents. Connect through the Hosted
               Provider Proxy, Local Proxy, or MCP for evidence-gated recall and deterministic
               compression. Fast recall adds no generative LLM call; deep evidence collection
-              runs only when a query truly needs it — and shows up on the receipt.
+              runs only when a query truly needs it — and reports its spend on every response.
             </p>
           </div>
         </Reveal>
@@ -311,7 +311,7 @@ const ZERO_LLM_CARDS = [
   },
   {
     title: "Deep spend is visible, not hidden",
-    body: "When deep evidence collection does run, its provider tokens are itemized on the request receipt. Cost-bearing recall is an auditable event, never a silent surcharge.",
+    body: "Deep recall reports exactly what it spent — rounds, selector tokens, and latency — on every response. The request receipt itemizes the answer call's provider tokens.",
   },
   {
     title: "One memory, every provider",
@@ -341,7 +341,8 @@ function ZeroLlmSection() {
           <p className="mb-12 max-w-2xl text-sm leading-relaxed text-[#a1a1aa]">
             Fast recall adds no generative call to remember — retrieval uses dedicated embedding
             and reranking, and memory decisions stay code. Auto escalates only low-confidence
-            queries to deep evidence collection, whose spend is itemized on the receipt.
+            queries to deep evidence collection, which reports its rounds, selector tokens, and
+            latency on every response.
           </p>
         </Reveal>
         <div className="grid gap-4 sm:grid-cols-2">
