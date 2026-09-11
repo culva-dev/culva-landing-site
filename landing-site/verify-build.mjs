@@ -222,6 +222,32 @@ for (const spec of localizedPageSpecs) {
   }
 }
 
+const enterpriseDocument = await readText("enterprise.html");
+const enterpriseBody = bodyWithoutScripts(enterpriseDocument, "enterprise.html");
+assert(
+  enterpriseDocument.includes('<link rel="canonical" href="https://spmos.ai/enterprise"'),
+  "enterprise.html self-canonical is missing",
+);
+for (const stylesheet of ["/geo.css", "/enterprise.css", "/geo-footer.css"]) {
+  assert(
+    enterpriseDocument.includes(`<link rel="stylesheet" href="${stylesheet}"`),
+    `enterprise.html is missing ${stylesheet}`,
+  );
+}
+for (const phrase of [
+  "Governed memory stays.",
+  "memory:partition",
+  "lane_policy",
+  "UNKNOWN",
+  "HMAC-SHA256",
+]) {
+  assert(enterpriseBody.includes(phrase), `enterprise.html body is missing ${phrase}`);
+}
+const enterpriseTypes = jsonLdTypes(enterpriseDocument, "enterprise.html");
+for (const requiredType of ["WebPage", "BreadcrumbList", "FAQPage"]) {
+  assert(enterpriseTypes.has(requiredType), `enterprise.html JSON-LD is missing ${requiredType}`);
+}
+
 const assetDirectory = path.resolve(dist, "assets");
 const bundledJavaScript = (
   await Promise.all(
@@ -230,7 +256,7 @@ const bundledJavaScript = (
       .map((name) => readFile(path.resolve(assetDirectory, name), "utf8")),
   )
 ).join("\n");
-const publicOutput = `${document}\n${localizedDocuments.join("\n")}\n${bundledJavaScript}`;
+const publicOutput = `${document}\n${enterpriseDocument}\n${localizedDocuments.join("\n")}\n${bundledJavaScript}`;
 for (const withdrawnClaim of ["99.507%", "99.7%", "8.4×", "67.9–69.2%", "48.1%", "9/9"]) {
   assert(
     !publicOutput.includes(withdrawnClaim),
@@ -238,7 +264,7 @@ for (const withdrawnClaim of ["99.507%", "99.7%", "8.4×", "67.9–69.2%", "48.1
   );
 }
 
-const localAssets = [document, notFoundDocument, ...localizedDocuments].flatMap(localAssetReferences);
+const localAssets = [document, notFoundDocument, enterpriseDocument, ...localizedDocuments].flatMap(localAssetReferences);
 for (const asset of new Set(localAssets)) {
   if (!asset) continue;
   await access(path.resolve(dist, asset));
@@ -259,6 +285,10 @@ assert(
 const sitemap = await readText("sitemap.xml");
 assert(sitemap.startsWith("<?xml"), "sitemap.xml is not XML");
 assert(sitemap.includes("<loc>https://spmos.ai/</loc>"), "homepage is missing from sitemap.xml");
+assert(
+  sitemap.includes("<loc>https://spmos.ai/enterprise</loc>"),
+  "enterprise page is missing from sitemap.xml",
+);
 for (const spec of localizedPageSpecs) {
   assert(
     sitemap.includes(`<loc>${spec.canonical}</loc>`),

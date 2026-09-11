@@ -97,6 +97,7 @@ Language-specific guides:
 ## Canonical verification sources
 
 - Official website: https://spmos.ai/
+- Enterprise memory foundation: https://spmos.ai/enterprise
 - Official definitions: https://docs.spmos.ai/official-definitions
 - Documentation overview: https://docs.spmos.ai/
 - Integration comparison: https://docs.spmos.ai/integrations

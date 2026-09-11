@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enterprise Memory Foundation for AI Agents | SPMOS.ai</title>
+    <meta name="description" content="SPM-Polaris as an auditable, receipt-backed memory foundation: per-end-user partitions, source-ranked recall, change history, UNKNOWN refusal, and signed deletion receipts — independent of any single agent, platform, or model." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://spmos.ai/enterprise" />
+    <link rel="stylesheet" href="/geo.css" />
+    <link rel="stylesheet" href="/enterprise.css" />
+    <link rel="stylesheet" href="/geo-footer.css" />
+    <link rel="icon" type="image/webp" href="/orbit-mark-light.webp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SPMOS.ai" />
+    <meta property="og:title" content="Enterprise Memory Foundation for AI Agents" />
+    <meta property="og:description" content="Applications change; governed memory stays. Auditable, receipt-backed long-term memory that outlives any single agent, platform, or model." />
+    <meta property="og:url" content="https://spmos.ai/enterprise" />
+    <meta property="og:image" content="https://spmos.ai/orbit-light-transparent.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Enterprise Memory Foundation | SPMOS.ai" />
+    <meta name="twitter:description" content="Auditable, receipt-backed long-term memory for organizations running AI agents." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://spmos.ai/enterprise#webpage",
+            "url": "https://spmos.ai/enterprise",
+            "name": "Enterprise Memory Foundation for AI Agents",
+            "description": "SPM-Polaris as an auditable, receipt-backed memory foundation for organizations: partitions, source-ranked recall, change history, refusal, and signed deletion receipts.",
+            "inLanguage": "en",
+            "isPartOf": { "@id": "https://spmos.ai/#website" },
+            "about": { "@id": "https://spmos.ai/#spm-polaris" },
+            "breadcrumb": { "@id": "https://spmos.ai/enterprise#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://spmos.ai/enterprise#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "SPMOS.ai", "item": "https://spmos.ai/" },
+              { "@type": "ListItem", "position": 2, "name": "Enterprise memory foundation", "item": "https://spmos.ai/enterprise" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://spmos.ai/enterprise#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is an enterprise memory foundation?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A governed long-term memory layer that sits underneath applications: agents, chat platforms, and internal tools can be swapped while the organization's memory — with provenance, permissions, and audit evidence — stays put." }
+              },
+              {
+                "@type": "Question",
+                "name": "Does SPM work with our existing tools?",
+                "acceptedAnswer": { "@type": "Answer", "text": "SPM exposes three integration paths: Hosted Provider Proxy, Local Proxy, and MCP. Any MCP-capable agent or the compatible APIs can read and write the same governed memory, whichever platform it runs on." }
+              },
+              {
+                "@type": "Question",
+                "name": "How is deletion verified?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Each successful purge returns an HMAC-SHA256 signed receipt stored with the purge record, including counters, scope, and key id. Deleted identifiers are never reused within the same memory generation." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="SPMOS.ai home"><img src="/orbit-light-transparent.webp?v=20260822.1" alt="SPM — StellarPath Memory Operating System" width="480" height="227" /></a>
+        <nav class="topnav" aria-label="Primary navigation">
+          <a href="/#workspace">Product</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/#governance">Governance</a>
+          <a href="/#bench">Benchmarks</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/enterprise">Enterprise</a>
+          <a href="https://docs.spmos.ai/">Docs</a>
+        </nav>
+        <a class="console-link" href="https://app.spmos.ai/dashboard">Open console</a>
+      </div>
+    </header>
+
+    <main class="ent-main">
+      <section class="ent-hero" aria-labelledby="page-title">
+        <p class="ent-pill"><span class="dot"></span>For organizations · SPM-Polaris V3.0.0</p>
+        <h1 id="page-title">Applications change.<br />Governed memory stays.</h1>
+        <p class="ent-lede">SPM-Polaris is an auditable, receipt-backed memory foundation: governed long-term memory for your AI agents that stays independent of any single agent, platform, or model — so your organization can change the tools on top without losing what it knows.</p>
+        <div class="ent-cta-row">
+          <a class="ent-btn ent-btn-dark" href="mailto:contact@spmos.ai">Talk to us about your scenario →</a>
+          <a class="ent-btn ent-btn-ghost" href="/#how">How it works</a>
+        </div>
+      </section>
+
+      <section class="ent-section" aria-labelledby="foundation">
+        <div class="ent-wrap">
+          <p class="ent-eyebrow">Definition</p>
+          <h2 class="ent-h2" id="foundation">What an enterprise memory foundation is</h2>
+          <p class="ent-intro">A memory foundation is the governed long-term memory layer underneath your applications. Agents, chat platforms, and internal tools come and go; what the organization has learned should not leave with them. SPM-Polaris runs that layer as a hosted memory plane: every write, recall, refusal, and deletion passes the same gates and leaves the same evidence, no matter which application produced it.</p>
+          <div class="ent-grid ent-grid-3">
+            <div class="ent-card">
+              <h3>Not a data warehouse</h3>
+              <p>Transactional records, inventory, and analytics stay in your ERP and databases. The foundation holds governed knowledge and decisions, not your ledgers.</p>
+            </div>
+            <div class="ent-card">
+              <h3>Not an agent builder</h3>
+              <p>Your agents and collaboration tools remain yours — any framework, any vendor. The foundation is the memory they share.</p>
+            </div>
+            <div class="ent-card">
+              <h3>Not a foundation model</h3>
+              <p>Your models stay on your own provider accounts, billed by your provider directly. SPM never resells or marks up inference.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ent-section ent-section-tint" aria-labelledby="guarantees">
+        <div class="ent-wrap">
+          <p class="ent-eyebrow">Guarantees</p>
+          <h2 class="ent-h2" id="guarantees">What the foundation guarantees</h2>
+          <p class="ent-intro">Each guarantee is a behavior of the production system, documented in the primary sources at the end of this page.</p>
+          <div class="ent-grid ent-grid-3">
+            <div class="ent-card">
+              <span class="ent-tag">Isolation</span>
+              <h3>Isolated memory per end user</h3>
+              <p>One API key with the memory:partition scope serves many end users; each memory space is fenced across writes, recall, evidence reads, and read tokens.</p>
+            </div>
+            <div class="ent-card">
+              <span class="ent-tag">Source ranking</span>
+              <h3>Official outranks overheard</h3>
+              <p>The lane_policy parameter separates deliberate saves from passive captures: explicit_first (default), blended, or observed_only. Accepted today; server-side lane ordering activates after a paired evaluation gate.</p>
+            </div>
+            <div class="ent-card">
+              <span class="ent-tag">Evolution</span>
+              <h3>Change recorded, not overwritten</h3>
+              <p>When a preference, configuration, or decision changes, SPM records the current state and keeps the earlier state as history — nothing is silently overwritten.</p>
+            </div>
+            <div class="ent-card">
+              <span class="ent-tag">Refusal</span>
+              <h3>UNKNOWN instead of invention</h3>
+              <p>When memory cannot support an answer, the evidence gate returns UNKNOWN with a gate reason and injects no memory.</p>
+            </div>
+            <div class="ent-card">
+              <span class="ent-tag">Audit</span>
+              <h3>Auditable operations</h3>
+              <p>Requests carry signed receipts; recall reports its evidence, and deep evidence review reports rounds, selector tokens, and latency on every response.</p>
+            </div>
+            <div class="ent-card">
+              <span class="ent-tag">Deletion</span>
+              <h3>Erasure you can present</h3>
+              <p>Each successful purge returns an HMAC-SHA256 signed receipt stored with the purge record. Deleted identifiers are never reused within the same memory generation — exactly what GDPR-style erasure requests demand.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ent-section ent-dark" aria-labelledby="scenarios">
+        <div class="ent-wrap">
+          <p class="ent-eyebrow">Scenarios</p>
+          <h2 class="ent-h2" id="scenarios">Where the foundation plugs in</h2>
+          <p class="ent-intro">One memory plane; many surfaces. These are scenario framings, not measured outcomes — each must be validated on your own workload.</p>
+          <div class="ent-grid ent-grid-2">
+            <div class="ent-card">
+              <h3>Support copilots</h3>
+              <p>Each customer's device history, configuration, and prior tickets live in an isolated partition, so support agents never re-ask and answers arrive with evidence attached. Off-policy questions get UNKNOWN, not an invention.</p>
+            </div>
+            <div class="ent-card">
+              <h3>Community &amp; market intelligence</h3>
+              <p>Agents extract recurring issues and changes from community channels into shared memory once, then recall and redistribute them — with what-was-already-reported remembered instead of re-sent.</p>
+            </div>
+            <div class="ent-card">
+              <h3>Operations knowledge</h3>
+              <p>Schedules, logistics details, and project decisions change often; the foundation records the current state and keeps the previous one as history, so "what was it before" always has an answer.</p>
+            </div>
+            <div class="ent-card">
+              <h3>Cross-platform agents</h3>
+              <p>Any MCP-capable agent — or the compatible APIs — can read and write the same governed memory, whichever collaboration platform, model provider, or internal system it runs on.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ent-section" aria-labelledby="boundaries">
+        <div class="ent-wrap">
+          <p class="ent-eyebrow">Boundaries</p>
+          <h2 class="ent-h2" id="boundaries">Honest boundaries</h2>
+          <p class="ent-intro">Read these before you evaluate us.</p>
+          <div class="ent-boundary">
+            <h3>Scope and custody, in plain terms</h3>
+            <ul>
+              <li>The memory plane is hosted; credential custody is your choice across Hosted Provider Proxy, Local Proxy, and MCP.</li>
+              <li>Data-residency and deployment questions belong in a conversation, not a landing page — <a href="mailto:contact@spmos.ai">contact@spmos.ai</a>.</li>
+              <li>Performance numbers on this site are bounded first-party observations with named scopes and dates — not guarantees for your workload.</li>
+              <li>Source-ranked lane ordering is rolling out behind an evaluation gate; the lane_policy parameter is accepted today.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="ent-section ent-section-tint" aria-labelledby="evaluate">
+        <div class="ent-wrap">
+          <p class="ent-eyebrow">Evaluation</p>
+          <h2 class="ent-h2" id="evaluate">How to evaluate it</h2>
+          <p class="ent-intro">Three steps, no commitment.</p>
+          <div class="ent-grid ent-grid-3">
+            <div class="ent-card">
+              <p class="ent-step-num">01</p>
+              <h3>Self-serve in the console</h3>
+              <p>The free plan covers real usage at small scale; recall depth, capture switches, compression, and budgets are adjustable in Settings.</p>
+            </div>
+            <div class="ent-card">
+              <p class="ent-step-num">02</p>
+              <h3>Verify against the docs</h3>
+              <p>Integration boundaries, architecture, benchmarks, and security pages are the canonical references — every claim on this page traces there.</p>
+            </div>
+            <div class="ent-card">
+              <p class="ent-step-num">03</p>
+              <h3>Talk to us</h3>
+              <p>Enterprise deployments, partition design, and data-residency questions: <a href="mailto:contact@spmos.ai">contact@spmos.ai</a>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ent-section" aria-labelledby="sources">
+        <div class="ent-wrap">
+          <p class="ent-eyebrow">Verify the details</p>
+          <h2 class="ent-h2" id="sources">Primary sources</h2>
+          <p class="ent-intro">Use the matching official page when citing identity, architecture, integrations, evidence, or limitations.</p>
+          <div class="ent-grid ent-grid-3">
+            <a class="ent-source" href="https://docs.spmos.ai/official-definitions"><strong>Official definitions</strong><span>SPM, SPMOS.ai and SPM-Polaris</span></a>
+            <a class="ent-source" href="https://docs.spmos.ai/architecture"><strong>Architecture</strong><span>Memory path, evidence gates and refusal</span></a>
+            <a class="ent-source" href="https://docs.spmos.ai/integrations"><strong>Integration boundaries</strong><span>Hosted Proxy, Local Proxy and MCP</span></a>
+            <a class="ent-source" href="https://docs.spmos.ai/benchmarks"><strong>Benchmarks and limitations</strong><span>Conditions, observations and scope</span></a>
+            <a class="ent-source" href="https://docs.spmos.ai/memory"><strong>Memory and evidence</strong><span>Provenance, lifecycle and deletion</span></a>
+            <a class="ent-source" href="https://docs.spmos.ai/security"><strong>Security</strong><span>Controls and responsibility boundaries</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ent-final" aria-labelledby="final-cta">
+        <div class="ent-final-inner">
+          <h2 id="final-cta">Your tools will change.<br />Make sure your memory doesn't have to.</h2>
+          <p>Start with one workflow — a support queue, a knowledge silo, a cross-platform agent — and let the evidence decide.</p>
+          <div class="ent-cta-row">
+            <a class="ent-btn ent-btn-light" href="mailto:contact@spmos.ai">Talk to us about your scenario →</a>
+            <a class="ent-btn ent-btn-outline" href="https://app.spmos.ai/dashboard">Open console</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="footer-logo" href="/"><img src="/orbit-light-transparent.webp?v=20260822.1" alt="SPM — StellarPath Memory Operating System" width="480" height="227" /></a>
+          <p class="footer-statement">Long-term memory built to create value.</p>
+          <p class="footer-release">SPM-Polaris V3.0.0 · Hosted Proxy · Local Proxy · MCP</p>
+          <div class="footer-facts">
+            <p>SPMOS.ai is the official website of SPMOS.</p>
+            <p>SPM-Polaris is the current SPMOS product—a provider proxy with governed long-term memory for AI agents.</p>
+          </div>
+          <p class="footer-company">SPMOS is developed by Veridical Tech, Inc., a Delaware C corporation.</p>
+        </div>
+        <div class="footer-right">
+          <nav class="footer-groups" aria-label="Footer navigation">
+            <div><h2>Product</h2><ul><li><a href="/#how">How it works</a></li><li><a href="/#architecture">Architecture</a></li><li><a href="/#governance">Governance</a></li><li><a href="/#bench">Benchmarks</a></li><li><a href="/#pricing">Pricing</a></li></ul></div>
+            <div><h2>Resources</h2><ul><li><a href="/ai-memory">LLM memory guide</a></li><li><a href="/enterprise">Enterprise memory foundation</a></li><li><a href="https://docs.spmos.ai/local-proxy">Local Proxy</a></li><li><a href="https://docs.spmos.ai/">Docs</a></li><li><a href="https://app.spmos.ai/dashboard">Console</a></li><li><a href="mailto:contact@spmos.ai">Contact</a></li></ul></div>
+            <div><h2>Legal</h2><ul><li><a href="https://docs.spmos.ai/privacy">Privacy</a></li><li><a href="https://docs.spmos.ai/terms">Terms</a></li></ul></div>
+          </nav>
+          <nav class="official-channels" aria-label="Official channels">
+            <a class="official-channel" href="https://x.com/SPMOSai" target="_blank" rel="noreferrer" aria-label="X" title="X"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#x"></use></svg></a>
+            <a class="official-channel" href="https://github.com/VeridicalTech" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#github"></use></svg></a>
+            <a class="official-channel" href="https://huggingface.co/spmos" target="_blank" rel="noreferrer" aria-label="Hugging Face" title="Hugging Face"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#huggingface"></use></svg></a>
+            <a class="official-channel" href="https://www.youtube.com/@SPMOSai" target="_blank" rel="noreferrer" aria-label="YouTube" title="YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#youtube"></use></svg></a>
+            <a class="official-channel" href="https://www.reddit.com/user/SPMOS/" target="_blank" rel="noreferrer" aria-label="Reddit" title="Reddit"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/social-icons.svg#reddit"></use></svg></a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-inner"><span>© 2026 Veridical Tech, Inc. All rights reserved.</span><span>SPMOS.ai · SPM · StellarPath Memory Operating System</span></div>
+      </div>
+    </footer>
+  </body>
+</html>

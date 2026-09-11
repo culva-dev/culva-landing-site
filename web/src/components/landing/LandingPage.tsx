@@ -19,6 +19,7 @@ const NAV = [
   { id: "workspace", label: "Product" },
   { id: "architecture", label: "Architecture" },
   { id: "governance", label: "Governance" },
+  { id: "enterprise", label: "Enterprise", href: "/enterprise" },
   { id: "bench", label: "Benchmarks" },
   { id: "pricing", label: "Pricing" },
 ] as const;
@@ -57,6 +58,7 @@ const FOOTER_GROUPS = [
     label: "Resources",
     links: [
       { label: "LLM memory guide", href: "/ai-memory" },
+      { label: "Enterprise", href: "/enterprise" },
       {
         label: "Local Proxy",
         href: "https://docs.spmos.ai/local-proxy",
@@ -132,10 +134,12 @@ function HeroSection() {
               through.
             </p>
             <p className="mx-auto mt-4 max-w-[72ch] text-pretty text-base leading-7 tracking-[-0.008em] text-muted-foreground">
-              {PRODUCT_NAME} is governed long-term memory for AI agents. Connect through the Hosted
-              Provider Proxy, Local Proxy, or MCP for evidence-gated recall and deterministic
-              compression. Fast recall adds no generative LLM call; deep evidence collection
-              runs only when a query truly needs it — and reports its spend on every response.
+              {PRODUCT_NAME} is an auditable, receipt-backed memory foundation: governed
+              long-term memory for AI agents — and for the organizations that run them. Connect
+              through the Hosted Provider Proxy, Local Proxy, or MCP for evidence-gated recall
+              and deterministic compression. Fast recall adds no generative LLM call; deep
+              evidence collection runs only when a query truly needs it — and reports its spend
+              on every response.
             </p>
           </div>
         </Reveal>
@@ -776,7 +780,7 @@ const USE_CASES = [
   },
   {
     title: "Enterprise knowledge",
-    body: "Placement controls, audit trails, and signed purge receipts give compliance something it can actually verify.",
+    body: "One governed memory layer shared across agents, chat tools, and internal systems — partitioned, auditable, and deletable with signed proof.",
   },
 ] as const;
 

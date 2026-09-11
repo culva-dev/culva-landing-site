@@ -5,6 +5,7 @@ import { LogoLockup } from "@/components/Logo";
 type NavigationItem = {
   id: string;
   label: string;
+  href?: string;
 };
 
 type LandingHeaderProps = {
@@ -32,7 +33,7 @@ export function LandingHeader({ consoleUrl, docsUrl, navigation }: LandingHeader
           {navigation.map((item) => (
             <a
               key={item.id}
-              href={`#${item.id}`}
+              href={item.href ?? `#${item.id}`}
               className="transition-colors hover:text-foreground"
             >
               {item.label}
@@ -78,7 +79,7 @@ export function LandingHeader({ consoleUrl, docsUrl, navigation }: LandingHeader
             {navigation.map((item) => (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={item.href ?? `#${item.id}`}
                 onClick={closeMenu}
                 className="flex min-h-11 items-center border-b border-border/70 text-sm font-medium text-foreground"
               >

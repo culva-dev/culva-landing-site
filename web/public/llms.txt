@@ -25,9 +25,14 @@ Recall is tiered: fast, auto (default), and deep. The fast path adds zero provid
 
 All three paths use the hosted SPM memory plane. Local Proxy is open source, but it is not an offline or self-hosted edition of the SPM memory plane.
 
+## For organizations
+
+SPM-Polaris serves as an auditable, receipt-backed memory foundation for organizations running AI agents: isolated per-end-user partitions (memory:partition scope), source-ranked recall via lane_policy, change history without silent overwrites, UNKNOWN refusal when evidence is insufficient, and HMAC-signed purge receipts for verifiable deletion. The memory plane stays independent of any single agent, chat platform, or internal tool.
+
 ## Primary sources
 
 - [Official website](https://spmos.ai/)
+- [Enterprise memory foundation](https://spmos.ai/enterprise)
 - [LLM memory system guide — English](https://spmos.ai/ai-memory)
 - [LLM 记忆系统指南 — 中文](https://spmos.ai/zh/ai-memory)
 - [LLMメモリシステムガイド — 日本語](https://spmos.ai/ja/ai-memory)
