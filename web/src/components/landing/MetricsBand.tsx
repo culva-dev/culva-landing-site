@@ -3,9 +3,9 @@ import { PRODUCT_RELEASE } from "@/lib/product";
 
 const OBSERVATIONS = [
   {
-    value: "99.45%",
-    label: "Less provider input",
-    detail: "66,265 original → 365 forwarded; 279 recalled · one eligible hosted request",
+    value: "66,265 → 365",
+    label: "Provider-input reduction · example",
+    detail: "One eligible hosted request; not an average — 0% reduction is common for short or new conversations",
   },
   {
     value: "43k–53k tok",

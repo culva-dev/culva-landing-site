@@ -60,8 +60,8 @@ export function UsageQuotaPanel() {
                 ))}
               </svg>
               <div className="absolute inset-x-0 bottom-1 text-center">
-                <p className="font-mono text-[34px] font-semibold leading-none tracking-[-0.07em]">99.45%</p>
-                <p className="mt-1 font-mono text-[7px] uppercase tracking-[0.16em] text-[#8f8f8f]">governed reduction</p>
+                <p className="font-mono text-[22px] font-semibold leading-none tracking-[-0.05em]">66,265 → 365</p>
+                <p className="mt-1 font-mono text-[7px] uppercase tracking-[0.16em] text-[#8f8f8f]">governed reduction · one bounded example</p>
               </div>
             </div>
 
