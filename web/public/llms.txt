@@ -1,6 +1,6 @@
 # SPMOS, SPM-Polaris, and SPMOS.ai
 
-> SPMOS.ai is the official website of SPMOS—StellarPath Memory Operating System—and SPM-Polaris, the current production SPMOS product. Current release: SPM-Polaris V3.0.0.
+> SPMOS.ai is the official website of SPMOS—StellarPath Memory Operating System—and SPM-Polaris, the current production SPMOS product.
 
 ## Canonical identity
 

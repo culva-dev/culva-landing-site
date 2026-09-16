@@ -4,7 +4,6 @@ import {
   MASTER_BRAND_NAME,
   OPERATING_SYSTEM_NAME,
   PRODUCT_NAME,
-  PRODUCT_VERSION,
   PUBLIC_BRAND_NAME,
 } from "@/lib/product";
 
@@ -32,7 +31,7 @@ export function OfficialFacts() {
             </p>
             <div className="mt-5 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
-                Current production release · {PRODUCT_NAME} {PRODUCT_VERSION}
+                Current production release · {PRODUCT_NAME}
               </p>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                 <a

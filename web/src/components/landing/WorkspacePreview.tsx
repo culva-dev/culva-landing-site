@@ -46,7 +46,7 @@ export function WorkspacePreview() {
                 <span className="h-2 w-2 rounded-full bg-[#a0a0a0]" />
               </div>
               <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#707070] sm:text-[10px]">
-                Static product preview · SPM-Polaris V3.0.0
+                Static product preview · SPM-Polaris
               </span>
             </div>
 

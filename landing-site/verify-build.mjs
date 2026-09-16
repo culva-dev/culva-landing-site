@@ -66,7 +66,6 @@ for (const entity of [
   "SPMOS.ai",
   "SPM-Polaris",
   "StellarPath Memory Operating System",
-  "V3.0.0",
 ]) {
   assert(body.includes(entity), `initial body HTML is missing ${entity}`);
 }

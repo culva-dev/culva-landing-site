@@ -10,7 +10,7 @@ SPMOS—StellarPath Memory Operating System—is the governed long-term-memory s
 
 ### SPM-Polaris
 
-SPM-Polaris is the current production SPMOS product. The current public release is SPM-Polaris V3.0.0. It provides a provider proxy and memory interfaces backed by governed long-term memory for AI agents.
+SPM-Polaris is the current production SPMOS product. It provides a provider proxy and memory interfaces backed by governed long-term memory for AI agents.
 
 ### SPMOS.ai
 
