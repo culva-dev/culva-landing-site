@@ -150,48 +150,50 @@ export function HeroTerminal() {
 
   const toneClass =
     scene.tone === "pass"
-      ? "text-[#8a8a8a]"
+      ? "text-[var(--text-muted)]"
       : scene.tone === "refuse"
-        ? "text-[#fafafa]"
-        : "text-[#8a8a8a]";
+        ? "text-[var(--band-text)]"
+        : "text-[var(--text-muted)]";
 
   return (
     <div
       ref={terminalRef}
-      className="isolate overflow-hidden rounded-lg border border-[#262626] bg-[#0a0a0a] text-left shadow-2xl shadow-black/40"
+      className="isolate overflow-hidden rounded-lg border border-[var(--band-hairline)] bg-[var(--band)] text-left shadow-2xl shadow-black/40"
     >
-      <div className="flex h-9 items-center justify-between border-b border-[#262626] bg-[#121212] px-4">
+      <div className="flex h-9 items-center justify-between border-b border-[var(--band-hairline)] bg-[var(--band-raised)] px-4">
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-[#3f3f3f]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#525252]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[var(--text-muted)]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#737373]" />
-          <span className="ml-3 font-mono text-xs text-[#8a8a8a]">
+          <span className="ml-3 font-mono text-xs text-[var(--text-muted)]">
             api.spmos.ai — provider proxy, memory on
           </span>
         </div>
         <button
           onClick={onCopy}
-          className="flex items-center gap-1.5 font-mono text-xs text-[#8a8a8a] transition hover:text-[#fafafa]"
+          className="flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)] transition hover:text-[var(--band-text)]"
         >
           {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
       <div className="h-[320px] overflow-y-auto p-4 font-mono text-[13px] leading-relaxed sm:h-[280px]">
-        <pre className="whitespace-pre-wrap text-[#e5e5e5]">
+        <pre className="whitespace-pre-wrap text-[var(--hairline)]">
           <span className="text-[#737373]">$</span> {reqText}
-          {!reqDone && <span className="animate-pulse">▋</span>}
+          {/* Discrete terminal cursor: steps(1) blink reads as a machine, a
+              fade reads as a web page. */}
+          {!reqDone && <span className="cursor-blink">▋</span>}
         </pre>
         {showResponse && (
-          <pre className="mt-4 animate-fade-in whitespace-pre-wrap text-[#a3a3a3]">
-            <span className="text-[#8a8a8a]">← {scene.status} OK</span>
+          <pre className="mt-4 animate-fade-in whitespace-pre-wrap text-[var(--hairline-strong)]">
+            <span className="text-[var(--text-muted)]">← {scene.status} OK</span>
             {"\n"}
             {scene.response.split("\n").map((line, i) => (
               <span
                 key={i}
                 className={
                   line.includes("UNKNOWN") || line.includes("no_candidate")
-                    ? "font-semibold text-[#fafafa]"
+                    ? "font-semibold text-[var(--band-text)]"
                     : toneClass
                 }
               >

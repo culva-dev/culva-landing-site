@@ -10,10 +10,10 @@ function WorkspacePreviewPlaceholder() {
   return (
     <section
       aria-label="Loading product workspace preview"
-      className="selection-on-dark min-h-[44rem] border-y border-[#1b1b1b] bg-[#070707]"
+      className="selection-on-dark min-h-[44rem] border-y border-[var(--band-hairline)] bg-[#070707]"
     >
       <div className="mx-auto max-w-6xl px-6 py-16">
-        <div className="h-3 w-32 rounded-full bg-[#1a1a1a]" />
+        <div className="h-3 w-32 rounded-full bg-[var(--band-hairline)]" />
         <div className="mt-4 h-8 w-full max-w-lg rounded bg-[#111]" />
         <div className="mt-10 h-[30rem] rounded-lg border border-[#252525] bg-[#0b0b0b]" />
       </div>

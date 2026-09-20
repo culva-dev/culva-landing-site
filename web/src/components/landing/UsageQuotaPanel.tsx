@@ -24,7 +24,7 @@ export function UsageQuotaPanel() {
           </p>
         </div>
         <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#d8d8d8] bg-white px-2.5 py-1 font-mono text-[8px] font-medium text-[#242424]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#181818]" /> BOUNDED OBSERVATION
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--band-raised)]" /> BOUNDED OBSERVATION
         </span>
       </div>
 
@@ -77,7 +77,7 @@ export function UsageQuotaPanel() {
                 <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-[#777777]">Candidate handoff</p>
                 <p className="mt-1 text-[10px] font-medium">What entered. What survived. What memory supplied.</p>
               </div>
-              <span className="font-mono text-[8px] text-[#8a8a8a]">FIXED SNAPSHOT</span>
+              <span className="font-mono text-[8px] text-[var(--text-muted)]">FIXED SNAPSHOT</span>
             </div>
 
             <div className="mt-3 space-y-2.5">
@@ -92,7 +92,7 @@ export function UsageQuotaPanel() {
                       {metric.value} <span className="text-[7px] font-normal uppercase tracking-[0.1em] text-[#999999]">{metric.unit}</span>
                     </div>
                   </div>
-                  <div className="mt-1 h-1.5 overflow-hidden rounded-full border border-[#e5e5e5] bg-white">
+                  <div className="mt-1 h-1.5 overflow-hidden rounded-full border border-[var(--hairline)] bg-white">
                     <span
                       className="block h-full min-w-[3px] rounded-full bg-[#171717]"
                       style={{ width: metric.width }}
@@ -102,13 +102,13 @@ export function UsageQuotaPanel() {
               ))}
             </div>
 
-            <div className="mt-4 grid grid-cols-3 border-t border-[#e5e5e5] pt-3">
+            <div className="mt-4 grid grid-cols-3 border-t border-[var(--hairline)] pt-3">
               {[
                 ["Settled requests", "—"],
                 ["Recalls", "—"],
                 ["Refusal rate", "—"],
               ].map(([label, value], index) => (
-                <div key={label} className={index > 0 ? "border-l border-[#e5e5e5] pl-3" : ""}>
+                <div key={label} className={index > 0 ? "border-l border-[var(--hairline)] pl-3" : ""}>
                   <p className="text-[8px] text-[#7d7d7d]">{label}</p>
                   <p className="mt-1 font-mono text-base font-semibold tracking-[-0.04em]">{value}</p>
                 </div>
@@ -120,7 +120,7 @@ export function UsageQuotaPanel() {
 
       <section className="mt-3 grid overflow-hidden rounded-lg border border-[#d8d8d8] bg-white sm:grid-cols-[0.72fr_repeat(3,1fr)]">
         <div className="flex items-center gap-2.5 border-b border-[#e4e4e4] bg-white p-3 sm:border-b-0 sm:border-r">
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#181818] text-white">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--band-raised)] text-white">
             <TimerReset className="h-3.5 w-3.5" strokeWidth={1.6} />
           </span>
           <div>
@@ -135,8 +135,8 @@ export function UsageQuotaPanel() {
               {index === 2 ? <Database className="h-3 w-3 text-[#8f8f8f]" /> : <Activity className="h-3 w-3 text-[#8f8f8f]" />}
             </div>
             <p className="mt-1 font-mono text-[10px] font-semibold">{quota.value}</p>
-            <div className="mt-1.5 h-1 overflow-hidden rounded-full border border-[#e5e5e5] bg-white">
-              <span className="block h-full min-w-px rounded-full bg-[#1b1b1b]" style={{ width: quota.used }} />
+            <div className="mt-1.5 h-1 overflow-hidden rounded-full border border-[var(--hairline)] bg-white">
+              <span className="block h-full min-w-px rounded-full bg-[var(--band-hairline)]" style={{ width: quota.used }} />
             </div>
             <p className="mt-1 font-mono text-[7px] text-[#999999]">{quota.note}</p>
           </div>
@@ -151,7 +151,7 @@ export function UsageQuotaPanel() {
           href="https://docs.spmos.ai/benchmarks"
           target="_blank"
           rel="noreferrer"
-          className="underline decoration-[#c8c8c8] underline-offset-2 hover:decoration-[#555555]"
+          className="underline decoration-[var(--hairline-strong)] underline-offset-2 hover:decoration-[#555555]"
         >
           benchmark evidence
         </a>

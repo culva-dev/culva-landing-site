@@ -18,7 +18,7 @@ export function WorkspacePreview() {
   const ActiveIcon = activeItem.icon;
 
   return (
-    <section className="selection-on-dark overflow-hidden border-y border-[#1b1b1b] bg-[#070707] text-[#f5f5f5]">
+    <section className="selection-on-dark overflow-hidden border-y border-[var(--band-hairline)] bg-[#070707] text-[var(--paper)]">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
         <Reveal>
           <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -51,8 +51,8 @@ export function WorkspacePreview() {
             </div>
 
             <div className="flex min-h-[540px] bg-white text-[#111] lg:min-h-[580px]">
-              <aside className="hidden w-52 shrink-0 flex-col border-r border-[#dedede] bg-white md:flex">
-                <div className="border-b border-[#dedede] px-4 py-4">
+              <aside className="hidden w-52 shrink-0 flex-col border-r border-[var(--hairline)] bg-white md:flex">
+                <div className="border-b border-[var(--hairline)] px-4 py-4">
                   <LogoLockup className="h-12" />
                   <p className="mt-1.5 font-mono text-[8px] uppercase tracking-[0.14em] text-[#777]">
                     Evidence-grounded recall
@@ -88,31 +88,31 @@ export function WorkspacePreview() {
                     </div>
                   ))}
                 </nav>
-                <div className="border-t border-[#dedede] p-3">
+                <div className="border-t border-[var(--hairline)] p-3">
                   <div className="flex items-center justify-between font-mono text-[8px] text-[#646464]">
                     <span>Free</span>
                     <span>0 / 1,000</span>
                   </div>
-                  <div className="mt-2 h-1 overflow-hidden rounded-full border border-[#d7d7d7] bg-white">
-                    <span className="block h-full min-w-px bg-[#181818]" style={{ width: "0%" }} />
+                  <div className="mt-2 h-1 overflow-hidden rounded-full border border-[var(--hairline)] bg-white">
+                    <span className="block h-full min-w-px bg-[var(--band-raised)]" style={{ width: "0%" }} />
                   </div>
                   <p className="mt-1.5 text-[8px] text-[#888888]">1,000 memories left</p>
                 </div>
               </aside>
 
               <div className="min-w-0 flex-1">
-                <header className="flex h-12 items-center justify-between border-b border-[#dedede] bg-white px-4 sm:px-5">
+                <header className="flex h-12 items-center justify-between border-b border-[var(--hairline)] bg-white px-4 sm:px-5">
                   <div className="flex min-w-0 items-center gap-2">
                     <ActiveIcon className="h-3.5 w-3.5 text-[#6f6f6f]" strokeWidth={1.7} />
                     <span className="truncate text-[11px] font-medium">{activeItem.label}</span>
                   </div>
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d8d8d8] bg-white px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.12em] text-[#656565]">
-                    <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-[#181818]" />
+                    <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-[var(--band-raised)]" />
                     Control plane online
                   </span>
                 </header>
 
-                <div className="border-b border-[#dedede] bg-white px-3 py-2 md:hidden">
+                <div className="border-b border-[var(--hairline)] bg-white px-3 py-2 md:hidden">
                   <div className="flex gap-1 overflow-x-auto">
                     {NAV_GROUPS.slice(0, 3)
                       .flatMap((group) => group.items)
@@ -169,14 +169,14 @@ function OverviewPanel() {
             context construction, compression, and receipts stay behind the endpoint.
           </p>
         </div>
-        <button type="button" className="inline-flex w-fit items-center gap-2 rounded-md border border-[#d7d7d7] bg-white px-2.5 py-1.5 text-[9px] font-medium text-[#4d4d4d]">
+        <button type="button" className="inline-flex w-fit items-center gap-2 rounded-md border border-[var(--hairline)] bg-white px-2.5 py-1.5 text-[9px] font-medium text-[#4d4d4d]">
           <RefreshCw className="h-3 w-3" /> Refresh overview
         </button>
       </div>
 
       <div className="mt-5 overflow-hidden rounded-lg border border-[#d8d8d8] bg-white">
         <div className="grid lg:grid-cols-[1.2fr_1fr]">
-          <div className="border-b border-[#dedede] p-4 lg:border-b-0 lg:border-r">
+          <div className="border-b border-[var(--hairline)] p-4 lg:border-b-0 lg:border-r">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#777777]">Provider proxy readiness</p>
@@ -192,7 +192,7 @@ function OverviewPanel() {
               ].map(([label, state], index) => (
                 <div key={label} className="contents">
                   {index > 0 && <ChevronRight className="h-3 w-3 shrink-0 text-[#aaa]" />}
-                  <div className="min-w-0 flex-1 rounded-md border border-[#e5e5e5] bg-white px-2.5 py-2">
+                  <div className="min-w-0 flex-1 rounded-md border border-[var(--hairline)] bg-white px-2.5 py-2">
                     <p className="truncate text-[9px] text-[#777777]">{label}</p>
                     <p className="mt-1 truncate text-[10px] font-semibold">{state}</p>
                   </div>
@@ -276,7 +276,7 @@ function OverviewPanel() {
           <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#777777]">Recent request receipts</p>
           <span className="text-[9px] text-[#8b8b8b]">0 records</span>
         </div>
-        <div className="mt-3 flex items-center gap-3 rounded-md border border-[#e5e5e5] bg-white px-3 py-3">
+        <div className="mt-3 flex items-center gap-3 rounded-md border border-[var(--hairline)] bg-white px-3 py-3">
           <Archive className="h-4 w-4 shrink-0 text-[#969696]" strokeWidth={1.5} />
           <p className="text-[10px] leading-4 text-[#747474]">Your first gateway request will appear here with its context and delivery accounting.</p>
         </div>

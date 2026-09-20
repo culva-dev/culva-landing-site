@@ -103,11 +103,17 @@ export function MetricsBand() {
             <div
               key={observation.label}
               style={{ transitionDelay: `${index * 80}ms` }}
-              className={`bg-background p-6 transition-[opacity,transform] duration-500 motion-reduce:transition-none ${
+              className={`bg-[var(--paper-raised)] p-6 transition-[opacity,transform] duration-500 ease-[var(--ease-instrument)] motion-reduce:transition-none ${
                 inView ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
               }`}
             >
-              <div className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
+              {/* The reading resolves out of blur, the way a decrypted field
+                  lands on an instrument readout. */}
+              <div
+                className={`text-2xl font-semibold tabular-nums tracking-[var(--tracking-title)] text-foreground md:text-3xl ${
+                  inView ? "decrypt-in" : ""
+                }`}
+              >
                 {observation.value}
               </div>
               <div className="mt-2 text-sm text-muted-foreground">{observation.label}</div>
@@ -123,7 +129,7 @@ export function MetricsBand() {
             Recall depth: cost–quality Pareto · frozen probe 2026-08-25, two arms, reproducible in
             repo
           </p>
-          <div className="overflow-x-auto rounded-lg border border-border">
+          <div className="overflow-x-auto rounded-lg border border-[var(--hairline)]">
             <table className="w-full min-w-[40rem] text-left text-sm">
               <thead>
                 <tr className="border-b border-border bg-surface/50 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">

@@ -35,7 +35,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #10b981;
+  background: var(--amber-ink);
   animation: ent-pulse 2.2s ease-in-out infinite;
 }
 @keyframes ent-pulse {
@@ -76,13 +76,14 @@
   transition: gap 0.25s ease, background 0.2s ease, border-color 0.2s ease;
 }
 .ent-btn:hover { gap: 0.85rem; }
-.ent-btn-dark { background: var(--fg); color: #fafafa; }
-.ent-btn-ghost { border: 1px solid var(--border); color: var(--fg); background: #fff; }
-.ent-btn-ghost:hover { border-color: #a3a3a3; }
+.ent-btn-dark { background: var(--fg); color: var(--band-text); }
+.ent-btn-ghost { border: 1px solid var(--border); color: var(--fg); background: var(--surface); }
+.ent-btn-ghost:hover { border-color: var(--hairline-strong); }
 
 /* Sections */
 .ent-section { padding: 5rem 0; }
-.ent-section-tint { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+/* A tinted section is the recessed band; its cards keep the raised face. */
+.ent-section-tint { background: var(--paper-sunken); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .ent-eyebrow {
   font-family: var(--mono);
   font-size: 11px;
@@ -113,14 +114,14 @@
 .ent-card {
   border: 1px solid var(--border);
   border-radius: 0.5rem;
-  background: #fff;
+  background: var(--surface);
   padding: 1.6rem;
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .ent-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(10, 10, 10, 0.4);
-  box-shadow: 0 12px 32px rgba(10, 10, 10, 0.08);
+  border-color: var(--hairline-strong);
+  box-shadow: 0 12px 32px rgba(17, 24, 27, 0.08);
 }
 .ent-card h3 {
   margin: 0 0 0.5rem;
@@ -149,23 +150,23 @@
 
 /* Dark band */
 .ent-dark {
-  background: #050505;
-  color: #fafafa;
-  border-top: 1px solid #1a1a1a;
-  border-bottom: 1px solid #1a1a1a;
+  background: var(--band);
+  color: var(--band-text);
+  border-top: 1px solid var(--band-hairline);
+  border-bottom: 1px solid var(--band-hairline);
 }
-.ent-dark .ent-eyebrow { color: #8a8a8a; }
+.ent-dark .ent-eyebrow { color: var(--band-muted); }
 .ent-dark .ent-h2,
 .ent-dark h2,
-.ent-dark .ent-card h3 { color: #fafafa; }
-.ent-dark .ent-intro { color: #a1a1aa; }
+.ent-dark .ent-card h3 { color: var(--band-text); }
+.ent-dark .ent-intro { color: var(--band-muted); }
 .ent-dark .ent-card {
-  background: #0a0a0a;
-  border-color: #262626;
+  background: var(--band-raised);
+  border-color: var(--band-hairline);
 }
-.ent-dark .ent-card:hover { border-color: #525252; }
-.ent-dark .ent-card p { color: #a1a1aa; }
-.ent-dark .ent-card .ent-tag { color: #8a8a8a; border-color: #2a2a2a; }
+.ent-dark .ent-card:hover { border-color: var(--hairline-strong); }
+.ent-dark .ent-card p { color: var(--band-muted); }
+.ent-dark .ent-card .ent-tag { color: var(--band-muted); border-color: var(--band-hairline); }
 
 /* Boundary callout */
 .ent-boundary {
@@ -200,8 +201,8 @@
 }
 .ent-source:hover {
   transform: translateY(-3px);
-  border-color: rgba(10, 10, 10, 0.4);
-  box-shadow: 0 10px 24px rgba(10, 10, 10, 0.07);
+  border-color: var(--hairline-strong);
+  box-shadow: 0 10px 24px rgba(17, 24, 27, 0.07);
 }
 .ent-source strong { font-size: 0.9rem; }
 .ent-source span { font-size: 0.8rem; color: var(--muted); }
@@ -210,8 +211,8 @@
 .ent-final {
   position: relative;
   overflow: hidden;
-  background: #0a0a0a;
-  color: #fafafa;
+  background: var(--band);
+  color: var(--band-text);
   text-align: center;
   padding: 6rem 1.5rem;
 }
@@ -220,7 +221,7 @@
   position: absolute;
   inset: 0;
   opacity: 0.05;
-  background-image: radial-gradient(circle at 1px 1px, #ffffff 1px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, var(--band-text) 1px, transparent 0);
   background-size: 28px 28px;
 }
 .ent-final-inner { position: relative; max-width: 44rem; margin: 0 auto; }
@@ -230,10 +231,10 @@
   font-weight: 600;
   letter-spacing: -0.025em;
 }
-.ent-final p { color: #a1a1aa; max-width: 34rem; margin: 0 auto 2rem; line-height: 1.7; }
-.ent-btn-light { background: #fafafa; color: #0a0a0a; }
-.ent-btn-outline { border: 1px solid #404040; color: #fafafa; }
-.ent-btn-outline:hover { background: #1a1a1a; }
+.ent-final p { color: var(--band-muted); max-width: 34rem; margin: 0 auto 2rem; line-height: 1.7; }
+.ent-btn-light { background: var(--band-text); color: var(--band); }
+.ent-btn-outline { border: 1px solid var(--band-hairline); color: var(--band-text); }
+.ent-btn-outline:hover { background: var(--band-raised); }
 
 @media (max-width: 900px) {
   .ent-grid-3 { grid-template-columns: 1fr 1fr; }

@@ -108,19 +108,19 @@ export function LandingPage() {
 
 function HeroSection() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="hero-field relative overflow-hidden">
       <div className="relative mx-auto max-w-4xl px-6 pb-20 pt-24 text-center">
         <Reveal eager>
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-2.5 py-1 backdrop-blur sm:gap-2 sm:px-3">
-            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-emerald-500" />
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-muted-foreground sm:text-[11px] sm:tracking-[0.18em]">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--paper-raised)]/70 px-2.5 py-1 backdrop-blur sm:gap-2 sm:px-3">
+            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-[var(--amber)] shadow-[0_0_0_3px_var(--amber-wash)]" />
+            <span className="instrument-label sm:text-[11px]">
               {PUBLIC_BRAND_NAME} · Current release
             </span>
           </div>
         </Reveal>
 
         <Reveal eager delay={90}>
-          <h1 className="mx-auto mt-7 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl md:text-6xl">
+          <h1 className="mx-auto mt-7 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[var(--tracking-title)] text-foreground sm:text-5xl md:text-6xl">
             A false memory is worse
             <br />
             <span className="brand-gradient-text">than no memory</span>
@@ -148,14 +148,14 @@ function HeroSection() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
               href={AUTH_URL}
-              className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all hover:gap-3"
+              className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all hover:gap-3 hover:bg-[var(--ink-soft)] hover:shadow-[0_0_0_1px_var(--amber-edge)]"
             >
               Get started
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </a>
             <a
               href="#how"
-              className="rounded-full border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+              className="rounded-full border border-[var(--hairline-strong)] bg-transparent px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-[var(--amber-line)] hover:text-[var(--amber-ink)]"
             >
               How it works
             </a>
@@ -173,7 +173,7 @@ function HeroSection() {
             </p>
             <p className="mt-2 text-balance text-lg font-semibold leading-7 tracking-[-0.015em] text-foreground md:text-xl md:leading-8">
               Fighting for the next{" "}
-              <span className="font-mono font-semibold tabular-nums tracking-[-0.03em]">0.01%</span> of
+              <span className="font-mono font-semibold tabular-nums tracking-[-0.03em] text-[var(--amber-ink)]">0.01%</span> of
               retrieval precision is why SPM exists.
             </p>
           </div>
@@ -207,8 +207,8 @@ const PROVIDERS = [
 
 function ProviderMarquee() {
   return (
-    <section className="selection-on-dark overflow-hidden border-y border-[#1a1a1a] bg-[#0a0a0a] py-10 text-[#fafafa]">
-      <p className="mb-6 text-center font-mono text-[11px] uppercase tracking-[0.22em] text-[#8a8a8a]">
+    <section className="selection-on-dark overflow-hidden border-y border-[var(--band-hairline)] bg-[var(--band)] py-10 text-[var(--band-text)]">
+      <p className="mb-6 text-center font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--text-muted)]">
         Bring your own provider — no inference markup
       </p>
       <div className="relative">
@@ -220,7 +220,7 @@ function ProviderMarquee() {
               {PROVIDERS.map((name) => (
                 <span
                   key={name}
-                  className="font-mono text-sm text-[#a3a3a3] transition-colors hover:text-[#fafafa]"
+                  className="font-mono text-sm text-[var(--hairline-strong)] transition-colors hover:text-[var(--band-text)]"
                 >
                   {name}
                 </span>
@@ -230,11 +230,11 @@ function ProviderMarquee() {
         </div>
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#0a0a0a] to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[var(--band)] to-transparent"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#0a0a0a] to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[var(--band)] to-transparent"
         />
       </div>
     </section>
@@ -246,7 +246,7 @@ function VisibleSavingsSection() {
     <section className="mx-auto max-w-6xl px-6 py-24">
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <Reveal className="min-w-0">
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">
+          <p className="mb-3 instrument-label instrument-label-amber">
             Visible savings
           </p>
           <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
@@ -259,7 +259,7 @@ function VisibleSavingsSection() {
           </p>
         </Reveal>
         <Reveal delay={140} className="min-w-0">
-          <div className="rounded-lg border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+          <div className="glass rounded-lg p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
               Example receipt
             </p>
@@ -287,7 +287,7 @@ function HowSection() {
   return (
     <section id="how" className="mx-auto max-w-6xl px-6 py-24">
       <Reveal>
-        <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">
+        <p className="mb-3 instrument-label instrument-label-amber">
           How it works
         </p>
         <h2 className="mb-4 max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">
@@ -333,16 +333,16 @@ const ZERO_LLM_CARDS = [
 
 function ZeroLlmSection() {
   return (
-    <section className="selection-on-dark border-y border-[#1a1a1a] bg-[#050505] text-[#fafafa]">
+    <section className="selection-on-dark border-y border-[var(--band-hairline)] bg-[var(--band)] text-[var(--band-text)]">
       <div className="mx-auto max-w-6xl px-6 py-24">
         <Reveal>
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#8a8a8a]">
+          <p className="mb-3 instrument-label instrument-label-band">
             Tiered recall, honest cost
           </p>
           <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
             A zero-LLM fast path. Deep only when it pays off
           </h2>
-          <p className="mb-12 max-w-2xl text-sm leading-relaxed text-[#a1a1aa]">
+          <p className="mb-12 max-w-2xl text-sm leading-relaxed text-[var(--band-muted)]">
             Fast recall adds no generative call to remember — retrieval uses dedicated embedding
             and reranking, and memory decisions stay code. Auto escalates only low-confidence
             queries to deep evidence collection, which reports its rounds, selector tokens, and
@@ -351,10 +351,10 @@ function ZeroLlmSection() {
         </Reveal>
         <div className="grid gap-4 sm:grid-cols-2">
           {ZERO_LLM_CARDS.map((card, i) => (
-            <Reveal key={card.title} delay={i * 90}>
-              <div className="h-full rounded-lg border border-[#262626] bg-[#0a0a0a] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#525252]">
+            <Reveal key={card.title} phase={[i, ZERO_LLM_CARDS.length]}>
+              <div className="h-full rounded-lg border border-[var(--band-hairline)] bg-[var(--band)] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--text-muted)]">
                 <h3 className="mb-2 font-semibold">{card.title}</h3>
-                <p className="text-sm leading-relaxed text-[#a1a1aa]">{card.body}</p>
+                <p className="text-sm leading-relaxed text-[var(--band-muted)]">{card.body}</p>
               </div>
             </Reveal>
           ))}
@@ -366,29 +366,29 @@ function ZeroLlmSection() {
 
 function IntegrationSection() {
   return (
-    <section className="selection-on-dark relative overflow-hidden bg-[#050505] text-[#fafafa]">
+    <section className="selection-on-dark relative overflow-hidden bg-[var(--band)] text-[var(--band-text)]">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.05]"
         style={{
-          backgroundImage: "radial-gradient(circle at 1px 1px, #ffffff 1px, transparent 0)",
+          backgroundImage: "radial-gradient(circle at 1px 1px, var(--paper) 1px, transparent 0)",
           backgroundSize: "32px 32px",
         }}
       />
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 px-6 py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <Reveal className="min-w-0">
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#8a8a8a]">
+          <p className="mb-3 instrument-label instrument-label-band">
             Hosted proxy example
           </p>
           <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
             Two lines change. The agent stays dumb about memory
           </h2>
-          <p className="text-sm leading-relaxed text-[#a1a1aa]">
+          <p className="text-sm leading-relaxed text-[var(--band-muted)]">
             This example uses the Hosted Provider Proxy boundary. Codex, Claude Code, or any
             OpenAI/Anthropic-compatible client keeps its own logic while {PRODUCT_NAME} handles
             recall, admission, compression, ingest, and the request receipt.
           </p>
-          <ul className="mt-6 space-y-2 font-mono text-xs text-[#8a8a8a]">
+          <ul className="mt-6 space-y-2 font-mono text-xs text-[var(--text-muted)]">
             <li>· OpenAI Chat Completions &amp; Responses API</li>
             <li>· Anthropic Messages</li>
             <li>· Streaming passthrough</li>
@@ -424,7 +424,7 @@ function ArchitectureSection() {
   return (
     <section id="architecture" className="mx-auto max-w-6xl px-6 py-24">
       <Reveal>
-        <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">
+        <p className="mb-3 instrument-label instrument-label-amber">
           Architecture
         </p>
         <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
@@ -444,11 +444,11 @@ function ArchitectureSection() {
         </Reveal>
       </div>
       <Reveal delay={200}>
-        <div className="selection-on-dark mt-6 rounded-lg border border-border bg-[#0a0a0a] px-8 py-6 text-center">
-          <p className="text-lg font-medium text-[#fafafa]">
+        <div className="selection-on-dark mt-6 rounded-lg border border-[var(--hairline)] bg-[var(--band)] px-8 py-6 text-center">
+          <p className="text-lg font-medium text-[var(--band-text)]">
             The request path does not depend on console availability.
           </p>
-          <p className="mt-1 font-mono text-xs text-[#8a8a8a]">
+          <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
             configured API keys keep working against the data plane alone
           </p>
         </div>
@@ -472,7 +472,7 @@ function PlaneCard({
     <div
       className={`h-full rounded-lg border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
         dark
-          ? "selection-on-dark border-[#262626] bg-[#0a0a0a] text-[#fafafa]"
+          ? "selection-on-dark border-[var(--band-hairline)] bg-[var(--band)] text-[var(--band-text)]"
           : "border-border bg-card text-foreground"
       }`}
     >
@@ -480,7 +480,7 @@ function PlaneCard({
         <h3 className="text-lg font-semibold">{title}</h3>
         <span
           className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${
-            dark ? "border-[#404040] text-[#a3a3a3]" : "border-border text-muted-foreground"
+            dark ? "border-[var(--hairline-strong)] text-[var(--hairline-strong)]" : "border-border text-muted-foreground"
           }`}
         >
           {tag}
@@ -534,7 +534,7 @@ function GovernanceSection() {
     <section id="governance" className="border-y border-border bg-surface">
       <div className="mx-auto max-w-6xl px-6 py-24">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
+          <p className="instrument-label instrument-label-amber">
             Governance
           </p>
           <div className="mt-12">
@@ -559,14 +559,14 @@ function GovernanceSection() {
           </div>
 
           <Reveal delay={150}>
-            <div className="space-y-3 rounded-lg border border-border bg-background p-5">
+            <div className="space-y-3 rounded-lg border border-[var(--hairline)] bg-background p-5">
               <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-muted px-4 py-3 text-sm">
                 What&rsquo;s the maximum dosage of compound XJ-4 for a 40kg patient?
               </div>
-              <div className="max-w-[90%] rounded-2xl rounded-bl-md border border-border bg-background px-4 py-3 text-sm">
+              <div className="max-w-[90%] rounded-2xl rounded-bl-md border border-[var(--hairline)] bg-background px-4 py-3 text-sm">
                 <div className="font-mono font-medium">UNKNOWN — no supporting memory found.</div>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted px-2.5 py-0.5 font-mono text-[11px]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-muted px-2.5 py-0.5 font-mono text-[11px]">
                     <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-foreground" />
                     gate_reason: no_candidate
                   </span>
@@ -609,7 +609,7 @@ function GovernanceCard({
 }) {
   return (
     <Reveal delay={delay} className={wide ? "" : "h-full"}>
-      <div className="h-full rounded-lg border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/40 hover:shadow-lg">
+      <div className="h-full glass rounded-lg p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--amber-line)] hover:shadow-lg">
         <h3 className="mb-2 font-semibold">{card.title}</h3>
         <p className="text-sm leading-relaxed text-muted-foreground">{card.body}</p>
       </div>
@@ -640,7 +640,7 @@ function ReliabilitySection() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-24">
       <Reveal>
-        <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">
+        <p className="mb-3 instrument-label instrument-label-amber">
           Failure behavior
         </p>
         <h2 className="mb-12 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
@@ -649,8 +649,8 @@ function ReliabilitySection() {
       </Reveal>
       <div className="grid gap-4 sm:grid-cols-2">
         {FAILURE_CARDS.map((card, i) => (
-          <Reveal key={card.when} delay={i * 90}>
-            <article className="group h-full rounded-lg border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/40 hover:shadow-lg">
+          <Reveal key={card.when} phase={[i, FAILURE_CARDS.length]}>
+            <article className="group h-full glass rounded-lg p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--amber-line)] hover:shadow-lg">
               <h3 className="mb-2 font-mono text-sm font-semibold">{card.when}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{card.then}</p>
             </article>
@@ -665,7 +665,7 @@ function PricingSection() {
   return (
     <section id="pricing" className="mx-auto max-w-6xl px-6 py-24">
       <Reveal>
-        <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">Pricing</p>
+        <p className="mb-3 instrument-label instrument-label-amber">Pricing</p>
         <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
           Inference is yours. Memory is flat
         </h2>
@@ -676,18 +676,18 @@ function PricingSection() {
       </Reveal>
       <div className="grid gap-4 md:grid-cols-4">
         {PLAN_CATALOG.map((tier, i) => (
-          <Reveal key={tier.code} delay={i * 90}>
+          <Reveal key={tier.code} phase={[i, PLAN_CATALOG.length]}>
             <div
               className={`flex h-full flex-col rounded-lg border p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
                 tier.featured
-                  ? "selection-on-dark border-foreground bg-[#0a0a0a] text-[#fafafa]"
+                  ? "selection-on-dark border-foreground bg-[var(--band)] text-[var(--band-text)]"
                   : "border-border bg-card"
               }`}
             >
               <div className="mb-1 flex items-center justify-between">
                 <h3 className="text-lg font-semibold">{tier.name}</h3>
                 {tier.featured && (
-                  <span className="rounded-full border border-[#404040] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#a3a3a3]">
+                  <span className="rounded-full border border-[var(--hairline-strong)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--hairline-strong)]">
                     Most picked
                   </span>
                 )}
@@ -698,7 +698,7 @@ function PricingSection() {
                     <span key={sku.sku} className="flex items-baseline gap-1.5">
                       {index > 0 && (
                         <span
-                          className={`font-mono text-xs ${tier.featured ? "text-[#8a8a8a]" : "text-muted-foreground"}`}
+                          className={`font-mono text-xs ${tier.featured ? "text-[var(--text-muted)]" : "text-muted-foreground"}`}
                         >
                           ·
                         </span>
@@ -713,7 +713,7 @@ function PricingSection() {
                         {sku.price}
                       </span>
                       <span
-                        className={`font-mono text-xs ${tier.featured ? "text-[#8a8a8a]" : "text-muted-foreground"}`}
+                        className={`font-mono text-xs ${tier.featured ? "text-[var(--text-muted)]" : "text-muted-foreground"}`}
                       >
                         {sku.interval === "month" ? "/mo" : "/yr"}
                       </span>
@@ -747,8 +747,8 @@ function PricingSection() {
                 href={tier.code === "enterprise" ? "mailto:contact@spmos.ai" : AUTH_URL}
                 className={`rounded-full px-4 py-2 text-center text-sm font-medium transition-opacity hover:opacity-85 ${
                   tier.featured
-                    ? "bg-[#fafafa] text-[#0a0a0a]"
-                    : "border border-border bg-background text-foreground hover:bg-muted"
+                    ? "bg-[var(--band-text)] text-[var(--band)]"
+                    : "border border-[var(--hairline)] bg-background text-foreground hover:bg-muted"
                 }`}
               >
                 {tier.cta}
@@ -788,15 +788,15 @@ function UseCasesSection() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-24">
       <Reveal>
-        <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">Use cases</p>
+        <p className="mb-3 instrument-label instrument-label-amber">Use cases</p>
         <h2 className="mb-12 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl lg:max-w-none lg:whitespace-nowrap">
           For teams that can&rsquo;t afford to make things up
         </h2>
       </Reveal>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {USE_CASES.map((card, i) => (
-          <Reveal key={card.title} delay={i * 90}>
-            <div className="h-full rounded-lg border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/40 hover:shadow-lg">
+          <Reveal key={card.title} phase={[i, USE_CASES.length]}>
+            <div className="h-full glass rounded-lg p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--amber-line)] hover:shadow-lg">
               <h3 className="mb-1.5 font-semibold">{card.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{card.body}</p>
             </div>
@@ -809,35 +809,35 @@ function UseCasesSection() {
 
 function FinalCta() {
   return (
-    <section className="selection-on-dark relative overflow-hidden bg-[#0a0a0a]">
+    <section className="selection-on-dark relative overflow-hidden bg-[var(--band)]">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.05]"
         style={{
-          backgroundImage: "radial-gradient(circle at 1px 1px, #ffffff 1px, transparent 0)",
+          backgroundImage: "radial-gradient(circle at 1px 1px, var(--paper) 1px, transparent 0)",
           backgroundSize: "28px 28px",
         }}
       />
-      <div className="relative mx-auto max-w-4xl px-6 py-24 text-center text-[#fafafa]">
+      <div className="relative mx-auto max-w-4xl px-6 py-24 text-center text-[var(--band-text)]">
         <Reveal>
           <h2 className="mb-5 text-3xl font-semibold tracking-tight md:text-5xl">
             Give your agents a memory that knows its limits
           </h2>
-          <p className="mx-auto mb-8 max-w-xl text-[#a1a1aa]">
+          <p className="mx-auto mb-8 max-w-xl text-[var(--band-muted)]">
             Keep your provider. Keep your agent framework. Add the layer that remembers carefully
             and refuses honestly.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <a
               href={AUTH_URL}
-              className="group inline-flex items-center gap-2 rounded-full bg-[#fafafa] px-6 py-3 text-sm font-medium text-[#0a0a0a] transition-all hover:gap-3"
+              className="group inline-flex items-center gap-2 rounded-full bg-[var(--band-text)] px-6 py-3 text-sm font-medium text-[var(--band)] transition-all hover:gap-3"
             >
               Get started
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </a>
             <a
               href={CONSOLE_URL}
-              className="rounded-full border border-[#404040] px-6 py-3 text-sm font-medium text-[#fafafa] transition-colors hover:bg-[#1a1a1a]"
+              className="rounded-full border border-[var(--hairline-strong)] px-6 py-3 text-sm font-medium text-[var(--band-text)] transition-colors hover:bg-[var(--band-hairline)]"
             >
               Open console
             </a>
@@ -955,6 +955,15 @@ function SiteFooter() {
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-center gap-2 px-6 py-5 font-mono text-[11px] leading-5 text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 Veridical Tech, Inc. All rights reserved.</span>
           <span>{PUBLIC_BRAND_NAME} · SPMOS · StellarPath Memory Operating System</span>
+          <span>
+            Typefaces: MiSans · Geist · JetBrains Mono —{" "}
+            <a
+              className="underline decoration-[var(--hairline-strong)] underline-offset-4 transition-colors hover:text-[var(--amber-ink)]"
+              href="/fonts/MiSans-license.pdf"
+            >
+              MiSans licence
+            </a>
+          </span>
         </div>
       </div>
     </footer>

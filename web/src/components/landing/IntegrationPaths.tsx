@@ -67,7 +67,7 @@ export function IntegrationPaths() {
   return (
     <div className="integration-paths border-y border-border">
       {PATHS.map((path, index) => (
-        <Reveal key={path.name} delay={index * 70}>
+        <Reveal key={path.name} phase={[index, PATHS.length]}>
           <article className="grid gap-7 border-b border-border py-8 last:border-b-0 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-6">
             <div>
               <h3 className="text-base font-semibold tracking-tight">{path.name}</h3>
@@ -157,7 +157,7 @@ function ProcessLine({ name, stages }: { name: string; stages: readonly Stage[] 
             ...(returnDelay !== undefined ? { "--rd": `${returnDelay.toFixed(1)}s` } : {}),
           } as CSSProperties;
           const nodeClass = [
-            "integration-node min-w-[6.5rem] rounded-md border border-border bg-background px-2.5 py-2.5",
+            "integration-node min-w-[6.5rem] rounded-md border border-[var(--hairline)] bg-background px-2.5 py-2.5",
             memoryNodes.has(index) ? "integration-node-mem" : "",
             returnDelay !== undefined ? "integration-node-ret" : "",
           ]

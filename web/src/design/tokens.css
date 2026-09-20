@@ -1,0 +1,123 @@
+/*
+ * SPM design tokens — the single source of truth for both the React landing
+ * build and the hand-written static pages (/design/tokens.css).
+ *
+ * Language: "precision instrument" — a warm paper field, ink typography, and
+ * exactly one accent hue (amber). Everything else is a neutral.
+ *
+ * Contrast is part of the contract: text tokens must clear WCAG AA (4.5:1) on
+ * the surface they are used on. Verified by landing-site/check-contrast.mjs.
+ *   --amber      1.93:1 on paper  -> dark bands / decoration only, never text on paper
+ *   --amber-ink  5.74:1 on paper  -> accent text on paper (AA)
+ *   --muted      5.12:1 on paper  -> secondary text
+ *   --ink       14.29:1 on paper  -> primary text
+ *   --band-amber 7.42:1 on band   -> accent text inside dark bands
+ */
+
+:root {
+  color-scheme: light;
+
+  /* --- paper field --- */
+  --paper: #e8e5e1;
+  --paper-raised: #eeeae4;
+  --paper-sunken: #e1dcd4;
+  --ink: #11181b;
+  --ink-soft: #26302f;
+  --text-muted: #536166;
+  --text-faint: #7d8783; /* decorative / non-text only */
+  --hairline: #cfc9c0;
+  --hairline-strong: #b8b1a6;
+
+  /* --- the single accent: amber --- */
+  --amber: #c5a16b;
+  --amber-ink: #6f5228;
+  --amber-line: #a67d48;
+  --amber-wash: rgba(197, 161, 107, 0.14);
+  --amber-edge: rgba(166, 125, 72, 0.42);
+
+  /* --- dark bands --- */
+  --band: #11181b;
+  --band-raised: #182124;
+  --band-text: #e0e3dc;
+  --band-muted: #a6b0b1;
+  --band-hairline: #2c3639;
+  --band-amber: #c5a16b;
+
+  /* --- status (console semantics only; desaturated so amber stays unique) --- */
+  --tone-pass: #3f7d52;
+  --tone-refuse: #8c4a3f;
+  --tone-error: #8c4a3f;
+  --tone-warn: #8a6a3a;
+
+  /* --- material --- */
+  --grain-opacity: 0.045;
+  --vignette-strength: 0.06;
+  --glass-tint: rgba(255, 255, 255, 0.34);
+  --glass-border: rgba(17, 24, 27, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.55);
+
+  /* --- typography --- */
+  --font-sans-stack: "Geist", "MiSans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono-stack: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --tracking-title: -0.021em;
+  --tracking-body: -0.006em;
+  --tracking-label: 0.184em;
+
+  /* --- motion (RhineLab-derived physics) --- */
+  --ease-instrument: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-hover: 180ms;
+  --dur-enter: 620ms;
+}
+
+/* ---------------------------------------------------------------------------
+ * Shared surface layer
+ *
+ * Applies to both surfaces that load this file: the React landing build (which
+ * imports it) and the hand-written static pages (which link /design/tokens.css).
+ *
+ * Grain and vignette are single composited surfaces, drawn as pseudo-elements
+ * on <body> so they add no DOM nodes — the landing render in
+ * landing-site/index.html must stay structurally identical to the React tree.
+ *
+ * The reference project instead runs an SVG filter chain (feTurbulence +
+ * feDisplacementMap + a vignette composite) over its whole stage and re-seeds
+ * the noise 12x per second. That is affordable there because the stage is a
+ * fixed 1920x1080 canvas; on a long scrolling document it would force
+ * continuous full-page repaints.
+ * ------------------------------------------------------------------------ */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+  background-size: 180px 180px;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  background: radial-gradient(
+    122% 96% at 50% 30%,
+    transparent 56%,
+    rgba(17, 24, 27, calc(var(--vignette-strength) * 1.6)) 100%
+  );
+}
+
+/* The amber appears exactly where the user acts: selection and focus. */
+::selection {
+  background-color: var(--amber);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber-line);
+  outline-offset: 3px;
+}
