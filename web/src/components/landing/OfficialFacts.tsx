@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { RuleEvolve } from "@/components/landing/Lines";
 import {
   BRAND_SHORT_FORM,
   MASTER_BRAND_NAME,
@@ -11,6 +12,7 @@ export function OfficialFacts() {
   return (
     <section id="official-facts" className="border-t border-border bg-background">
       <div className="mx-auto max-w-6xl px-6 py-14 sm:py-16">
+        <RuleEvolve className="mb-8 block h-[2px] w-full" />
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-start">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.28em] text-muted-foreground">
