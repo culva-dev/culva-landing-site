@@ -244,7 +244,7 @@ function EvidenceSection() {
         </Reveal>
 
         <div className="mt-12 grid gap-4 lg:grid-cols-2">
-          <Reveal className="lg:col-span-2">
+          <Reveal className="min-w-0 lg:col-span-2">
             <div className="glass h-full rounded-lg p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--amber-line)] hover:shadow-lg">
               <h3 className="mb-4 font-semibold">Prove it yourself</h3>
               <pre className="overflow-x-auto rounded-lg border border-[var(--hairline)] bg-background p-4 font-mono text-xs leading-relaxed text-muted-foreground">
@@ -257,7 +257,7 @@ function EvidenceSection() {
             </div>
           </Reveal>
 
-          <Reveal delay={100}>
+          <Reveal delay={100} className="min-w-0">
             <div className="glass h-full rounded-lg p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--amber-line)] hover:shadow-lg">
               <h3 className="mb-2 font-semibold">Deletion receipts</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">
@@ -270,7 +270,7 @@ function EvidenceSection() {
             </div>
           </Reveal>
 
-          <Reveal delay={140}>
+          <Reveal delay={140} className="min-w-0">
             <div className="glass h-full rounded-lg p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--amber-line)] hover:shadow-lg">
               <h3 className="mb-2 font-semibold">Audit export</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">
@@ -435,7 +435,7 @@ function HowItFitsSection() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           {FIT_CARDS.map((card, i) => (
-            <Reveal key={card.title} phase={[i, FIT_CARDS.length]}>
+            <Reveal key={card.title} phase={[i, FIT_CARDS.length]} className="min-w-0">
               <div className="h-full glass rounded-lg p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--amber-line)] hover:shadow-lg">
                 <h3 className="mb-2 font-semibold">{card.title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{card.body}</p>
