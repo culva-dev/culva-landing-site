@@ -2,11 +2,9 @@ import { lazy, Suspense } from "react";
 import { ArrowRight } from "lucide-react";
 import { LogoLockup, VeridicalTechMark } from "@/components/Logo";
 import { HeroTerminal } from "@/components/landing/HeroTerminal";
-import { CodeTabs } from "@/components/landing/CodeTabs";
-import { DeferredWorkspacePreview } from "@/components/landing/DeferredWorkspacePreview";
-import { IntegrationPaths } from "@/components/landing/IntegrationPaths";
 import { LandingHeader } from "@/components/landing/LandingHeader";
 import { OfficialFacts } from "@/components/landing/OfficialFacts";
+import { RequestChain } from "@/components/landing/RequestChain";
 import { Reveal } from "@/components/landing/Reveal";
 import { PAID_SKUS, PLAN_CATALOG } from "@/lib/billing/plan-catalog";
 import { PRODUCT_NAME, PRODUCT_RELEASE, PUBLIC_BRAND_NAME } from "@/lib/product";
@@ -16,9 +14,9 @@ const MetricsBand = lazy(() =>
 );
 
 const NAV = [
-  { id: "workspace", label: "Product" },
-  { id: "architecture", label: "Architecture" },
-  { id: "governance", label: "Governance" },
+  { id: "evidence", label: "Evidence" },
+  { id: "contracts", label: "Contracts" },
+  { id: "how", label: "How it fits" },
   { id: "enterprise", label: "Enterprise", href: "/enterprise" },
   { id: "bench", label: "Benchmarks" },
   { id: "pricing", label: "Pricing" },
@@ -47,9 +45,9 @@ const FOOTER_GROUPS = [
   {
     label: "Product",
     links: [
-      { label: "How it works", href: "#how" },
-      { label: "Architecture", href: "#architecture" },
-      { label: "Governance", href: "#governance" },
+      { label: "Evidence", href: "#evidence" },
+      { label: "Contracts", href: "#contracts" },
+      { label: "How it fits", href: "#how" },
       { label: "Benchmarks", href: "#bench" },
       { label: "Pricing", href: "#pricing" },
     ],
@@ -84,18 +82,14 @@ export function LandingPage() {
       <LandingHeader consoleUrl={CONSOLE_URL} docsUrl={DOCS_URL} navigation={NAV} />
       <main>
         <HeroSection />
-        <DeferredWorkspacePreview />
         <ProviderMarquee />
+        <EvidenceSection />
+        <ContractsSection />
+        <HowItFitsSection />
         <Suspense fallback={<div className="h-56 border-y border-border bg-surface/30" />}>
           <MetricsBand />
         </Suspense>
-        <VisibleSavingsSection />
-        <HowSection />
-        <ZeroLlmSection />
-        <IntegrationSection />
-        <ArchitectureSection />
-        <GovernanceSection />
-        <ReliabilitySection />
+        <ProveItSection />
         <PricingSection />
         <UseCasesSection />
         <OfficialFacts />
@@ -130,16 +124,11 @@ function HeroSection() {
         <Reveal eager delay={180}>
           <div className="mx-auto mt-7">
             <p className="mx-auto max-w-3xl text-balance text-lg font-medium leading-8 tracking-[-0.015em] text-foreground/80 md:text-xl">
-              External memory should deliver precise context—not raw recall for the LLM to sort
-              through.
+              Every answer ships with signed evidence. Every refusal tells you why.
             </p>
             <p className="mx-auto mt-4 max-w-[72ch] text-pretty text-base leading-7 tracking-[-0.008em] text-muted-foreground">
-              {PRODUCT_NAME} is an auditable, receipt-backed memory foundation: governed
-              long-term memory for AI agents — and for the organizations that run them. Connect
-              through the Hosted Provider Proxy, Local Proxy, or MCP for evidence-gated recall
-              and deterministic compression. Fast recall adds no generative LLM call; deep
-              evidence collection runs only when a query truly needs it — and reports its spend
-              on every response.
+              External memory should deliver precise context—not raw recall for the LLM to sort
+              through.
             </p>
           </div>
         </Reveal>
@@ -164,19 +153,6 @@ function HeroSection() {
 
         <Reveal eager delay={360} className="relative mx-auto mt-16 max-w-3xl">
           <HeroTerminal />
-        </Reveal>
-
-        <Reveal eager delay={450}>
-          <div className="mx-auto mt-14 max-w-4xl">
-            <p className="text-base font-medium leading-7 tracking-[-0.01em] text-foreground/70">
-              Architecture and technology make SPM possible.
-            </p>
-            <p className="mt-2 text-balance text-lg font-semibold leading-7 tracking-[-0.015em] text-foreground md:text-xl md:leading-8">
-              Fighting for the next{" "}
-              <span className="font-mono font-semibold tabular-nums tracking-[-0.03em] text-[var(--amber-ink)]">0.01%</span> of
-              retrieval precision is why SPM exists.
-            </p>
-          </div>
         </Reveal>
       </div>
     </section>
@@ -241,41 +217,175 @@ function ProviderMarquee() {
   );
 }
 
-function VisibleSavingsSection() {
+const PROVE_IT_LINES = [
+  'recall(question="What is the refund window?")',
+  "→ answer · evidence_decision: supported · source_ids · read_token",
+  "",
+  'read(read_tokens=["gated-evidence+v1.…"])',
+  '→ "Refunds are available within 30 days of purchase…"',
+  "",
+  'read(read_tokens=["gated-evidence+v1.…"])   # one character changed',
+  '→ not_found: ["gated-evidence+v1.…"]',
+].join("\n");
+
+function EvidenceSection() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-24">
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-        <Reveal className="min-w-0">
-          <p className="mb-3 instrument-label instrument-label-amber">
-            Visible savings
-          </p>
-          <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-            See the receipt, not a promise.
+    <section id="evidence" className="border-b border-border bg-surface">
+      <div className="mx-auto max-w-6xl px-6 py-24">
+        <Reveal>
+          <p className="mb-3 instrument-label instrument-label-amber">Evidence</p>
+          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
+            Evidence, not vibes
           </h2>
-          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Every forwarded request can show original and delivered input in the console. One
-            observed production request reduced 66,265 input tokens to 365; it is an example, not
-            an average.
+          <p className="mt-6 max-w-3xl text-pretty leading-7 text-muted-foreground">
+            Every recalled answer carries signed evidence. Change one character and the read
+            fails closed. Deletions return receipts you can verify.
           </p>
         </Reveal>
+
+        <div className="mt-12 grid gap-4 lg:grid-cols-2">
+          <Reveal className="lg:col-span-2">
+            <div className="glass h-full rounded-lg p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--amber-line)] hover:shadow-lg">
+              <h3 className="mb-4 font-semibold">Prove it yourself</h3>
+              <pre className="overflow-x-auto rounded-lg border border-[var(--hairline)] bg-background p-4 font-mono text-xs leading-relaxed text-muted-foreground">
+                {PROVE_IT_LINES}
+              </pre>
+              <p className="mt-3 font-mono text-[11px] leading-5 text-muted-foreground">
+                Tamper-evident and server-verified today. The Ed25519 public key is published;
+                offline verification ships with the EdDSA cutover.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={100}>
+            <div className="glass h-full rounded-lg p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--amber-line)] hover:shadow-lg">
+              <h3 className="mb-2 font-semibold">Deletion receipts</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Each successful purge returns an HMAC-SHA256 receipt stored with the purge
+                record — counters, scope, and key id included.
+              </p>
+              <p className="mt-4 font-mono text-xs leading-relaxed text-muted-foreground">
+                delete(source_id) → receipt.signature → verify: absent
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={140}>
+            <div className="glass h-full rounded-lg p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--amber-line)] hover:shadow-lg">
+              <h3 className="mb-2 font-semibold">Audit export</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Requests carry signed receipts; recall reports its evidence, and deep evidence
+                review reports rounds, selector tokens, and latency on every response.
+              </p>
+              <p className="mt-4 font-mono text-xs leading-relaxed text-muted-foreground">
+                GET /v2/audit → receipts · evidence decisions · purge records
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const CONTRACT_ROWS = [
+  {
+    name: "Ingest states",
+    shape: "accepted → processing → searchable",
+    promise: (
+      <>
+        Failures return a reason. Poll, or long-poll with{" "}
+        <code className="font-mono text-xs">wait_seconds</code>. You always know when memory is
+        ready.
+      </>
+    ),
+  },
+  {
+    name: "why_no_answer",
+    shape: "not_found · insufficient_support · gate_refused",
+    promise: "Every empty result says which one it was, and what to do about it.",
+  },
+  {
+    name: "Machine-readable limits",
+    shape: "caps · budgets · defaults",
+    promise: (
+      <>
+        Defaults, caps, and budgets come from an endpoint, not a support ticket —{" "}
+        <a
+          href={DOCS_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="underline decoration-border underline-offset-4 hover:decoration-foreground"
+        >
+          docs.spmos.ai
+        </a>
+      </>
+    ),
+  },
+] as const;
+
+function ContractsSection() {
+  return (
+    <section id="contracts" className="mx-auto max-w-6xl px-6 py-24">
+      <Reveal>
+        <p className="mb-3 instrument-label instrument-label-amber">Contracts</p>
+        <h2 className="mb-4 max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">
+          The boring contracts that make memory predictable
+        </h2>
+        <p className="mb-12 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          Predictability is an API promise, not a tone of voice. Three contracts keep agents
+          and CI scripts in control of every outcome.
+        </p>
+      </Reveal>
+
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <Reveal className="min-w-0">
+          <div className="overflow-x-auto rounded-lg border border-[var(--hairline)]">
+            <table className="w-full min-w-[36rem] text-left text-sm">
+              <thead>
+                <tr className="border-b border-border bg-surface/50 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                  <th className="px-4 py-3 font-medium">Contract</th>
+                  <th className="px-4 py-3 font-medium">Shape</th>
+                  <th className="px-4 py-3 font-medium">The promise</th>
+                </tr>
+              </thead>
+              <tbody>
+                {CONTRACT_ROWS.map((row) => (
+                  <tr key={row.name} className="border-b border-border align-top last:border-b-0">
+                    <td className="px-4 py-4 font-mono text-xs font-semibold">{row.name}</td>
+                    <td className="px-4 py-4 font-mono text-xs text-[var(--amber-ink)]">
+                      {row.shape}
+                    </td>
+                    <td className="px-4 py-4 text-xs leading-5 text-muted-foreground">
+                      {row.promise}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
         <Reveal delay={140} className="min-w-0">
-          <div className="glass rounded-lg p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-              Example receipt
+          <div className="space-y-3 rounded-lg border border-[var(--hairline)] bg-background p-5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+              A refusal, on the record
             </p>
-            <p className="mt-4 font-mono text-2xl font-semibold tabular-nums tracking-tight text-foreground md:text-3xl">
-              66,265 tok <span className="text-muted-foreground">→</span> 365 tok
-            </p>
-            <p className="mt-3 font-mono text-[11px] leading-5 text-muted-foreground">
-              one observed production request · not an average
-            </p>
-            <a
-              href={CONSOLE_URL}
-              className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary transition-all hover:gap-3"
-            >
-              View your dashboard
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </a>
+            <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-muted px-4 py-3 text-sm">
+              What&rsquo;s the maximum dosage of compound XJ-4 for a 40kg patient?
+            </div>
+            <div className="max-w-[90%] rounded-2xl rounded-bl-md border border-[var(--hairline)] bg-background px-4 py-3 text-sm">
+              <div className="font-mono font-medium">UNKNOWN — no supporting memory found.</div>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-muted px-2.5 py-0.5 font-mono text-[11px]">
+                  <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-foreground" />
+                  why_no_answer.code: not_found
+                </span>
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  action_hint: rephrase · deep recall · store the source
+                </span>
+              </div>
+            </div>
           </div>
         </Reveal>
       </div>
@@ -283,380 +393,85 @@ function VisibleSavingsSection() {
   );
 }
 
-function HowSection() {
-  return (
-    <section id="how" className="mx-auto max-w-6xl px-6 py-24">
-      <Reveal>
-        <p className="mb-3 instrument-label instrument-label-amber">
-          How it works
-        </p>
-        <h2 className="mb-4 max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">
-          Three paths. One governed memory plane
-        </h2>
-        <p className="mb-12 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          Hosted Provider Proxy, Local Proxy, and MCP use the same governed memory system. They
-          differ in where model traffic flows, who holds the provider credential, and how memory
-          is invoked.
-        </p>
-      </Reveal>
-      <IntegrationPaths />
-    </section>
-  );
-}
+const TWO_LINES_CHANGE = [
+  'base_url="https://api.spmos.ai/v1"',
+  'api_key=os.environ["SPM_API_KEY"]',
+].join("\n");
 
-const ZERO_LLM_CARDS = [
+const FIT_CARDS = [
   {
-    title: "No generative LLM in fast recall",
-    body: "Admission, evidence gating, compression, lifecycle, and receipts are deterministic code. The zero-cost fast path recalls with dedicated embedding and reranking models only.",
+    title: "Hosted proxy · Local Proxy · MCP",
+    body: "Three entry points into the same governed memory plane. Choose by where model traffic flows, who holds the provider credential, and how memory is invoked.",
   },
   {
-    title: "Tiered recall: fast, auto, deep",
-    body: "Default auto routing sends high-confidence queries down the zero-cost fast path and pays for deep, multi-round evidence collection only on low-confidence queries — measured at 52–66% of deep cost on the frozen 2026-08-25 probe.",
+    title: "Tiered recall, honest cost",
+    body: "Fast recall adds no generative LLM call — admission, evidence gating, compression, and receipts are deterministic code over embedding and reranking. Auto escalates only low-confidence queries to deep evidence collection, which reports its rounds, tokens, and latency on every response.",
   },
   {
-    title: "Deep spend is visible, not hidden",
-    body: "Deep recall reports exactly what it spent — rounds, selector tokens, and latency — on every response. The request receipt itemizes the answer call's provider tokens.",
+    title: "Two lines change",
+    body: "Point any OpenAI- or Anthropic-compatible client at the hosted proxy. The agent stays dumb about memory; recall, admission, compression, and ingest happen inside.",
+    code: TWO_LINES_CHANGE,
   },
   {
-    title: "One memory, every provider",
-    body: "DeepSeek today, Claude tomorrow, mixed fleets by route. Switch or combine models freely — the context layer stays exactly where it is.",
-  },
-  {
-    title: "Compression only when continuity is proven",
-    body: "Old exchanges are removed only when admitted evidence covers the exact removal set. Empty, degraded, or unrelated recall preserves the complete request.",
-  },
-  {
-    title: "Your provider bill stays yours",
-    body: `Your selected provider meters generative inference. ${PRODUCT_NAME} does not resell or mark up that inference; embedding and reranking remain part of the hosted memory service.`,
+    title: "Two planes. One blast-radius boundary",
+    body: "Console work — keys, billing, settings — never sits between your agent and its provider. Configured API keys keep authenticating against the independent request plane.",
   },
 ] as const;
 
-function ZeroLlmSection() {
+function HowItFitsSection() {
   return (
-    <section className="selection-on-dark border-y border-[var(--band-hairline)] bg-[var(--band)] text-[var(--band-text)]">
+    <section id="how" className="border-y border-border bg-surface">
       <div className="mx-auto max-w-6xl px-6 py-24">
         <Reveal>
-          <p className="mb-3 instrument-label instrument-label-band">
-            Tiered recall, honest cost
-          </p>
-          <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-            A zero-LLM fast path. Deep only when it pays off
+          <p className="mb-3 instrument-label instrument-label-amber">How it fits</p>
+          <h2 className="mb-4 max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">
+            Three paths. One governed memory plane
           </h2>
-          <p className="mb-12 max-w-2xl text-sm leading-relaxed text-[var(--band-muted)]">
-            Fast recall adds no generative call to remember — retrieval uses dedicated embedding
-            and reranking, and memory decisions stay code. Auto escalates only low-confidence
-            queries to deep evidence collection, which reports its rounds, selector tokens, and
-            latency on every response.
+          <p className="mb-12 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            The memory plane is the same everywhere. What varies is where model traffic flows,
+            who holds the provider credential, and how memory is invoked.
           </p>
         </Reveal>
+
         <div className="grid gap-4 sm:grid-cols-2">
-          {ZERO_LLM_CARDS.map((card, i) => (
-            <Reveal key={card.title} phase={[i, ZERO_LLM_CARDS.length]}>
-              <div className="h-full rounded-lg border border-[var(--band-hairline)] bg-[var(--band)] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--text-muted)]">
+          {FIT_CARDS.map((card, i) => (
+            <Reveal key={card.title} phase={[i, FIT_CARDS.length]}>
+              <div className="h-full glass rounded-lg p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--amber-line)] hover:shadow-lg">
                 <h3 className="mb-2 font-semibold">{card.title}</h3>
-                <p className="text-sm leading-relaxed text-[var(--band-muted)]">{card.body}</p>
+                <p className="text-sm leading-relaxed text-muted-foreground">{card.body}</p>
+                {"code" in card && (
+                  <pre className="mt-4 overflow-x-auto rounded-lg border border-[var(--hairline)] bg-background p-3 font-mono text-xs leading-relaxed text-muted-foreground">
+                    {card.code}
+                  </pre>
+                )}
               </div>
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={200} className="mt-10">
+          <RequestChain />
+        </Reveal>
       </div>
     </section>
   );
 }
 
-function IntegrationSection() {
+function ProveItSection() {
   return (
-    <section className="selection-on-dark relative overflow-hidden bg-[var(--band)] text-[var(--band-text)]">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.05]"
-        style={{
-          backgroundImage: "radial-gradient(circle at 1px 1px, var(--paper) 1px, transparent 0)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 px-6 py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-        <Reveal className="min-w-0">
-          <p className="mb-3 instrument-label instrument-label-band">
-            Hosted proxy example
-          </p>
-          <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
-            Two lines change. The agent stays dumb about memory
+    <section className="mx-auto max-w-6xl px-6 pt-24">
+      <Reveal>
+        <div className="glass rounded-lg p-8 text-center md:p-10">
+          <p className="mb-3 instrument-label instrument-label-amber">Before production</p>
+          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+            Prove it on your data
           </h2>
-          <p className="text-sm leading-relaxed text-[var(--band-muted)]">
-            This example uses the Hosted Provider Proxy boundary. Codex, Claude Code, or any
-            OpenAI/Anthropic-compatible client keeps its own logic while {PRODUCT_NAME} handles
-            recall, admission, compression, ingest, and the request receipt.
-          </p>
-          <ul className="mt-6 space-y-2 font-mono text-xs text-[var(--text-muted)]">
-            <li>· OpenAI Chat Completions &amp; Responses API</li>
-            <li>· Anthropic Messages</li>
-            <li>· Streaming passthrough</li>
-            <li>· Signed request receipts attached</li>
-          </ul>
-        </Reveal>
-        <Reveal delay={140} className="min-w-0">
-          <div className="lg:translate-y-8">
-            <CodeTabs />
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-const CONTROL_PLANE = [
-  "Accounts, sessions, organizations",
-  "Tenants and memory namespaces",
-  "SPM API keys and hosted-proxy provider credentials",
-  "Subscription, billing, usage metadata",
-] as const;
-
-const DATA_PLANE = [
-  "Request gateway: auth, tenancy, rate limit, forwarding",
-  "Authoritative memory store: records, jobs, receipts",
-  "Derived retrieval index — rebuildable, never the truth",
-  "Runtime state: rate limits, short-lived cache",
-  "Dedicated embedding and reranking services",
-] as const;
-
-function ArchitectureSection() {
-  return (
-    <section id="architecture" className="mx-auto max-w-6xl px-6 py-24">
-      <Reveal>
-        <p className="mb-3 instrument-label instrument-label-amber">
-          Architecture
-        </p>
-        <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-          Two planes. One blast-radius boundary
-        </h2>
-        <p className="mb-12 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          The console and the request path share nothing critical. Account work — keys, billing,
-          settings — never sits between your agent and its provider.
-        </p>
-      </Reveal>
-      <div className="grid gap-4 md:grid-cols-2">
-        <Reveal>
-          <PlaneCard title="Console plane" tag="app.spmos.ai" items={CONTROL_PLANE} dark={false} />
-        </Reveal>
-        <Reveal delay={120}>
-          <PlaneCard title="Request plane" tag="api.spmos.ai" items={DATA_PLANE} dark />
-        </Reveal>
-      </div>
-      <Reveal delay={200}>
-        <div className="selection-on-dark mt-6 rounded-lg border border-[var(--hairline)] bg-[var(--band)] px-8 py-6 text-center">
-          <p className="text-lg font-medium text-[var(--band-text)]">
-            The request path does not depend on console availability.
-          </p>
-          <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
-            configured API keys keep working against the data plane alone
+          <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            A CLI that ingests your corpus, asks your questions, and returns a scored report
+            with confidence intervals. Run it in CI before you trust us with production.
           </p>
         </div>
       </Reveal>
-    </section>
-  );
-}
-
-function PlaneCard({
-  title,
-  tag,
-  items,
-  dark,
-}: {
-  title: string;
-  tag: string;
-  items: readonly string[];
-  dark: boolean;
-}) {
-  return (
-    <div
-      className={`h-full rounded-lg border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
-        dark
-          ? "selection-on-dark border-[var(--band-hairline)] bg-[var(--band)] text-[var(--band-text)]"
-          : "border-border bg-card text-foreground"
-      }`}
-    >
-      <div className="mb-6 flex items-center justify-between">
-        <h3 className="text-lg font-semibold">{title}</h3>
-        <span
-          className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${
-            dark ? "border-[var(--hairline-strong)] text-[var(--hairline-strong)]" : "border-border text-muted-foreground"
-          }`}
-        >
-          {tag}
-        </span>
-      </div>
-      <ul className="space-y-3 text-sm">
-        {items.map((item) => (
-          <li key={item} className="flex gap-3">
-            <span
-              className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${
-                dark ? "bg-[#737373]" : "bg-foreground/50"
-              }`}
-            />
-            <span className={dark ? "text-[#d4d4d4]" : "text-muted-foreground"}>{item}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-const GOVERNANCE_CARDS = [
-  {
-    title: "UNKNOWN is an answer",
-    body: `The evidence gate fails closed. When nothing in memory supports the query, ${PRODUCT_NAME} says UNKNOWN with a gate reason — so your agent escalates instead of confabulating.`,
-  },
-  {
-    title: "Provenance has a ladder",
-    body: "Every memory is stamped user, assistant, or derived at write time. Conflicts resolve by authority rank, and the model can never promote its own claims.",
-  },
-  {
-    title: "Memory evolves without silent overwrites",
-    body: "Related facts consolidate into observations. When a preference changes, the observation shows the current state and keeps its history — “uses Vue (previously: React)” — with proof counts and provenance attached.",
-  },
-  {
-    title: "Quarantine before promotion",
-    body: "Auto-captured ambient content lands in an isolated ring first and is promoted into long-term memory only after quality checks — agent noise never pollutes the memory pool.",
-  },
-  {
-    title: "Deletion leaves a signature",
-    body: "Each successful purge returns an HMAC-SHA256 receipt stored with the purge record — counters, scope, and key id included. Deleted identifiers are never reused within the same memory generation, so purged content cannot be revived by an old receipt.",
-  },
-  {
-    title: "Tenants are fenced, not filtered",
-    body: "Row-level security, namespace fences, and token replay protection run in the request path. Requests are admitted only for the resolved tenant and current memory fence.",
-  },
-] as const;
-
-function GovernanceSection() {
-  return (
-    <section id="governance" className="border-y border-border bg-surface">
-      <div className="mx-auto max-w-6xl px-6 py-24">
-        <Reveal>
-          <p className="instrument-label instrument-label-amber">
-            Governance
-          </p>
-          <div className="mt-12">
-            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl lg:whitespace-nowrap">
-              Memory you can audit, refuse, and prove gone
-            </h2>
-            <p className="mt-6 max-w-3xl text-pretty leading-7 text-muted-foreground">
-              Most memory layers optimize for recall rate. {PRODUCT_NAME} optimizes for the moment
-              the right answer is silence — and gives you the receipt when data must disappear.
-              Recall depth, capture switches, compression mode, and budgets are self-serve in
-              console Settings and take effect across all three integration paths in about a
-              minute.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="mt-16 grid gap-x-4 gap-y-8 lg:grid-cols-2 lg:items-end">
-          <div className="grid gap-4 sm:grid-cols-2">
-            {GOVERNANCE_CARDS.slice(0, 2).map((card, i) => (
-              <GovernanceCard key={card.title} card={card} delay={i * 100} />
-            ))}
-          </div>
-
-          <Reveal delay={150}>
-            <div className="space-y-3 rounded-lg border border-[var(--hairline)] bg-background p-5">
-              <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-muted px-4 py-3 text-sm">
-                What&rsquo;s the maximum dosage of compound XJ-4 for a 40kg patient?
-              </div>
-              <div className="max-w-[90%] rounded-2xl rounded-bl-md border border-[var(--hairline)] bg-background px-4 py-3 text-sm">
-                <div className="font-mono font-medium">UNKNOWN — no supporting memory found.</div>
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-muted px-2.5 py-0.5 font-mono text-[11px]">
-                    <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-foreground" />
-                    gate_reason: no_candidate
-                  </span>
-                  <span className="font-mono text-[11px] text-muted-foreground">
-                    evidence_count: 0
-                  </span>
-                </div>
-              </div>
-              <div className="rounded-xl border border-dashed border-border px-4 py-3 font-mono text-[11px] leading-relaxed text-muted-foreground">
-                POST /v2/purge {"->"} 200 · receipt.signature = HMAC-SHA256(payload) · stored with
-                the purge record
-              </div>
-            </div>
-          </Reveal>
-        </div>
-
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:hidden">
-          {GOVERNANCE_CARDS.slice(2).map((card, i) => (
-            <GovernanceCard key={card.title} card={card} delay={i * 100} />
-          ))}
-        </div>
-        <div className="mt-4 hidden gap-4 lg:grid lg:grid-cols-2">
-          {GOVERNANCE_CARDS.slice(2).map((card, i) => (
-            <GovernanceCard key={card.title} card={card} delay={i * 100} wide />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function GovernanceCard({
-  card,
-  delay,
-  wide = false,
-}: {
-  card: { title: string; body: string };
-  delay: number;
-  wide?: boolean;
-}) {
-  return (
-    <Reveal delay={delay} className={wide ? "" : "h-full"}>
-      <div className="h-full glass rounded-lg p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--amber-line)] hover:shadow-lg">
-        <h3 className="mb-2 font-semibold">{card.title}</h3>
-        <p className="text-sm leading-relaxed text-muted-foreground">{card.body}</p>
-      </div>
-    </Reveal>
-  );
-}
-
-const FAILURE_CARDS = [
-  {
-    when: "The cache layer goes down",
-    then: "Rate limiting fails closed with a clean 503. Authoritative memory remains outside the cache, so cache recovery does not rebuild or rewrite memory state.",
-  },
-  {
-    when: "The retrieval index goes down",
-    then: "Recall fails or degrades explicitly instead of inventing evidence. The authoritative store remains the rebuild source for the derived index.",
-  },
-  {
-    when: "A provider goes down",
-    then: "The upstream error maps to a standard provider error. Your retry logic keeps working; queued ingest does not block the request path.",
-  },
-  {
-    when: "The dashboard goes down",
-    then: "Configured API keys are designed to keep authenticating against the independent request path while console availability is restored.",
-  },
-] as const;
-
-function ReliabilitySection() {
-  return (
-    <section className="mx-auto max-w-6xl px-6 py-24">
-      <Reveal>
-        <p className="mb-3 instrument-label instrument-label-amber">
-          Failure behavior
-        </p>
-        <h2 className="mb-12 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-          Designed for the day something breaks
-        </h2>
-      </Reveal>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {FAILURE_CARDS.map((card, i) => (
-          <Reveal key={card.when} phase={[i, FAILURE_CARDS.length]}>
-            <article className="group h-full glass rounded-lg p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--amber-line)] hover:shadow-lg">
-              <h3 className="mb-2 font-mono text-sm font-semibold">{card.when}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{card.then}</p>
-            </article>
-          </Reveal>
-        ))}
-      </div>
     </section>
   );
 }
