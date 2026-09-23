@@ -95,6 +95,7 @@ export function LandingPage() {
         <IntegrationSection />
         <ArchitectureSection />
         <GovernanceSection />
+        <ContractsSection />
         <ReliabilitySection />
         <PricingSection />
         <UseCasesSection />
@@ -613,6 +614,74 @@ function GovernanceCard({
   );
 }
 
+const CONTRACT_ROWS = [
+  {
+    name: "Refusal",
+    shape: "UNKNOWN + gate_reason",
+    promise: "Every empty result says why, on the record — nothing is invented to fill the gap.",
+  },
+  {
+    name: "Receipts",
+    shape: "signed request receipts",
+    promise: "Every forwarded request can be inspected in the console, original and delivered input included.",
+  },
+  {
+    name: "Deletion",
+    shape: "HMAC-SHA256 purge receipt",
+    promise: "Erasure returns a signed proof stored with the purge record — counters, scope, and key id included.",
+  },
+  {
+    name: "Boundaries",
+    shape: "Hosted Proxy · Local Proxy · MCP",
+    promise: "Credential custody is your choice; the governed memory plane is the same on all three paths.",
+  },
+] as const;
+
+function ContractsSection() {
+  return (
+    <section id="contracts" className="border-y border-border bg-surface">
+      <div className="mx-auto max-w-6xl px-6 py-24">
+        <Reveal>
+          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">
+            Contracts
+          </p>
+          <h2 className="mb-4 max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">
+            The boring contracts that make memory predictable
+          </h2>
+          <p className="mb-12 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            Predictability is an API promise, not a tone of voice. Four behaviors you can
+            rely on — each one visible in production, each one traceable to the docs.
+          </p>
+        </Reveal>
+        <Reveal delay={120}>
+          <div className="overflow-x-auto rounded-lg border border-border bg-background">
+            <table className="w-full min-w-[36rem] text-left text-sm">
+              <thead>
+                <tr className="border-b border-border bg-surface/50 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                  <th className="px-4 py-3 font-medium">Contract</th>
+                  <th className="px-4 py-3 font-medium">Shape</th>
+                  <th className="px-4 py-3 font-medium">The promise</th>
+                </tr>
+              </thead>
+              <tbody>
+                {CONTRACT_ROWS.map((row) => (
+                  <tr key={row.name} className="border-b border-border align-top last:border-b-0">
+                    <td className="px-4 py-4 font-mono text-xs font-semibold">{row.name}</td>
+                    <td className="px-4 py-4 font-mono text-xs text-foreground/80">{row.shape}</td>
+                    <td className="px-4 py-4 text-xs leading-5 text-muted-foreground">
+                      {row.promise}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 const FAILURE_CARDS = [
   {
     when: "The cache layer goes down",
@@ -757,6 +826,26 @@ function PricingSection() {
         No inference markup and no automatic overage. Provider usage is billed directly by your
         provider; {PRODUCT_NAME} plan allowances cover only the hosted memory service.
       </p>
+      <Reveal delay={150}>
+        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              For procurement
+            </p>
+            <p className="mt-1.5 font-mono text-xs leading-6 text-muted-foreground">
+              Signed audit trail · deletion receipts with verification · per-tenant isolation ·
+              BYO provider keys
+            </p>
+          </div>
+          <a
+            href="/enterprise"
+            className="group inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+          >
+            Enterprise
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </a>
+        </div>
+      </Reveal>
     </section>
   );
 }
