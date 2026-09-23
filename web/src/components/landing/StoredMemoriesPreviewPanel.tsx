@@ -95,7 +95,7 @@ export function StoredMemoriesPreviewPanel() {
 
           <div className="overflow-x-auto">
             <div className="min-w-[650px]">
-              <div className="grid grid-cols-[1.5fr_.6fr_.8fr_.65fr_.8fr_.35fr] gap-3 border-b border-[var(--hairline)] px-3 py-2 font-mono text-[7px] uppercase tracking-[0.12em] text-[#7c7c7c]">
+              <div className="grid grid-cols-[1.5fr_.6fr_.8fr_.65fr_.8fr_.35fr] gap-3 border-b border-[#e5e5e5] px-3 py-2 font-mono text-[7px] uppercase tracking-[0.12em] text-[#7c7c7c]">
                 <span>Source</span><span>Type</span><span>Hygiene</span><span>Status</span><span>Last ingested</span><span className="text-right">Docs</span>
               </div>
               {sources.map((source) => {
@@ -113,11 +113,11 @@ export function StoredMemoriesPreviewPanel() {
                   >
                     <span className="truncate text-[10px] font-medium">{source.name}</span>
                     <span className="font-mono text-[8px] text-[#707070]">{source.type}</span>
-                    <span className={`inline-flex w-fit items-center gap-1 rounded-full border bg-white px-2 py-1 font-mono text-[7px] uppercase ${source.hygiene === "governed" ? "border-[#d8d8d8] text-[#242424]" : "border-[var(--hairline-strong)] text-[#4f4f4f]"}`}>
+                    <span className={`inline-flex w-fit items-center gap-1 rounded-full border bg-white px-2 py-1 font-mono text-[7px] uppercase ${source.hygiene === "governed" ? "border-[#d8d8d8] text-[#242424]" : "border-[#c8c8c8] text-[#4f4f4f]"}`}>
                       <ShieldCheck className="h-2.5 w-2.5" /> {source.hygiene}
                     </span>
                     <span className="inline-flex items-center gap-1 font-mono text-[8px]">
-                      <span className={`h-1.5 w-1.5 rounded-full ${source.status === "active" ? "bg-[var(--band-raised)]" : "bg-[#aaa]"}`} /> {source.status}
+                      <span className={`h-1.5 w-1.5 rounded-full ${source.status === "active" ? "bg-[#181818]" : "bg-[#aaa]"}`} /> {source.status}
                     </span>
                     <span className="font-mono text-[8px] text-[#626262]">{source.ingested}</span>
                     <span className="text-right font-mono text-[9px] font-semibold">{source.docs}</span>
@@ -146,11 +146,11 @@ export function StoredMemoriesPreviewPanel() {
         <section className="mt-3 overflow-hidden rounded-lg border border-[#d8d8d8] bg-white">
           <div className="overflow-x-auto">
             <div className="min-w-[620px]">
-              <div className="grid grid-cols-[.8fr_1.2fr_.55fr_.45fr_.55fr] gap-3 border-b border-[var(--hairline)] bg-white px-3 py-2 font-mono text-[7px] uppercase tracking-[0.12em] text-[#7c7c7c]">
+              <div className="grid grid-cols-[.8fr_1.2fr_.55fr_.45fr_.55fr] gap-3 border-b border-[#e5e5e5] bg-white px-3 py-2 font-mono text-[7px] uppercase tracking-[0.12em] text-[#7c7c7c]">
                 <span>Job</span><span>Source</span><span>Records</span><span>Time</span><span>Status</span>
               </div>
               {JOBS.map((job) => (
-                <div key={job.id} className="grid grid-cols-[.8fr_1.2fr_.55fr_.45fr_.55fr] items-center gap-3 border-b border-[var(--hairline)] px-3 py-3 last:border-0">
+                <div key={job.id} className="grid grid-cols-[.8fr_1.2fr_.55fr_.45fr_.55fr] items-center gap-3 border-b border-[#ececec] px-3 py-3 last:border-0">
                   <code className="text-[8px]">{job.id}</code>
                   <span className="truncate text-[9px] font-medium">{job.source}</span>
                   <span className="font-mono text-[9px]">{job.extracted}</span>

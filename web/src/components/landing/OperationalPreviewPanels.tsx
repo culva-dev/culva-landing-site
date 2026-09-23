@@ -62,7 +62,7 @@ function RecallPanel() {
           <div className="flex items-center gap-2 text-[11px] font-semibold"><span className="grid h-5 w-5 place-items-center rounded-full bg-[#171717] font-mono text-[8px] text-white">1</span>Ingest a memory</div>
           <label className="mt-3 block text-[9px] text-[#737373]">Memory text</label>
           <div className="mt-1.5 min-h-20 rounded-md border border-[#d8d8d8] bg-white p-3 text-[10px] leading-4 text-[#4f4f4f]">The Polaris release candidate completed its evidence-gate review on August 18.</div>
-          <button type="button" className="mt-3 rounded-md border border-[var(--hairline)] bg-white px-3 py-1.5 text-[9px] font-medium">Store</button>
+          <button type="button" className="mt-3 rounded-md border border-[#d7d7d7] bg-white px-3 py-1.5 text-[9px] font-medium">Store</button>
         </section>
         <section className="rounded-lg border border-[#d8d8d8] bg-white p-4">
           <div className="flex items-center gap-2 text-[11px] font-semibold"><span className="grid h-5 w-5 place-items-center rounded-full bg-[#171717] font-mono text-[8px] text-white">2</span>Ask a question</div>
@@ -75,7 +75,7 @@ function RecallPanel() {
         </section>
       </div>
       <section className="mt-3 rounded-lg border border-[#d8d8d8] bg-white p-4" aria-live="polite">
-        <div className="flex items-center justify-between"><p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#777777]">Result</p><span className="font-mono text-[8px] text-[var(--text-muted)]">FIXED DEMO</span></div>
+        <div className="flex items-center justify-between"><p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#777777]">Result</p><span className="font-mono text-[8px] text-[#8a8a8a]">FIXED DEMO</span></div>
         {ran ? (
           <div className="mt-3 grid gap-2.5 sm:grid-cols-[1fr_auto] sm:items-center">
             <div><p className="text-[11px] font-semibold">August 18.</p><p className="mt-1 text-[9px] leading-4 text-[#747474]">1 candidate admitted · exact source span attached · no unsupported candidates forwarded.</p></div>
@@ -106,7 +106,7 @@ function KeysPanel() {
       </div>
       <div className="mt-3 rounded-lg border border-[#d8d8d8] bg-white p-4">
         <div className="flex items-center justify-between"><div><p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#777777]">API keys</p><p className="mt-1 text-[9px] text-[#858585]">Only the prefix remains visible after creation.</p></div><button type="button" className="inline-flex items-center gap-1.5 rounded-md bg-[#151515] px-3 py-1.5 text-[9px] font-medium text-white"><KeyRound className="h-3 w-3" />Create key</button></div>
-        <div className="mt-3 grid grid-cols-[1fr_1fr_.8fr_auto] items-center rounded-md border border-[var(--hairline)] bg-white px-3 py-2.5 text-[9px]"><span className="font-medium">Production gateway</span><code>spm_live_••••7K2</code><span className="text-[#797979]">Last used 4m ago</span><span className="rounded-full border border-[#d8d8d8] bg-white px-2 py-1 font-mono text-[8px] font-medium text-[#242424]">ACTIVE</span></div>
+        <div className="mt-3 grid grid-cols-[1fr_1fr_.8fr_auto] items-center rounded-md border border-[#e5e5e5] bg-white px-3 py-2.5 text-[9px]"><span className="font-medium">Production gateway</span><code>spm_live_••••7K2</code><span className="text-[#797979]">Last used 4m ago</span><span className="rounded-full border border-[#d8d8d8] bg-white px-2 py-1 font-mono text-[8px] font-medium text-[#242424]">ACTIVE</span></div>
       </div>
     </div>
   );
@@ -117,10 +117,10 @@ function ChannelPanel() {
   const details = [["Service", "ok"], ["Runtime", "saas"], ["Memory vectorization", "provider"], ["Active tier", "L1"], ["Region", "local"]];
   return (
     <div className="mx-auto max-w-4xl">
-      <div className="flex items-start justify-between gap-3"><PageIntro eyebrow="CHANNEL STATUS" title="Health, without guesswork" body="Live channel status from the service health contract. This preview mirrors the production shape without connecting to production." /><button type="button" onClick={() => setRefreshed(true)} className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--hairline)] bg-white px-2.5 py-1.5 text-[9px] font-medium"><RefreshCw className={`h-3 w-3 ${refreshed ? "animate-spin" : ""}`} />Refresh</button></div>
+      <div className="flex items-start justify-between gap-3"><PageIntro eyebrow="CHANNEL STATUS" title="Health, without guesswork" body="Live channel status from the service health contract. This preview mirrors the production shape without connecting to production." /><button type="button" onClick={() => setRefreshed(true)} className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#d7d7d7] bg-white px-2.5 py-1.5 text-[9px] font-medium"><RefreshCw className={`h-3 w-3 ${refreshed ? "animate-spin" : ""}`} />Refresh</button></div>
       <section className="mt-5 overflow-hidden rounded-lg border border-[#d8d8d8] bg-white">
-        <div className="flex items-center justify-between border-b border-[#e1e1e1] bg-white px-4 py-3"><code className="text-[10px] font-semibold">GET /health</code><span className="inline-flex items-center gap-1.5 rounded-full border border-[#d8d8d8] bg-white px-2.5 py-1 font-mono text-[8px] font-semibold text-[#242424]"><span className="h-1.5 w-1.5 rounded-full bg-[var(--band-raised)]" />200 OK</span></div>
-        <dl className="divide-y divide-[var(--hairline)]">{details.map(([label, value]) => <div key={label} className="grid grid-cols-[1fr_auto] items-center px-4 py-3"><dt className="text-[10px] text-[#696969]">{label}</dt><dd className="inline-flex items-center gap-2 font-mono text-[10px] font-medium"><Check className="h-3 w-3 text-[#303030]" />{value}</dd></div>)}</dl>
+        <div className="flex items-center justify-between border-b border-[#e1e1e1] bg-white px-4 py-3"><code className="text-[10px] font-semibold">GET /health</code><span className="inline-flex items-center gap-1.5 rounded-full border border-[#d8d8d8] bg-white px-2.5 py-1 font-mono text-[8px] font-semibold text-[#242424]"><span className="h-1.5 w-1.5 rounded-full bg-[#181818]" />200 OK</span></div>
+        <dl className="divide-y divide-[#e8e8e8]">{details.map(([label, value]) => <div key={label} className="grid grid-cols-[1fr_auto] items-center px-4 py-3"><dt className="text-[10px] text-[#696969]">{label}</dt><dd className="inline-flex items-center gap-2 font-mono text-[10px] font-medium"><Check className="h-3 w-3 text-[#303030]" />{value}</dd></div>)}</dl>
       </section>
       <p className="mt-3 flex items-center gap-1.5 text-[9px] text-[#818181]"><SearchCheck className="h-3 w-3" />Credential state and provider reachability are evaluated separately from memory admission.<ChevronRight className="h-3 w-3" /></p>
     </div>

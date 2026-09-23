@@ -6,6 +6,3 @@ dist/
 # Recreated locally with symlinks (see README): not tracked.
 landing-site/public
 landing-site/node_modules
-# Same reason: this one is a symlink, and the directory-only node_modules/
-# pattern above does not match symlinks.
-web/node_modules

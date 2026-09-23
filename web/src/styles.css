@@ -1,7 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "./design/tokens.css";
 
 @font-face {
   font-family: "Geist";
@@ -37,9 +36,9 @@
   --radius-4xl: calc(var(--radius) + 16px);
 
   --font-sans:
-    var(--font-sans-stack);
+    "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono:
-    var(--font-mono-stack);
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -82,113 +81,106 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* Light mode — the paper field (default) */
+/* Light mode — default */
 :root {
   --radius: 0.625rem;
 
-  /* Semantic names stay stable; values come from design/tokens.css so the
-     landing build and the hand-written static pages can never drift. */
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --surface: var(--paper-raised);
-  --surface-raised: var(--paper-sunken);
-  --tertiary-foreground: var(--text-muted);
+  --background: #ffffff;
+  --foreground: #000000;
+  --surface: #fafafa;
+  --surface-raised: #f4f4f5;
+  --tertiary-foreground: #71717a;
 
-  --card: var(--paper-raised);
-  --card-foreground: var(--ink);
-  --popover: var(--paper-raised);
-  --popover-foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
 
-  --primary: var(--ink);
-  --primary-foreground: var(--paper);
-  --secondary: var(--paper-sunken);
-  --secondary-foreground: var(--ink);
+  --primary: #0a0a0a;
+  --primary-foreground: #ffffff;
+  --secondary: #e5e5e5;
+  --secondary-foreground: #0a0a0a;
 
-  --muted: var(--paper-sunken);
-  --muted-foreground: var(--text-muted);
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
 
-  --accent: var(--amber-wash);
-  --accent-foreground: var(--amber-ink);
+  --accent: #f5f5f5;
+  --accent-foreground: #0a0a0a;
 
-  --destructive: var(--tone-error);
-  --destructive-foreground: var(--paper);
+  --destructive: #a31515;
+  --destructive-foreground: #ffffff;
 
-  --border: var(--hairline);
-  --input: var(--hairline);
-  --ring: var(--amber-line);
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --ring: #0a0a0a;
 
-  --status-pass: var(--tone-pass);
-  --status-refuse: var(--tone-refuse);
-  --status-error: var(--tone-error);
-  --status-warn: var(--tone-warn);
+  --status-pass: #28c841;
+  --status-refuse: #a31515;
+  --status-error: #a31515;
+  --status-warn: #febc2f;
 
-  --code-bg: var(--band);
-  --code-fg: var(--band-text);
+  --code-bg: #0a0a0a;
+  --code-fg: #f4f4f5;
 
-  --sidebar: var(--paper-raised);
-  --sidebar-foreground: var(--text-muted);
-  --sidebar-primary: var(--ink);
-  --sidebar-primary-foreground: var(--paper);
-  --sidebar-accent: var(--paper-sunken);
-  --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: var(--hairline);
-  --sidebar-ring: var(--amber-line);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #52525b;
+  --sidebar-primary: #0a0a0a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5f5f5;
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: #0a0a0a;
 
-  /* Brand gradient: ink into amber. Every stop stays dark, so the ramp remains
-     legible on paper (the old black-to-grey ramp read as cold chrome). */
-  --brand-gradient: linear-gradient(135deg, var(--ink) 0%, #3d4038 52%, var(--amber-ink) 100%);
-  --brand-gradient-soft: linear-gradient(135deg, var(--paper-raised) 0%, var(--paper) 100%);
+  --brand-gradient: linear-gradient(135deg, #0a0a0a 0%, #404040 55%, #a3a3a3 100%);
+  --brand-gradient-soft: linear-gradient(135deg, #fafafa 0%, #f0f0f0 100%);
 }
 
-/* Dark mode — the instrument panel (opt-in via .dark class on <html>) */
+/* Dark mode — opt-in via .dark class on <html> */
 .dark {
-  --background: var(--band);
-  --foreground: var(--band-text);
-  --surface: var(--band-raised);
-  --surface-raised: #1e272a;
-  --tertiary-foreground: var(--band-muted);
+  --background: #020202;
+  --foreground: #fafafa;
+  --surface: #121212;
+  --surface-raised: #181818;
+  --tertiary-foreground: #71717a;
 
-  --card: var(--band-raised);
-  --card-foreground: var(--band-text);
-  --popover: var(--band-raised);
-  --popover-foreground: var(--band-text);
+  --card: #121212;
+  --card-foreground: #fafafa;
+  --popover: #181818;
+  --popover-foreground: #fafafa;
 
-  --primary: var(--band-text);
-  --primary-foreground: var(--band);
-  --secondary: #232d30;
-  --secondary-foreground: var(--band-text);
+  --primary: #fafafa;
+  --primary-foreground: #0a0a0a;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
 
-  --muted: #1e272a;
-  --muted-foreground: var(--band-muted);
+  --muted: #181818;
+  --muted-foreground: #a1a1aa;
 
-  --accent: rgba(197, 161, 107, 0.18);
-  --accent-foreground: var(--band-amber);
+  --accent: #262626;
+  --accent-foreground: #fafafa;
 
-  --destructive: #b4574a;
-  --destructive-foreground: var(--band-text);
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
 
-  --border: var(--band-hairline);
-  --input: var(--band-hairline);
-  --ring: var(--band-amber);
+  --border: #262626;
+  --input: #262626;
+  --ring: #fafafa;
 
-  --status-pass: #4c9a63;
-  --status-refuse: #b4574a;
-  --status-error: #b4574a;
+  --status-pass: #28c841;
+  --status-refuse: #ef4444;
+  --status-error: #ef4444;
 
-  --code-bg: #0c1214;
-  --code-fg: var(--band-text);
+  --code-bg: #0a0a0a;
+  --code-fg: #f4f4f5;
 
-  --sidebar: var(--band-raised);
-  --sidebar-foreground: var(--band-muted);
-  --sidebar-primary: var(--band-text);
-  --sidebar-primary-foreground: var(--band);
-  --sidebar-accent: #1e272a;
-  --sidebar-accent-foreground: var(--band-text);
-  --sidebar-border: var(--band-hairline);
-  --sidebar-ring: var(--band-amber);
-
-  --brand-gradient: linear-gradient(135deg, var(--band-text) 0%, #cfd3c9 55%, var(--band-amber) 100%);
-  --brand-gradient-soft: linear-gradient(135deg, var(--band-raised) 0%, var(--band) 100%);
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #a1a1aa;
+  --sidebar-primary: #fafafa;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #181818;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #262626;
+  --sidebar-ring: #fafafa;
 }
 
 @layer base {
@@ -212,25 +204,17 @@
   samp,
   .font-mono {
     font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
   }
 
-  h1,
-  h2,
-  h3,
-  h4 {
-    letter-spacing: var(--tracking-title);
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
   }
 
-  /* Instrument body copy: 15px, no synthetic weights (every weight must come
-     from a real face, as in the reference typography). */
-  body {
-    font-size: 15px;
-    letter-spacing: var(--tracking-body);
-    font-synthesis: none;
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 25%, transparent);
+    color: var(--foreground);
   }
 
-  /* ::selection and :focus-visible come from design/tokens.css. */
   .selection-on-dark::selection,
   .selection-on-dark *::selection {
     background-color: #f5f5f5;
@@ -285,7 +269,18 @@
   animation: orbit-spin 40s linear infinite;
 }
 
-/* .reveal base states live in the instrument layer at the end of this file. */
+/* Scroll-reveal base states (driven by the landing Reveal component). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
 
 /* Animated request-chain dashes. */
 @keyframes dash-flow {
@@ -353,9 +348,7 @@
    Timings are driven by `--nd`/`--rd`/`--fd` custom properties set in
    IntegrationPaths.tsx. */
 .integration-paths {
-  /* The memory leg used to be blue; under the single-accent rule it becomes
-     the amber calibration colour. */
-  --integration-memory: var(--amber-line);
+  --integration-memory: #2563eb;
 }
 
 @keyframes integration-node-glow {
@@ -387,8 +380,8 @@
   2%,
   7% {
     border-color: var(--integration-memory);
-    box-shadow: 0 0 0 4px rgba(166, 125, 72, 0.16);
-    background-color: var(--amber-wash);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    background-color: #f8faff;
   }
   11% {
     border-color: var(--border);
@@ -469,7 +462,7 @@
   animation-delay: var(--fd, 0s);
 }
 .integration-connector-mem {
-  background: rgba(166, 125, 72, 0.18);
+  background: rgba(37, 99, 235, 0.14);
 }
 .integration-connector-mem::after {
   background: var(--integration-memory);
@@ -574,209 +567,5 @@
   .integration-connector-mem::before,
   .integration-head {
     animation: none;
-  }
-}
-
-/* ---------------------------------------------------------------------------
- * Instrument layer
- *
- * Material, instrument typography and motion utilities for the "precision
- * instrument" language: warm paper, hairline rules, film grain + vignette, and
- * physical (spring / wave) motion.
- *
- * Material trade-off (measured against the reference project): RHINE LAB puts
- * an SVG filter chain (feTurbulence + feDisplacementMap + a vignette composite)
- * on its whole stage and re-seeds the noise 12x per second. That is affordable
- * there because the stage is a fixed 1920x1080 canvas. Here the document is
- * long and scrolls, so the same chain would force continuous full-page
- * repaints. Grain and vignette below are single composited surfaces instead,
- * with no filter applied to content.
- * ------------------------------------------------------------------------ */
-
-/* Grain, vignette, selection and focus live in design/tokens.css so the static
-   pages get the identical surface treatment. */
-/* Instrument typography: monospaced small caps with tabular figures, used for
-   section coordinates, field labels and receipts. */
-.instrument-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.2;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-}
-.instrument-label-amber {
-  color: var(--amber-ink);
-}
-.instrument-label-band {
-  color: var(--band-amber);
-}
-
-/* Frosted instrument panel: a glass cover over the paper field. */
-.glass {
-  background: var(--glass-tint);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(10px) saturate(1.04);
-  box-shadow:
-    inset 0 1px 0 var(--glass-highlight),
-    0 1px 2px rgba(17, 24, 27, 0.05);
-}
-.glass-band {
-  background: linear-gradient(180deg, rgba(224, 227, 220, 0.07), rgba(224, 227, 220, 0.03));
-  border: 1px solid var(--band-hairline);
-  box-shadow: inset 0 1px 0 rgba(224, 227, 220, 0.09);
-}
-
-/* Dark band: the calibrated "instrument panel" section. */
-.band-surface {
-  background: var(--band);
-  color: var(--band-text);
-}
-
-/* Hairline rules: 1px at every scale, like a machined edge. */
-.hairline-t {
-  border-top: 1px solid var(--hairline);
-}
-.hairline-b {
-  border-bottom: 1px solid var(--hairline);
-}
-
-/* Hero stage: a soft paper bloom plus an amber calibration line along the
-   bottom edge. Drawn with a pseudo-element so the hand-maintained render in
-   landing-site/index.html keeps the same DOM shape. */
-.hero-field {
-  position: relative;
-}
-.hero-field::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(78% 52% at 50% 0%, rgba(238, 234, 228, 0.95), transparent 72%),
-    linear-gradient(180deg, transparent 68%, rgba(197, 161, 107, 0.09) 100%);
-}
-
-/* Single-accent focus: amber appears exactly where the user acts. */
-.selected-edge {
-  border-color: var(--amber-line);
-  box-shadow: 0 0 0 1px var(--amber-edge);
-}
-
-/* Physical entrance: the easing approximates quintic smooth() from the
-   reference motion model; the delay is a wave phase set per element. */
-.reveal {
-  opacity: 0;
-  transform: translate3d(0, var(--reveal-rise, 14px), 0);
-  transition:
-    opacity 720ms var(--ease-instrument),
-    transform 720ms var(--ease-instrument);
-  transition-delay: var(--wave-delay, 0ms);
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Idle drift: two incommensurate periods (8s / 13s) so the field never
-   repeats; amplitude stays under 0.4% of the element box. */
-@keyframes idle-breathe {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  34% {
-    transform: translate3d(0.1%, -0.32%, 0);
-  }
-  71% {
-    transform: translate3d(-0.08%, -0.16%, 0);
-  }
-}
-.animate-idle-breathe {
-  animation: idle-breathe 13s ease-in-out infinite;
-}
-
-/* Decryption: content resolves out of blur while a scan line sweeps past. */
-@keyframes decrypt-in {
-  from {
-    opacity: 0;
-    filter: blur(7px);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-  }
-}
-.decrypt-in {
-  animation: decrypt-in 900ms var(--ease-instrument) both;
-}
-@keyframes scan-sweep {
-  from {
-    transform: translate3d(0, -110%, 0);
-    opacity: 0;
-  }
-  12% {
-    opacity: 1;
-  }
-  88% {
-    opacity: 1;
-  }
-  to {
-    transform: translate3d(0, 110%, 0);
-    opacity: 0;
-  }
-}
-.scan-line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 26%;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(197, 161, 107, 0.12) 38%,
-    rgba(197, 161, 107, 0.3) 50%,
-    rgba(197, 161, 107, 0.12) 62%,
-    transparent 100%
-  );
-  animation: scan-sweep 1.5s var(--ease-instrument) 1 both;
-}
-
-/* Discrete terminal cursor: steps(1) keeps it mechanical, not a fade. */
-@keyframes cursor-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-.cursor-blink {
-  animation: cursor-blink 0.8s steps(1) infinite;
-}
-
-/* Marquee window: softer edges, like a dial aperture. */
-.marquee-mask {
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .animate-idle-breathe,
-  .decrypt-in,
-  .scan-line,
-  .cursor-blink {
-    animation: none;
-  }
-  .decrypt-in {
-    filter: none;
   }
 }

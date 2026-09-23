@@ -65,7 +65,7 @@ export function AuditPreviewPanel() {
             Inspect admitted evidence, refusal reasons, lifecycle events, and tenant-scoped purge controls.
           </p>
         </div>
-        <span className="w-fit rounded-full border border-[var(--hairline)] bg-white px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.12em] text-[#747474]">
+        <span className="w-fit rounded-full border border-[#d7d7d7] bg-white px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.12em] text-[#747474]">
           Demo snapshot · synthetic IDs
         </span>
       </div>
@@ -137,7 +137,7 @@ function EvidenceView({ selected, onSelect }: { selected: EvidenceRow; onSelect:
               key={row.id}
               type="button"
               onClick={() => onSelect(row.id)}
-              className={`grid w-full grid-cols-[0.9fr_1fr_0.6fr_0.9fr] items-center border-b border-[var(--hairline)] px-3 py-2 text-left text-[9px] last:border-b-0 ${
+              className={`grid w-full grid-cols-[0.9fr_1fr_0.6fr_0.9fr] items-center border-b border-[#ececec] px-3 py-2 text-left text-[9px] last:border-b-0 ${
                 selected.id === row.id
                   ? "bg-white shadow-[inset_2px_0_0_#111]"
                   : "bg-white hover:shadow-[inset_2px_0_0_#111]"
@@ -159,7 +159,7 @@ function EvidenceView({ selected, onSelect }: { selected: EvidenceRow; onSelect:
             </div>
             <DecisionBadge decision={selected.decision} />
           </div>
-          <div className="mt-3 divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]">
+          <div className="mt-3 divide-y divide-[#e5e5e5] border-y border-[#e5e5e5]">
             {[
               ["Tenant scope", "verified"],
               ["Provenance", "verified"],
@@ -172,7 +172,7 @@ function EvidenceView({ selected, onSelect }: { selected: EvidenceRow; onSelect:
               </div>
             ))}
           </div>
-          <div className="mt-3 flex items-center gap-2 rounded-md border border-[var(--hairline)] bg-white px-2.5 py-2">
+          <div className="mt-3 flex items-center gap-2 rounded-md border border-[#e5e5e5] bg-white px-2.5 py-2">
             <FileCheck2 className="h-3.5 w-3.5 text-[#737373]" strokeWidth={1.5} />
             <span className="min-w-0 truncate font-mono text-[8px] text-[#555555]">{selected.receipt}</span>
             <ChevronRight className="ml-auto h-3 w-3 text-[#999999]" />
@@ -193,7 +193,7 @@ function EventsView({ filter, onFilter, rows }: { filter: string; onFilter: (val
         </div>
         <label className="flex items-center gap-2 text-[8px] text-[#777777]">
           Event type
-          <select value={filter} onChange={(event) => onFilter(event.target.value)} className="rounded-md border border-[var(--hairline)] bg-white px-2 py-1 text-[9px] text-[#333333]">
+          <select value={filter} onChange={(event) => onFilter(event.target.value)} className="rounded-md border border-[#d7d7d7] bg-white px-2 py-1 text-[9px] text-[#333333]">
             <option value="all">All events</option><option value="recall">Recall</option><option value="evidence">Evidence</option><option value="purge">Purge</option>
           </select>
         </label>
@@ -204,7 +204,7 @@ function EventsView({ filter, onFilter, rows }: { filter: string; onFilter: (val
             <span>Created</span><span>Event</span><span>Object</span><span>Decision</span><span>Reason</span>
           </div>
           {rows.map((row) => (
-            <div key={`${row.created}-${row.object}`} className="grid grid-cols-[0.7fr_0.7fr_1fr_0.6fr_1fr] border-b border-[var(--hairline)] px-3 py-2.5 text-[9px] last:border-b-0">
+            <div key={`${row.created}-${row.object}`} className="grid grid-cols-[0.7fr_0.7fr_1fr_0.6fr_1fr] border-b border-[#ececec] px-3 py-2.5 text-[9px] last:border-b-0">
               <span className="font-mono text-[#656565]">{row.created}</span><span>{row.type}</span><span className="font-mono">{row.object}</span>
               <span className={row.decision === "error" ? "font-semibold text-[#111] underline decoration-[#777] underline-offset-2" : "font-medium text-[#303030]"}>{row.decision}</span>
               <span className="font-mono text-[8px] text-[#686868]">{row.reason}</span>
@@ -233,7 +233,7 @@ function PurgeView({ source, confirmation, notice, onSource, onConfirmation, onS
         <h4 className="mt-2 text-sm font-semibold">Remove one source</h4>
         <p className="mt-1 text-[9px] leading-4 text-[#747474]">Select a synthetic source and simulate the signed purge flow.</p>
         <label className="mt-4 block text-[9px] font-medium">Data source</label>
-        <select value={source} onChange={(event) => onSource(event.target.value)} className="mt-1.5 w-full rounded-md border border-[var(--hairline)] bg-white px-2.5 py-2 text-[10px]">
+        <select value={source} onChange={(event) => onSource(event.target.value)} className="mt-1.5 w-full rounded-md border border-[#d7d7d7] bg-white px-2.5 py-2 text-[10px]">
           <option value="">Select a source</option><option value="support-kb">support-kb</option><option value="runbook-v3">runbook-v3</option><option value="policy-docs">policy-docs</option>
         </select>
         <button type="button" disabled={!source} onClick={() => onSimulate(source)} className="mt-3 inline-flex items-center gap-2 rounded-md bg-[#171717] px-3 py-2 text-[9px] font-medium text-white disabled:cursor-not-allowed disabled:opacity-35">

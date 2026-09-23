@@ -16,25 +16,14 @@
 
 :root {
   color-scheme: light;
-
-  /* The semantic names below are the only knobs these pages use; the values
-     come from /design/tokens.css so the static pages and the React landing
-     build share one palette (see landing-site/vite.config.ts). */
-  --bg: var(--paper);
-  --fg: var(--ink);
-  --muted: var(--text-muted);
-  --faint: var(--text-faint);
-  --border: var(--hairline);
-  --surface: var(--paper-raised);
-  --mono: var(--font-mono-stack);
-  --sans: var(--font-sans-stack);
-
-  /* NOTE: --amber, --amber-ink, --band and --band-text are *not* re-declared
-     here on purpose. A same-name alias such as `--band: var(--band)` is a
-     self-reference cycle, which CSS turns into an invalid value at
-     computed-value time and thereby blanks the token for the whole page.
-     Those names already resolve from /design/tokens.css, which every static
-     page loads first. */
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #525252;
+  --faint: #8a8a8a;
+  --border: #e5e5e5;
+  --surface: #fafafa;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 * {
@@ -72,9 +61,7 @@ summary:focus-visible {
   z-index: 50;
   top: 0;
   border-bottom: 1px solid var(--border);
-  /* Frosted paper header: the same 90% paper field the React landing header
-     uses (`bg-background/90 backdrop-blur-md`), not a white veil. */
-  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
 }
 
@@ -229,7 +216,7 @@ h3 {
 .lede {
   max-width: 65ch;
   margin: 0;
-  color: var(--ink-soft);
+  color: #262626;
   font-size: 0.9375rem;
   line-height: 1.75;
 }
@@ -307,7 +294,7 @@ h3 {
   grid-column: 2;
   min-width: 0;
   padding: 0 48px 80px;
-  color: var(--ink-soft);
+  color: #262626;
   font-size: 0.9375rem;
   line-height: 1.75;
 }

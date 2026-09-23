@@ -98,8 +98,8 @@ export function CodeTabs() {
   };
 
   return (
-    <div className="w-full min-w-0 overflow-hidden rounded-lg border border-[var(--band-hairline)] bg-[var(--band)]">
-      <div className="flex items-center justify-between border-b border-[var(--band-hairline)] bg-[var(--band-raised)]">
+    <div className="w-full min-w-0 overflow-hidden rounded-lg border border-[#262626] bg-[#0a0a0a]">
+      <div className="flex items-center justify-between border-b border-[#262626] bg-[#121212]">
         <div className="flex" role="tablist" aria-label="Integration examples">
           {(Object.keys(SNIPPETS) as Array<keyof typeof SNIPPETS>).map((k) => (
             <button
@@ -109,8 +109,8 @@ export function CodeTabs() {
               aria-selected={tab === k}
               aria-controls="integration-example-panel"
               onClick={() => setTab(k)}
-              className={`h-10 border-r border-[var(--band-hairline)] px-4 font-mono text-xs transition ${
-                tab === k ? "bg-[var(--band)] text-[var(--band-text)]" : "text-[var(--text-muted)] hover:text-[var(--band-text)]"
+              className={`h-10 border-r border-[#262626] px-4 font-mono text-xs transition ${
+                tab === k ? "bg-[#0a0a0a] text-[#fafafa]" : "text-[#8a8a8a] hover:text-[#fafafa]"
               }`}
             >
               {SNIPPETS[k].label}
@@ -119,7 +119,7 @@ export function CodeTabs() {
         </div>
         <button
           onClick={onCopy}
-          className="flex items-center gap-1.5 px-3 font-mono text-xs text-[var(--text-muted)] transition hover:text-[var(--band-text)]"
+          className="flex items-center gap-1.5 px-3 font-mono text-xs text-[#8a8a8a] transition hover:text-[#fafafa]"
         >
           {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
           {copied ? "Copied" : "Copy"}
@@ -130,15 +130,15 @@ export function CodeTabs() {
         role="tabpanel"
         aria-labelledby={`integration-tab-${tab}`}
         tabIndex={0}
-        className="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-[var(--hairline)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--text-muted)] sm:text-[13px]"
+        className="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-[#e5e5e5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#525252] sm:text-[13px]"
       >
         {highlight(snippet.code).map((tok, i) =>
           tok.k === "kw" ? (
-            <span key={i} className="font-semibold text-[var(--band-text)]">
+            <span key={i} className="font-semibold text-[#fafafa]">
               {tok.t}
             </span>
           ) : tok.k === "str" ? (
-            <span key={i} className="text-[var(--hairline-strong)]">
+            <span key={i} className="text-[#a3a3a3]">
               {tok.t}
             </span>
           ) : tok.k === "com" ? (

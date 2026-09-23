@@ -73,7 +73,7 @@ function BillingPanel() {
           title="Memory usage, separated from inference"
           body="Bring your own provider and keep its inference bill. SPM charges only for governed memory and context infrastructure — never a markup on your model usage."
         />
-        <div className="inline-flex w-fit shrink-0 rounded-md border border-[var(--hairline)] bg-white p-1" aria-label="Billing cycle preview">
+        <div className="inline-flex w-fit shrink-0 rounded-md border border-[#dedede] bg-white p-1" aria-label="Billing cycle preview">
           {(["monthly", "annual"] as const).map((option) => (
             <button
               key={option}
@@ -112,7 +112,7 @@ function BillingPanel() {
               )}
             </p>
             <p className="mt-1.5 min-h-7 text-[8px] leading-3.5 text-[#7d7d7d]">{plan.blurb}</p>
-            <ul className="mt-2.5 space-y-1.5 border-t border-[var(--hairline)] pt-2.5">
+            <ul className="mt-2.5 space-y-1.5 border-t border-[#ececec] pt-2.5">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex items-start gap-1.5 text-[8px] leading-3.5 text-[#5f5f5f]">
                   <Check className="mt-px h-2.5 w-2.5 shrink-0 text-[#9a9a9a]" strokeWidth={2} />
@@ -126,7 +126,7 @@ function BillingPanel() {
 
       <section className="mt-3 flex flex-col gap-3 rounded-lg border border-[#d8d8d8] bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[var(--hairline)] bg-white">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#dedede] bg-white">
             <CreditCard className="h-4 w-4 text-[#666666]" strokeWidth={1.5} />
           </span>
           <div>
@@ -153,10 +153,10 @@ function ProfilePanel() {
       />
 
       <section className="mt-4 overflow-hidden rounded-lg border border-[#d8d8d8] bg-white">
-        <div className="border-b border-[var(--hairline)] px-4 py-3">
+        <div className="border-b border-[#e5e5e5] px-4 py-3">
           <p className="text-[10px] font-semibold">Account</p>
         </div>
-        <dl className="divide-y divide-[var(--hairline)]">
+        <dl className="divide-y divide-[#ececec]">
           {[
             ["Email", "preview@spmos.ai"],
             ["Display name", "Preview operator"],
@@ -171,7 +171,7 @@ function ProfilePanel() {
       </section>
 
       <section className="mt-3 flex items-center gap-3 rounded-lg border border-[#d8d8d8] bg-white p-4">
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[var(--hairline)] bg-white">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#dedede] bg-white">
           <UserRound className="h-4 w-4 text-[#666666]" strokeWidth={1.5} />
         </span>
         <p className="text-[9px] leading-4 text-[#747474]">
@@ -260,7 +260,7 @@ function GeneralSettings() {
         <PreviewField label="Username" value="preview-operator" />
         <PreviewField label="Display name" value="Preview operator" />
       </div>
-      <div className="mt-4 flex justify-end border-t border-[var(--hairline)] pt-3">
+      <div className="mt-4 flex justify-end border-t border-[#ececec] pt-3">
         <button
           type="button"
           onClick={() => setSaved(true)}
@@ -288,7 +288,7 @@ const PROVIDER_CHIPS = [
 function ProvidersSettings() {
   return (
     <section className="rounded-lg border border-[#d8d8d8] bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--hairline)] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e5e5] px-4 py-3">
         <div>
           <p className="text-[10px] font-semibold">Provider channels</p>
           <p className="mt-0.5 max-w-lg text-[8px] leading-3.5 text-[#858585]">
@@ -303,7 +303,7 @@ function ProvidersSettings() {
       <div className="px-4 py-3">
         <div className="flex items-center justify-between">
           <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#858585]">Configured channels</p>
-          <button type="button" className="rounded-md border border-[var(--hairline)] bg-white px-2.5 py-1 text-[8px] font-medium text-[#4d4d4d]">
+          <button type="button" className="rounded-md border border-[#d7d7d7] bg-white px-2.5 py-1 text-[8px] font-medium text-[#4d4d4d]">
             New channel
           </button>
         </div>
@@ -311,7 +311,7 @@ function ProvidersSettings() {
           No provider channels are configured yet.
         </p>
       </div>
-      <div className="border-t border-[var(--hairline)] px-4 py-3">
+      <div className="border-t border-[#ececec] px-4 py-3">
         <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#858585]">LiteLLM catalog</p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {PROVIDER_CHIPS.map((provider) => (
@@ -334,12 +334,12 @@ function MemorySettings() {
 
   return (
     <section className="rounded-lg border border-[#d8d8d8] bg-white">
-      <div className="border-b border-[var(--hairline)] px-4 py-3">
+      <div className="border-b border-[#e5e5e5] px-4 py-3">
         <p className="text-[10px] font-semibold">Memory preferences</p>
         <p className="mt-0.5 text-[8px] text-[#858585]">What SPM keeps, and how deep recall goes by default.</p>
       </div>
 
-      <div className="border-b border-[var(--hairline)] px-4 py-3">
+      <div className="border-b border-[#ececec] px-4 py-3">
         <p className="text-[9px] font-medium">Default recall depth</p>
         <div className="mt-2 flex items-center justify-between gap-3 rounded-md border border-[#d8d8d8] bg-white px-3 py-2.5">
           <div>
@@ -361,7 +361,7 @@ function MemorySettings() {
           ["saveAssistant", "Save assistant replies", "Assistant replies become eligible for memory extraction."],
         ] as const
       ).map(([key, title, body]) => (
-        <div key={key} className="flex items-center gap-3 border-b border-[var(--hairline)] px-4 py-3">
+        <div key={key} className="flex items-center gap-3 border-b border-[#ececec] px-4 py-3">
           <div className="min-w-0 flex-1">
             <p className="text-[10px] font-medium">{title}</p>
             <p className="mt-0.5 text-[8px] leading-3.5 text-[#7d7d7d]">{body}</p>
@@ -417,7 +417,7 @@ function ProxySettings() {
   const [saved, setSaved] = useState(false);
   return (
     <section className="rounded-lg border border-[#d8d8d8] bg-white">
-      <div className="border-b border-[var(--hairline)] px-4 py-3">
+      <div className="border-b border-[#e5e5e5] px-4 py-3">
         <p className="text-[10px] font-semibold">Proxy defaults</p>
         <p className="mt-0.5 max-w-lg text-[8px] leading-3.5 text-[#858585]">
           Defaults for hosted and local proxy requests. Per-request headers (
@@ -426,7 +426,7 @@ function ProxySettings() {
         </p>
       </div>
 
-      <div className="border-b border-[var(--hairline)] px-4 py-3">
+      <div className="border-b border-[#ececec] px-4 py-3">
         <p className="text-[9px] font-medium">Compression mode</p>
         <div className="mt-2 flex items-center justify-between gap-3 rounded-md border border-[#d8d8d8] bg-white px-3 py-2.5">
           <div>
@@ -447,7 +447,7 @@ function ProxySettings() {
         <PreviewField label="Max recalled context (estimated tokens, 0–8192)" value="4096" />
       </div>
 
-      <div className="flex justify-end border-t border-[var(--hairline)] px-4 py-3">
+      <div className="flex justify-end border-t border-[#ececec] px-4 py-3">
         <button
           type="button"
           onClick={() => setSaved(true)}
@@ -476,7 +476,7 @@ function SecuritySettings() {
           className="mt-1.5 w-full rounded-md border border-[#d8d8d8] bg-white px-2.5 py-2 text-[9px] outline-none focus:border-[#777777]"
         />
       </label>
-      <div className="mt-4 flex justify-end border-t border-[var(--hairline)] pt-3">
+      <div className="mt-4 flex justify-end border-t border-[#ececec] pt-3">
         <button
           type="button"
           onClick={() => setSaved(true)}
@@ -502,7 +502,7 @@ function DangerSettings() {
         <button
           type="button"
           onClick={() => setNotice("Memory clear simulated. No account or production data was changed.")}
-          className="mt-3 rounded-md border border-[var(--hairline-strong)] bg-white px-3 py-2 text-[9px] font-medium text-[#242424]"
+          className="mt-3 rounded-md border border-[#c8c8c8] bg-white px-3 py-2 text-[9px] font-medium text-[#242424]"
         >
           Clear memory
         </button>
