@@ -124,9 +124,6 @@ function HeroSection() {
         <Reveal eager delay={180}>
           <div className="mx-auto mt-7">
             <p className="mx-auto max-w-3xl text-balance text-lg font-medium leading-8 tracking-[-0.015em] text-foreground/80 md:text-xl">
-              The verifiable memory layer for AI agents.
-            </p>
-            <p className="mx-auto mt-3 max-w-3xl text-balance text-base font-medium leading-7 tracking-[-0.01em] text-foreground/70">
               Every answer ships with signed evidence. Every refusal tells you why.
             </p>
             <p className="mx-auto mt-4 max-w-[72ch] text-pretty text-base leading-7 tracking-[-0.008em] text-muted-foreground">
@@ -156,22 +153,6 @@ function HeroSection() {
 
         <Reveal eager delay={360} className="relative mx-auto mt-16 max-w-3xl">
           <HeroTerminal />
-        </Reveal>
-
-        <Reveal eager delay={440} className="mx-auto mt-6 max-w-3xl">
-          <div className="flex flex-col gap-4 rounded-lg border border-[var(--hairline)] bg-[var(--paper-raised)]/40 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-              <p className="instrument-label instrument-label-amber mb-2">Two lines change</p>
-              <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-muted-foreground">
-                {TWO_LINES_CHANGE}
-              </pre>
-            </div>
-            <div className="shrink-0 border-t border-[var(--hairline)] pt-3 font-mono text-[11px] leading-5 text-muted-foreground sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
-              MCP registry · ai.spmos/spm
-              <br />
-              Self-hostable · eval CLI in CI
-            </div>
-          </div>
         </Reveal>
       </div>
     </section>
@@ -302,27 +283,6 @@ function EvidenceSection() {
             </div>
           </Reveal>
         </div>
-
-        <Reveal className="mt-10 border-t border-[var(--hairline)] pt-6">
-          <div className="flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between">
-            <div className="min-w-0">
-              <p className="instrument-label instrument-label-amber mb-2">For procurement</p>
-              <p className="font-mono text-xs leading-6 text-muted-foreground">
-                Signed audit trail (/v2/audit) · deletion receipts with verify · per-tenant
-                isolation · BYO provider keys
-              </p>
-            </div>
-            <div className="shrink-0 text-xs leading-6 text-muted-foreground">
-              SOC 2 Type II readiness underway ·{" "}
-              <a
-                href="/enterprise"
-                className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-              >
-                Enterprise
-              </a>
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );
