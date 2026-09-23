@@ -136,7 +136,7 @@ function HeroSection() {
             <p className="mx-auto mt-4 max-w-[72ch] text-pretty text-base leading-7 tracking-[-0.008em] text-muted-foreground">
               {PRODUCT_NAME} gives individuals a memory companion that refuses to invent, and
               organizations the governed kernel of their memory layer — every recall carries
-              evidence, every request leaves a signed receipt.
+              evidence, every forwarded request leaves a signed receipt.
             </p>
           </div>
         </Reveal>
@@ -833,7 +833,7 @@ function PricingSection() {
               For procurement
             </p>
             <p className="mt-1.5 font-mono text-xs leading-6 text-muted-foreground">
-              Signed audit trail · deletion receipts with verification · per-tenant isolation ·
+              Signed request receipts · deletion receipts with verification · per-tenant isolation ·
               BYO provider keys
             </p>
           </div>
