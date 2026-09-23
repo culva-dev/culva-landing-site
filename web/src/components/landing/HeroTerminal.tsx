@@ -1,65 +1,56 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 
-/**
- * One terminal, two beats: a supported answer that hands over its evidence
- * and read token, then a refusal that names its reason. Field names and
- * endpoint shapes mirror the real /v2/recall response and the MCP read tool.
- */
-const READ_TOKEN = "gated-evidence+v1.eyJwYXlsb2FkIjoi4pmH77iPIiwiZW52IjoxNzE0fQ";
-
-type Step = {
-  request: string;
-  status: number;
-  response: string;
-};
-
-const BEAT_SUPPORTED: readonly Step[] = [
+const SCENES = [
   {
     request:
-      "curl https://api.spmos.ai/v2/recall \\\n" +
-      '  -H "Authorization: Bearer $SPM_API_KEY" \\\n' +
-      "  -d '{\"question\":\"What is the refund window?\"}'",
+      "curl https://api.spmos.ai/v1/chat/completions \n" +
+      '  -H "Authorization: Bearer $SPM_API_KEY" \n' +
+      '  -d \'{"model":"deepseek-chat","messages":[...]}\'',
     status: 200,
     response: [
       "{",
-      '  "answer": "Refunds within 30 days, per your docs.",',
-      '  "evidence_decision": { "status": "supported" },',
-      '  "source_ids": ["doc-4821"],',
-      '  "evidence_refs": [{ "read_token": "' + READ_TOKEN + '" }]',
+      '  "choices": [{"message": {"role": "assistant",',
+      '    "content": "Refunds within 30 days, per your docs…"}}],',
+      '  "x-spm-memory": {"recalled": 3, "gate": "passed",',
+      '    "context_tokens_added": 791}',
       "}",
     ].join("\n"),
+    tone: "pass",
   },
-  {
-    request: 'read(read_tokens=["' + READ_TOKEN + '"])',
-    status: 200,
-    response:
-      '"Refunds are available within 30 days of purchase — the original passage, byte for byte."',
-  },
-];
-
-const BEAT_REFUSED: readonly Step[] = [
   {
     request:
-      "curl https://api.spmos.ai/v2/recall \\\n" +
-      '  -H "Authorization: Bearer $SPM_API_KEY" \\\n' +
-      "  -d '{\"question\":\"max dosage of compound XJ-4 for a 40kg patient?\"}'",
+      "curl https://api.spmos.ai/v1/chat/completions \n" +
+      '  -H "Authorization: Bearer $SPM_API_KEY" \n' +
+      '  -d \'{"model":"gpt-5.6","messages":[{"role":"user",\n' +
+      '    "content":"max dosage of compound XJ-4?"}]}\'',
     status: 200,
     response: [
       "{",
-      '  "answer": "UNKNOWN — no supporting memory found.",',
-      '  "why_no_answer": {',
-      '    "code": "not_found",',
-      '    "action_hint": "Rephrase, use deep recall, or store the source first."',
+      '  "choices": [{"message": {"role": "assistant",',
+      '    "content": "UNKNOWN — no supporting memory found."}}],',
+      '  "x-spm-memory": {"recalled": 0, "gate": "no_candidate"}',
+      "}",
+    ].join("\n"),
+    tone: "refuse",
+  },
+  {
+    request:
+      "curl -X POST https://api.spmos.ai/v2/purge \n" +
+      '  -H "Authorization: Bearer $SPM_API_KEY" \n' +
+      '  -d \'{"source_id":"doc-4821"}\'',
+    status: 200,
+    response: [
+      "{",
+      '  "status": "purged", "deleted_sources": 1,',
+      '  "receipt": {',
+      '    "signature": "EVhlqoLD3Gky7u…",',
+      '    "payload": {"typ": "purge-receipt+v1", …}',
       "  }",
       "}",
     ].join("\n"),
+    tone: "neutral",
   },
-];
-
-const STEPS = [
-  ...BEAT_SUPPORTED.map((step) => ({ step, lastInBeat: false })),
-  ...BEAT_REFUSED.map((step) => ({ step, lastInBeat: true })),
 ] as const;
 
 function useTerminalActivity<T extends Element>() {
@@ -132,9 +123,9 @@ export function HeroTerminal() {
   const [sceneIdx, setSceneIdx] = useState(0);
   const [showResponse, setShowResponse] = useState(false);
   const [copied, setCopied] = useState(false);
-  const scene = STEPS[sceneIdx];
-  const reqText = useTypewriter(scene.step.request, terminalActive);
-  const reqDone = reqText.length === scene.step.request.length;
+  const scene = SCENES[sceneIdx];
+  const reqText = useTypewriter(scene.request, terminalActive);
+  const reqDone = reqText.length === scene.request.length;
 
   useEffect(() => {
     if (!reqDone) {
@@ -144,21 +135,25 @@ export function HeroTerminal() {
     if (!terminalActive) return;
 
     const t1 = setTimeout(() => setShowResponse(true), 400);
-    const t2 = setTimeout(
-      () => setSceneIdx((i) => (i + 1) % STEPS.length),
-      scene.lastInBeat ? 5600 : 2800,
-    );
+    const t2 = setTimeout(() => setSceneIdx((i) => (i + 1) % SCENES.length), 5200);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
     };
-  }, [reqDone, sceneIdx, scene.lastInBeat, terminalActive]);
+  }, [reqDone, sceneIdx, terminalActive]);
 
   const onCopy = async () => {
-    await navigator.clipboard.writeText(scene.step.request);
+    await navigator.clipboard.writeText(scene.request);
     setCopied(true);
     setTimeout(() => setCopied(false), 1400);
   };
+
+  const toneClass =
+    scene.tone === "pass"
+      ? "text-[var(--text-muted)]"
+      : scene.tone === "refuse"
+        ? "text-[var(--band-text)]"
+        : "text-[var(--text-muted)]";
 
   return (
     <div
@@ -171,7 +166,7 @@ export function HeroTerminal() {
           <span className="h-2.5 w-2.5 rounded-full bg-[var(--text-muted)]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#737373]" />
           <span className="ml-3 font-mono text-xs text-[var(--text-muted)]">
-            api.spmos.ai — evidence or a reason, every time
+            api.spmos.ai — provider proxy, memory on
           </span>
         </div>
         <button
@@ -182,7 +177,7 @@ export function HeroTerminal() {
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
-      <div className="h-[340px] overflow-y-auto p-4 font-mono text-[13px] leading-relaxed sm:h-[300px]">
+      <div className="h-[320px] overflow-y-auto p-4 font-mono text-[13px] leading-relaxed sm:h-[280px]">
         <pre className="whitespace-pre-wrap text-[var(--hairline)]">
           <span className="text-[#737373]">$</span> {reqText}
           {/* Discrete terminal cursor: steps(1) blink reads as a machine, a
@@ -191,17 +186,15 @@ export function HeroTerminal() {
         </pre>
         {showResponse && (
           <pre className="mt-4 animate-fade-in whitespace-pre-wrap text-[var(--hairline-strong)]">
-            <span className="text-[var(--text-muted)]">← {scene.step.status} OK</span>
+            <span className="text-[var(--text-muted)]">← {scene.status} OK</span>
             {"\n"}
-            {scene.step.response.split("\n").map((line, i) => (
+            {scene.response.split("\n").map((line, i) => (
               <span
                 key={i}
                 className={
-                  line.includes("UNKNOWN") || line.includes("not_found")
+                  line.includes("UNKNOWN") || line.includes("no_candidate")
                     ? "font-semibold text-[var(--band-text)]"
-                    : line.includes("supported")
-                      ? "text-[var(--band-amber)]"
-                      : "text-[var(--text-muted)]"
+                    : toneClass
                 }
               >
                 {line}
