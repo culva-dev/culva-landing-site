@@ -130,16 +130,12 @@ function HeroSection() {
         <Reveal eager delay={180}>
           <div className="mx-auto mt-7">
             <p className="mx-auto max-w-3xl text-balance text-lg font-medium leading-8 tracking-[-0.015em] text-foreground/80 md:text-xl">
-              External memory should deliver precise context—not raw recall for the LLM to sort
-              through.
+              The verifiable memory foundation for AI agents — every refusal tells you why.
             </p>
             <p className="mx-auto mt-4 max-w-[72ch] text-pretty text-base leading-7 tracking-[-0.008em] text-muted-foreground">
-              {PRODUCT_NAME} is an auditable, receipt-backed memory foundation: governed
-              long-term memory for AI agents — and for the organizations that run them. Connect
-              through the Hosted Provider Proxy, Local Proxy, or MCP for evidence-gated recall
-              and deterministic compression. Fast recall adds no generative LLM call; deep
-              evidence collection runs only when a query truly needs it — and reports its spend
-              on every response.
+              {PRODUCT_NAME} gives individuals a memory companion that refuses to invent, and
+              organizations the governed kernel of their memory layer — every recall carries
+              evidence, every request leaves a signed receipt.
             </p>
           </div>
         </Reveal>
