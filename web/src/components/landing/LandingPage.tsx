@@ -3,7 +3,6 @@ import { ArrowRight } from "lucide-react";
 import { LogoLockup, VeridicalTechMark } from "@/components/Logo";
 import { HeroTerminal } from "@/components/landing/HeroTerminal";
 import { LandingHeader } from "@/components/landing/LandingHeader";
-import { Crosshair, LineSplit, RuleEvolve, ScanLine, TickRule } from "@/components/landing/Lines";
 import { OfficialFacts } from "@/components/landing/OfficialFacts";
 import { RequestChain } from "@/components/landing/RequestChain";
 import { Reveal } from "@/components/landing/Reveal";
@@ -157,13 +156,6 @@ function HeroSection() {
 
         <Reveal eager delay={360} className="relative mx-auto mt-16 max-w-3xl">
           <HeroTerminal />
-          <ScanLine />
-        </Reveal>
-
-        <Reveal eager delay={420}>
-          {/* Draws on entry like every other rule: the connector is below the
-              fold at load, so `eager` would only ever show it already drawn. */}
-          <RuleEvolve orientation="vertical" className="mx-auto block h-8 w-[2px]" />
         </Reveal>
 
         <Reveal eager delay={440} className="mx-auto mt-6 max-w-3xl">
@@ -258,10 +250,7 @@ const PROVE_IT_LINES = [
 function EvidenceSection() {
   return (
     <section id="evidence" className="border-b border-border bg-surface">
-      <div className="relative mx-auto max-w-6xl px-6 py-24">
-        <Crosshair className="absolute left-6 top-24 -translate-x-1/2 -translate-y-1/2" />
-        <Crosshair className="absolute bottom-24 right-6 translate-x-1/2 translate-y-1/2" />
-        <RuleEvolve className="mb-10 block h-[2px] w-full" />
+      <div className="mx-auto max-w-6xl px-6 py-24">
         <Reveal>
           <p className="mb-3 instrument-label instrument-label-amber">Evidence</p>
           <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
@@ -273,9 +262,7 @@ function EvidenceSection() {
           </p>
         </Reveal>
 
-        <LineSplit branches={3} className="mt-2 hidden h-10 w-full sm:block" />
-
-        <div className="mt-2 grid gap-4 lg:grid-cols-2">
+        <div className="mt-12 grid gap-4 lg:grid-cols-2">
           <Reveal className="min-w-0 lg:col-span-2">
             <div className="glass h-full rounded-lg p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--amber-line)] hover:shadow-lg">
               <h3 className="mb-4 font-semibold">Prove it yourself</h3>
@@ -379,10 +366,7 @@ const CONTRACT_ROWS = [
 
 function ContractsSection() {
   return (
-    <section id="contracts" className="relative mx-auto max-w-6xl px-6 py-24">
-      <Crosshair className="absolute left-6 top-24 -translate-x-1/2 -translate-y-1/2" />
-      <Crosshair className="absolute bottom-24 right-6 translate-x-1/2 translate-y-1/2" />
-      <RuleEvolve className="mb-10 block h-[2px] w-full" />
+    <section id="contracts" className="mx-auto max-w-6xl px-6 py-24">
       <Reveal>
         <p className="mb-3 instrument-label instrument-label-amber">Contracts</p>
         <h2 className="mb-4 max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">
@@ -422,11 +406,7 @@ function ContractsSection() {
           </div>
         </Reveal>
 
-        <Reveal delay={140} className="relative min-w-0">
-          <RuleEvolve
-            orientation="vertical"
-            className="absolute -left-4 top-0 hidden h-full w-[2px] lg:block"
-          />
+        <Reveal delay={140} className="min-w-0">
           <div className="space-y-3 rounded-lg border border-[var(--hairline)] bg-background p-5">
             <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
               A refusal, on the record
@@ -481,10 +461,7 @@ const FIT_CARDS = [
 function HowItFitsSection() {
   return (
     <section id="how" className="border-y border-border bg-surface">
-      <div className="relative mx-auto max-w-6xl px-6 py-24">
-        <Crosshair className="absolute left-6 top-24 -translate-x-1/2 -translate-y-1/2" />
-        <Crosshair className="absolute bottom-24 right-6 translate-x-1/2 translate-y-1/2" />
-        <RuleEvolve className="mb-10 block h-[2px] w-full" />
+      <div className="mx-auto max-w-6xl px-6 py-24">
         <Reveal>
           <p className="mb-3 instrument-label instrument-label-amber">How it fits</p>
           <h2 className="mb-4 max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">
@@ -496,7 +473,6 @@ function HowItFitsSection() {
           </p>
         </Reveal>
 
-        <LineSplit branches={4} className="-mt-4 hidden h-10 w-full sm:block" />
         <div className="grid gap-4 sm:grid-cols-2">
           {FIT_CARDS.map((card, i) => (
             <Reveal key={card.title} phase={[i, FIT_CARDS.length]} className="min-w-0">
@@ -543,7 +519,6 @@ function ProveItSection() {
 function PricingSection() {
   return (
     <section id="pricing" className="mx-auto max-w-6xl px-6 py-24">
-      <RuleEvolve className="mb-10 block h-[2px] w-full" />
       <Reveal>
         <p className="mb-3 instrument-label instrument-label-amber">Pricing</p>
         <h2 className="mb-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
@@ -667,7 +642,6 @@ const USE_CASES = [
 function UseCasesSection() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-24">
-      <RuleEvolve className="mb-10 block h-[2px] w-full" />
       <Reveal>
         <p className="mb-3 instrument-label instrument-label-amber">Use cases</p>
         <h2 className="mb-12 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl lg:max-w-none lg:whitespace-nowrap">
@@ -763,9 +737,6 @@ function OfficialChannels() {
 function SiteFooter() {
   return (
     <footer className="border-t border-border bg-background">
-      <div className="mx-auto max-w-6xl px-6 pt-10">
-        <TickRule className="w-full" />
-      </div>
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-24 lg:py-16">
         <div className="flex h-full max-w-[30rem] flex-col">
           <div className="flex items-center gap-5">

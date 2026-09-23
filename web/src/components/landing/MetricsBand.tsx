@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { TickRule } from "@/components/landing/Lines";
 import { PRODUCT_RELEASE } from "@/lib/product";
 
 const OBSERVATIONS = [
@@ -87,7 +86,6 @@ export function MetricsBand() {
   return (
     <section id="bench" className="border-y border-border bg-surface/30">
       <div className="mx-auto max-w-6xl px-6 py-16">
-        <TickRule className="mb-6 w-full" />
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
           <p>Dated production observations</p>
           <p>Current release · {PRODUCT_RELEASE}</p>
