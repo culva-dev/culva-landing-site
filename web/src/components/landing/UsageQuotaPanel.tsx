@@ -148,7 +148,7 @@ export function UsageQuotaPanel() {
         guarantee or SLO. Remaining quota and telemetry values are an illustrative interface
         preview, not live account data. Methodology and limitations: {" "}
         <a
-          href="https://docs.spmos.ai/benchmarks"
+          href="https://github.com/VeridicalTech/spmos-official/blob/main/publications/2026-08-23/technical-report-en.md"
           target="_blank"
           rel="noreferrer"
           className="underline decoration-[#c8c8c8] underline-offset-2 hover:decoration-[#555555]"

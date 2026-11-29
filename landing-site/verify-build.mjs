@@ -80,9 +80,9 @@ for (const phrase of [
 
 for (const destination of [
   "/ai-memory",
-  "https://docs.spmos.ai/official-definitions",
+  "https://docs.spmos.ai/architecture",
   "https://docs.spmos.ai/integrations",
-  "https://docs.spmos.ai/benchmarks",
+  "https://github.com/VeridicalTech/spmos-official/blob/main/publications/2026-08-23/technical-report-en.md",
 ]) {
   assert(body.includes(`href="${destination}"`), `initial navigation is missing ${destination}`);
 }
@@ -191,10 +191,9 @@ for (const spec of localizedPageSpecs) {
   }
   for (const destination of [
     "https://spmos.ai/",
-    "https://docs.spmos.ai/official-definitions",
     "https://docs.spmos.ai/architecture",
     "https://docs.spmos.ai/integrations",
-    "https://docs.spmos.ai/benchmarks",
+    "https://github.com/VeridicalTech/spmos-official/blob/main/publications/2026-08-23/technical-report-en.md",
     "https://docs.spmos.ai/memory",
     "https://docs.spmos.ai/security",
   ]) {

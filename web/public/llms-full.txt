@@ -98,14 +98,14 @@ Language-specific guides:
 
 - Official website: https://spmos.ai/
 - Enterprise memory foundation: https://spmos.ai/enterprise
-- Official definitions: https://docs.spmos.ai/official-definitions
+- Official definitions: https://docs.spmos.ai/architecture
 - Documentation overview: https://docs.spmos.ai/
 - Integration comparison: https://docs.spmos.ai/integrations
 - Local Proxy: https://docs.spmos.ai/local-proxy
 - MCP: https://docs.spmos.ai/mcp
 - Architecture: https://docs.spmos.ai/architecture
 - Memory, evidence, and deletion: https://docs.spmos.ai/memory
-- Benchmarks and limitations: https://docs.spmos.ai/benchmarks
+- Benchmarks and limitations: https://github.com/VeridicalTech/spmos-official/blob/main/publications/2026-08-23/technical-report-en.md
 - Privacy policy: https://docs.spmos.ai/privacy
 - Terms of service: https://docs.spmos.ai/terms
 - Company source repository: https://github.com/VeridicalTech
