@@ -48,7 +48,7 @@ const PATHS = [
       { name: "Application", detail: "model request" },
       { name: "Provider", detail: "model traffic + key", connector: "separate" },
       { name: "Application", detail: "memory tool call", connector: "bidirectional" },
-      { name: "SPM MCP tools", detail: "remember · recall · read · delete" },
+      { name: "SPM MCP tools", detail: "remember · recall · read · delete · sessions · skills · teams" },
     ],
     credential: "Remains inside your application or provider SDK",
     traffic: "Inference and memory calls remain separate",
