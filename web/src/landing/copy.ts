@@ -6,7 +6,6 @@ export type Locale = "en" | "zh";
 
 export const DOCS = "https://docs.culva.dev";
 export const APP = "https://app.culva.dev";
-export const FACTS = "https://culva.dev/official-facts";
 
 export const copy = {
   en: {

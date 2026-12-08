@@ -378,7 +378,7 @@ export function Landing({ locale }: { locale: Locale }) {
         </section>
 
         {/* status + facts ------------------------------------------------ */}
-        <section className="border-b border-[var(--gate-line)]">
+        <section id="official-facts" className="border-b border-[var(--gate-line)]">
           <Shell>
             <div className="grid gap-12 py-16 lg:grid-cols-2 lg:py-20">
               <div>
