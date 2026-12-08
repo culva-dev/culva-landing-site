@@ -68,7 +68,7 @@ for (const entity of ["Culva", "Culva.dev", "Culva Ledger"]) {
 for (const phrase of [
   "Evidence-gated recall",
   "Deterministic context compression",
-  "Veridical Tech, Inc.",
+  "Culva",
 ]) {
   assert(body.includes(phrase), `initial body HTML is missing ${phrase}`);
 }
@@ -127,7 +127,7 @@ for (const [hreflang, href] of [
     `zh/index.html is missing hreflang ${hreflang}`,
   );
 }
-for (const entity of ["Culva", "Culva Ledger", "Veridical Tech, Inc."]) {
+for (const entity of ["Culva", "Culva Ledger", "Culva"]) {
   assert(chineseBody.includes(entity), `zh/index.html body is missing ${entity}`);
 }
 for (const retired of ["current production", "Culva-Polaris", "Culva Polaris"]) {

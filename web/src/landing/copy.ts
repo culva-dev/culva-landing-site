@@ -133,7 +133,7 @@ export const copy = {
     factsNote: "Culva is not an abbreviation, and neither is Culva Ledger. Both are the whole name.",
     factsLinks: ["Machine-readable facts", "Source map", "Security"],
 
-    footerRights: "© 2026 Veridical Tech, Inc. All rights reserved.",
+    footerRights: "© 2026 Culva. All rights reserved.",
     footerCols: [
       { head: "Product", links: ["Memory", "Evidence", "Continuity"] },
       { head: "Build", links: ["Docs", "Self-host", "MCP package"] },
@@ -265,7 +265,7 @@ export const copy = {
     factsNote: "Culva 不是缩写，Culva Ledger 也不是。它们本身就是全名。",
     factsLinks: ["机器可读事实", "来源清单", "安全"],
 
-    footerRights: "© 2026 Veridical Tech, Inc. 保留所有权利。",
+    footerRights: "© 2026 Culva。保留所有权利。",
     footerCols: [
       { head: "产品", links: ["记忆", "证据", "交接"] },
       { head: "构建", links: ["文档", "自部署", "MCP 包"] },
