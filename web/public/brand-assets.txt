@@ -11,6 +11,8 @@ replacement drops in without touching references:
   orbit-wordmark-dark.webp              1451x362 wordmark, light text
   orbit-mark-light.webp                 192x192  mark, dark artwork
   orbit-mark-dark.webp                  512x512  mark, light artwork
+  orbit_light_upscaled.webp             2979x1408 stacked lockup, dark text
+  orbit_dark_upscaled.webp              2979x1408 stacked lockup, light text
 
 Tracked left to do: a real mark, a licensed typeface, optical sizes, and the
 social cards in the documentation repository.

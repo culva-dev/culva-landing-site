@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-const BRAND_ASSET_REVISION = "20260822.1";
+const BRAND_ASSET_REVISION = "20261208.1";
 
 /**
  * Culva (StellarPath Memory Operating System) brand assets.
@@ -102,7 +102,7 @@ export function LogoLockup({
           ? `/orbit-light-transparent.webp?v=${BRAND_ASSET_REVISION}`
           : `/orbit_dark_upscaled.webp?v=${BRAND_ASSET_REVISION}`
       }
-      alt="Culva — StellarPath Memory Operating System"
+      alt="Culva Ledger"
       width={480}
       height={227}
       decoding="async"
