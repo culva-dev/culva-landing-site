@@ -78,6 +78,11 @@ for (const phrase of [
   assert(body.includes(phrase), `initial body HTML is missing ${phrase}`);
 }
 
+// Retired spellings: a partial revert should fail here instead of shipping.
+for (const retired of ["Culva-Polaris", "Culvaai", "SPM-Polaris"]) {
+  assert(!body.includes(retired), `initial body HTML still says ${retired}`);
+}
+
 for (const destination of [
   "/ai-memory",
   "https://docs.culva.dev/architecture",
