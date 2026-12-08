@@ -61,12 +61,7 @@ assert(!notFoundDocument.includes('type="module"'), "404.html must not depend on
 assert(notFoundBody.includes("The requested page does not exist."), "404.html content is missing");
 assert(notFoundBody.includes('href="/"'), "404.html must link to the homepage");
 
-for (const entity of [
-  "Culva",
-  "Culva.dev",
-  "Culva Ledger",
-  "StellarPath Memory Operating System",
-]) {
+for (const entity of ["Culva", "Culva.dev", "Culva Ledger"]) {
   assert(body.includes(entity), `initial body HTML is missing ${entity}`);
 }
 
@@ -83,7 +78,7 @@ assert(!body.includes("current production"), "initial body HTML still says curre
 assert(!document.includes("current production"), "document head still says current production");
 
 // Retired spellings: a partial revert should fail here instead of shipping.
-for (const retired of ["Culva-Polaris", "Culva Polaris", "Culvaai", "SPM"]) {
+for (const retired of ["Culva-Polaris", "Culva Polaris", "Culvaai", "StellarPath", "SPMOS", "Culva OS"]) {
   assert(!body.includes(retired), `initial body HTML still says ${retired}`);
 }
 
@@ -132,7 +127,7 @@ for (const [hreflang, href] of [
     `zh/index.html is missing hreflang ${hreflang}`,
   );
 }
-for (const entity of ["Culva", "Culva Ledger", "StellarPath Memory Operating System", "Veridical Tech, Inc."]) {
+for (const entity of ["Culva", "Culva Ledger", "Veridical Tech, Inc."]) {
   assert(chineseBody.includes(entity), `zh/index.html body is missing ${entity}`);
 }
 for (const retired of ["current production", "Culva-Polaris", "Culva Polaris"]) {
@@ -341,7 +336,7 @@ for (const [hreflang, href] of languageAlternates) {
 }
 
 const llms = await readText("llms.txt");
-for (const entity of ["Culva", "Culva.dev", "Culva Ledger", "StellarPath Memory Operating System"]) {
+for (const entity of ["Culva", "Culva.dev", "Culva Ledger"]) {
   assert(llms.includes(entity), `llms.txt is missing ${entity}`);
 }
 for (const spec of localizedPageSpecs) {

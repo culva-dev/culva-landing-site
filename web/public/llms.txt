@@ -1,10 +1,10 @@
 # Culva, Culva Ledger, and Culva.dev
 
-> Culva.dev is the official website of Culva—StellarPath Memory Operating System—and Culva Ledger, the Culva product. Culva Ledger is a release candidate, not general availability.
+> Culva.dev is the official website of Culva and Culva Ledger, the Culva product. Culva Ledger is a release candidate, not general availability.
 
 ## Canonical identity
 
-- **Culva**—StellarPath Memory Operating System—is the governed long-term-memory system developed by Veridical Tech, Inc., and the master brand for its products, prototypes, and official surfaces.
+- **Culva** is the governed long-term-memory system developed by Veridical Tech, Inc., and the master brand for its products and official surfaces.
 - **Culva Ledger** is the Culva product: memory with an evidence gate that refuses instead of guessing, and handoff between agents. Current release 1.1.0rc3, self-hosted release candidate; hosted service in private alpha.
 - **Culva.dev** is the official website and canonical public source of Culva: products, integration boundaries, evidence, benchmarks, and pricing.
 

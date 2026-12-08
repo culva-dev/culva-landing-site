@@ -120,17 +120,25 @@
 .gate-reveal {
   clip-path: inset(0 0 100% 0);
   opacity: 0;
-  transform: translateY(14px);
-  transition:
-    clip-path 780ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 520ms ease-out,
-    transform 780ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* An animation, not a transition: the compositor owns it, so a capture or a
+   backgrounded tab cannot leave the page half-faded. */
 .gate-reveal[data-shown="true"] {
-  clip-path: inset(0 0 0 0);
-  opacity: 1;
-  transform: none;
+  animation: gate-in 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes gate-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---- the gate figure ---------------------------------------------------
@@ -163,10 +171,22 @@
 .gate-figure__lintel {
   position: absolute;
   left: 34%;
-  right: 34%;
+  right: 32%;
   top: 40px;
   height: 1px;
   background: var(--gate-line-strong);
+}
+
+/* The span between the uprights reads as the gate mouth. */
+.gate-figure__mouth {
+  position: absolute;
+  left: 34%;
+  right: 32%;
+  top: 40px;
+  bottom: 84px;
+  background: color-mix(in srgb, var(--gate-ink) 4%, transparent);
+  border-left: 1px solid var(--gate-line-strong);
+  border-right: 1px solid var(--gate-line-strong);
 }
 
 .gate-figure__chip {

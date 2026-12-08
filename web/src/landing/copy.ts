@@ -128,10 +128,9 @@ export const copy = {
     facts: [
       ["Culva", "The brand and the system: governed long-term memory for AI agents."],
       ["Culva Ledger", "The product: memory, a failing-closed evidence gate, portable evidence, handoff."],
-      ["Culva OS", "StellarPath Memory Operating System, the formal long name."],
       ["culva.dev", "The official website and canonical public source."],
     ],
-    factsNote: "Culva — never an abbreviation; Culva Ledger — never an abbreviation either. SPM is the retired abbreviation of the formal name.",
+    factsNote: "Culva is not an abbreviation, and neither is Culva Ledger. Both are the whole name.",
     factsLinks: ["Machine-readable facts", "Source map", "Security"],
 
     footerRights: "© 2026 Veridical Tech, Inc. All rights reserved.",
@@ -261,10 +260,9 @@ export const copy = {
     facts: [
       ["Culva", "品牌与系统本身：给 Agent 的受治理长期记忆。"],
       ["Culva Ledger", "产品：记忆、失手即关的证据闸门、可携带的证据、交接。"],
-      ["Culva OS", "StellarPath Memory Operating System，系统的正式全名。"],
       ["culva.dev", "官方网站与正式公开来源。"],
     ],
-    factsNote: "Culva 不是缩写，Culva Ledger 也不是。SPM 是那个正式名的退役缩写。",
+    factsNote: "Culva 不是缩写，Culva Ledger 也不是。它们本身就是全名。",
     factsLinks: ["机器可读事实", "来源清单", "安全"],
 
     footerRights: "© 2026 Veridical Tech, Inc. 保留所有权利。",

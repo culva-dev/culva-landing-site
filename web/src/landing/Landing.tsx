@@ -22,8 +22,19 @@ function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }
       },
       { rootMargin: "0px 0px -12% 0px", threshold: 0.15 },
     );
+    // Already on screen at mount: show it on the first frame instead of waiting
+    // for a callback that arrives after paint.
+    if (node.getBoundingClientRect().top < window.innerHeight * 0.9) {
+      node.setAttribute("data-shown", "true");
+    }
     observer.observe(node);
-    return () => observer.disconnect();
+    // A reader whose observer never fires (headless capture, prerender, a
+    // restored tab) must still get the page, so reveal on a timer as well.
+    const safety = window.setTimeout(() => node.setAttribute("data-shown", "true"), 1400);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(safety);
+    };
   }, [delay]);
 
   return (
@@ -101,20 +112,19 @@ export function Landing({ locale }: { locale: Locale }) {
         {/* hero ---------------------------------------------------------- */}
         <section className="border-b border-[var(--gate-line)]">
           <Shell>
-            <div className="grid gap-12 pb-16 pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.72fr)] lg:items-end lg:pb-24 lg:pt-24">
+            <div className="grid gap-12 pb-16 pt-14 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:items-end lg:pb-24 lg:pt-20">
               <div>
                 <Reveal>
                   <span className="gate-label border border-[var(--gate-line)] px-2 py-1">{t.badge}</span>
                 </Reveal>
                 <Reveal delay={80}>
-                  <h1 className="gate-display mt-7 text-[2.6rem] sm:text-[3.6rem] lg:text-[4.2rem]">
-                    {t.title[0]}
-                    <br />
+                  <h1 className="gate-display mt-7 text-[2.1rem] [text-wrap:initial] sm:text-[2.6rem] lg:text-[2.95rem]">
+                    <span className="block">{t.title[0]}</span>
                     <span className="gate-accent">{t.title[1]}</span>
                   </h1>
                 </Reveal>
                 <Reveal delay={160}>
-                  <p className="mt-7 max-w-[38ch] text-[0.9375rem] leading-[1.75] text-[var(--gate-muted)]">
+                  <p className="mt-7 max-w-[46ch] text-[0.9375rem] leading-[1.75] text-[var(--gate-muted)]">
                     {t.lede}
                   </p>
                 </Reveal>
@@ -138,6 +148,7 @@ export function Landing({ locale }: { locale: Locale }) {
                 <figure>
                   <div className="gate-figure" role="img" aria-label={t.gateCaption}>
                     <span className="gate-figure__rail" />
+                    <span className="gate-figure__mouth" />
                     <span className="gate-figure__lintel" />
                     <span className="gate-figure__upright" style={{ left: "34%" }} />
                     <span className="gate-figure__upright" style={{ left: "68%" }} />
@@ -424,7 +435,7 @@ export function Landing({ locale }: { locale: Locale }) {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--gate-line)] py-6">
               <p className="gate-label normal-case tracking-[0.04em]">{t.footerRights}</p>
-              <p className="gate-label normal-case tracking-[0.04em]">Culva · StellarPath Memory Operating System</p>
+              <p className="gate-label normal-case tracking-[0.04em]">Culva · Culva Ledger</p>
             </div>
           </Shell>
         </footer>

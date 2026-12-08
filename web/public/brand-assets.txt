@@ -1,7 +1,6 @@
 Placeholder artwork — design pass pending
 
-The orbit-*.png/webp files no longer show the old "SPM / StellarPath Memory
-System" wordmark. They now carry a temporary geometric mark (a ledger spine
+The orbit-*.png/webp files no longer show the old wordmark. They now carry a temporary geometric mark (a ledger spine
 with three descending bars) and the "Culva Ledger" wordmark, rendered from
 SVG with a system sans. Files keep their names and dimensions so a designer's
 replacement drops in without touching references:

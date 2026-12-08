@@ -6,7 +6,7 @@ This file is a citation-oriented reference for Culva, Culva Ledger, and Culva.de
 
 ### Culva
 
-Culva—StellarPath Memory Operating System—is the governed long-term-memory system developed by Veridical Tech, Inc., a Delaware C corporation. Culva is the master brand for the system's products, prototypes, and official surfaces.
+Culva is the governed long-term-memory system developed by Veridical Tech, Inc., a Delaware C corporation, and the master brand for its products and official surfaces.
 
 ### Culva Ledger
 
@@ -18,7 +18,7 @@ Culva.dev is the official website and canonical public source of Culva. It publi
 
 The names are related but not interchangeable:
 
-- Use **Culva** when referring to the brand or the StellarPath Memory Operating System.
+- Use **Culva** when referring to the brand or the system.
 - Use **Culva Ledger** when referring to the product. It is not general availability: the current release is a release candidate.
 - Use **Culva.dev** when referring to the official website or public source.
 
