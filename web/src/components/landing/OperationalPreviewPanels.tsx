@@ -61,13 +61,13 @@ function RecallPanel() {
         <section className="rounded-lg border border-[#d8d8d8] bg-white p-4">
           <div className="flex items-center gap-2 text-[11px] font-semibold"><span className="grid h-5 w-5 place-items-center rounded-full bg-[#171717] font-mono text-[8px] text-white">1</span>Ingest a memory</div>
           <label className="mt-3 block text-[9px] text-[#737373]">Memory text</label>
-          <div className="mt-1.5 min-h-20 rounded-md border border-[#d8d8d8] bg-white p-3 text-[10px] leading-4 text-[#4f4f4f]">The Polaris release candidate completed its evidence-gate review on August 18.</div>
+          <div className="mt-1.5 min-h-20 rounded-md border border-[#d8d8d8] bg-white p-3 text-[10px] leading-4 text-[#4f4f4f]">The Ledger release candidate completed its evidence-gate review on August 18.</div>
           <button type="button" className="mt-3 rounded-md border border-[#d7d7d7] bg-white px-3 py-1.5 text-[9px] font-medium">Store</button>
         </section>
         <section className="rounded-lg border border-[#d8d8d8] bg-white p-4">
           <div className="flex items-center gap-2 text-[11px] font-semibold"><span className="grid h-5 w-5 place-items-center rounded-full bg-[#171717] font-mono text-[8px] text-white">2</span>Ask a question</div>
           <label className="mt-3 block text-[9px] text-[#737373]">Question</label>
-          <div className="mt-1.5 min-h-20 rounded-md border border-[#d8d8d8] bg-white p-3 text-[10px] leading-4 text-[#4f4f4f]">When did the Polaris release candidate complete evidence-gate review?</div>
+          <div className="mt-1.5 min-h-20 rounded-md border border-[#d8d8d8] bg-white p-3 text-[10px] leading-4 text-[#4f4f4f]">When did the Ledger release candidate complete evidence-gate review?</div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button type="button" onClick={() => setRan(true)} className="inline-flex items-center gap-1.5 rounded-md bg-[#151515] px-3 py-1.5 text-[9px] font-medium text-white"><Play className="h-3 w-3" fill="currentColor" />Recall</button>
             <span className="text-[8px] text-[#9a9a9a]">Try keywords: secret · draft · other tenant</span>

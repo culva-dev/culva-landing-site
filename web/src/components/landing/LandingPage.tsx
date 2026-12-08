@@ -995,7 +995,7 @@ function SiteFooter() {
           </p>
           <div className="mt-5 max-w-[44ch] space-y-2 text-[0.8125rem] leading-6 tracking-[-0.006em] text-muted-foreground">
             <p>Culva.dev is the official website of Culva.</p>
-            <p>Culva Polaris is the current Culva product—a provider proxy with governed long-term memory for AI agents.</p>
+            <p>Culva Ledger is the current Culva product—a provider proxy with governed long-term memory for AI agents.</p>
           </div>
           <div className="mt-auto max-w-[28rem] pt-7">
             <p className="flex h-11 items-center text-[0.8125rem] leading-6 tracking-[-0.006em] text-muted-foreground">

@@ -1,6 +1,16 @@
-Pending Culva wordmark redraw
+Placeholder artwork — design pass pending
 
-orbit-light-transparent.png, orbit-light-transparent.webp,
-orbit-wordmark-light.webp and orbit-wordmark-dark.webp still show the legacy
-SPM lettering. This repository has no source SVG for these wordmarks.
-Keep the existing exports until replacement Culva artwork is available.
+The orbit-*.png/webp files no longer show the old "SPM / StellarPath Memory
+System" wordmark. They now carry a temporary geometric mark (a ledger spine
+with three descending bars) and the "Culva Ledger" wordmark, rendered from
+SVG with a system sans. Files keep their names and dimensions so a designer's
+replacement drops in without touching references:
+
+  orbit-light-transparent.png / .webp   480x227  stacked lockup, light surface
+  orbit-wordmark-light.webp             384x91   wordmark, dark text
+  orbit-wordmark-dark.webp              1451x362 wordmark, light text
+  orbit-mark-light.webp                 192x192  mark, dark artwork
+  orbit-mark-dark.webp                  512x512  mark, light artwork
+
+Tracked left to do: a real mark, a licensed typeface, optical sizes, and the
+social cards in the documentation repository.

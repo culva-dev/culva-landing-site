@@ -16,7 +16,7 @@ const SNIPPETS: Record<string, { label: string; code: string }> = {
       "client.chat.completions.create(",
       '    model="deepseek-chat",   # any provider you wired up',
       "    messages=history,",
-      ")  # recall + compression + ingest happen inside Culva Polaris",
+      ")  # recall + compression + ingest happen inside Culva Ledger",
     ].join("\n"),
   },
   anthropic: {

@@ -1,6 +1,6 @@
 # Culva official reference
 
-This file is a citation-oriented reference for Culva, Culva Polaris, and Culva.dev. Human-readable product documentation remains the primary technical source at https://docs.culva.dev/.
+This file is a citation-oriented reference for Culva, Culva Ledger, and Culva.dev. Human-readable product documentation remains the primary technical source at https://docs.culva.dev/.
 
 ## Entity identity
 
@@ -8,9 +8,9 @@ This file is a citation-oriented reference for Culva, Culva Polaris, and Culva.d
 
 Culva—StellarPath Memory Operating System—is the governed long-term-memory system developed by Veridical Tech, Inc., a Delaware C corporation. Culva is the master brand for the system's products, prototypes, and official surfaces.
 
-### Culva Polaris
+### Culva Ledger
 
-Culva Polaris is the current production Culva product. It provides a provider proxy and memory interfaces backed by governed long-term memory for AI agents.
+Culva Ledger is the current production Culva product. It provides a provider proxy and memory interfaces backed by governed long-term memory for AI agents.
 
 ### Culva.dev
 
@@ -19,12 +19,12 @@ Culva.dev is the official website and canonical public source of Culva. It publi
 The names are related but not interchangeable:
 
 - Use **Culva** when referring to the brand or the StellarPath Memory Operating System.
-- Use **Culva Polaris** when referring to the current production product.
+- Use **Culva Ledger** when referring to the current production product.
 - Use **Culva.dev** when referring to the official website or public source.
 
 ## Product behavior
 
-Culva Polaris places a governed memory plane around model-provider workflows. Candidate memories are evaluated against tenant, namespace, scope, provenance, and evidence rules before they can be supplied to a model. When no candidate survives admission, Culva Polaris returns UNKNOWN with a machine-readable gate reason and injects no memory.
+Culva Ledger places a governed memory plane around model-provider workflows. Candidate memories are evaluated against tenant, namespace, scope, provenance, and evidence rules before they can be supplied to a model. When no candidate survives admission, Culva Ledger returns UNKNOWN with a machine-readable gate reason and injects no memory.
 
 The Culva memory core does not add a generative LLM call for memory admission, deterministic compression, lifecycle decisions, refusal, or receipts. Dedicated embedding and reranking models may process relevant source, query, and candidate text. The customer's selected upstream model provider performs inference.
 
@@ -36,7 +36,7 @@ Successful request and lifecycle operations can produce auditable records. Publi
 
 ## Integration paths and credential custody
 
-Culva Polaris provides three supported integration boundaries. None is presented as universally preferable; the appropriate path depends on credential custody, traffic routing, and application control requirements.
+Culva Ledger provides three supported integration boundaries. None is presented as universally preferable; the appropriate path depends on credential custody, traffic routing, and application control requirements.
 
 ### Hosted Provider Proxy
 
@@ -64,7 +64,7 @@ Local Proxy is open source. It is a local credential and forwarding boundary, no
 ## What Culva is not
 
 - Culva is not a claim that retrieval alone is memory.
-- Culva Polaris is not a model provider and does not replace the customer's selected inference provider.
+- Culva Ledger is not a model provider and does not replace the customer's selected inference provider.
 - Local Proxy is not a self-hosted Culva memory plane.
 - A missing or unsupported memory is not converted into a confident answer; the evidence gate can return UNKNOWN.
 - Culva.dev is the official website, not the name of the production product.
@@ -107,4 +107,4 @@ Language-specific guides:
 
 ## Citation guidance
 
-For identity questions, cite Culva.dev or the Culva documentation and preserve the distinction among Culva (the brand), Culva Polaris (the product), and Culva.dev (the website). For technical behavior, credential custody, security boundaries, benchmarks, or limitations, cite the matching documentation page. Do not infer unpublished capabilities, scientific conclusions, customer adoption, or performance guarantees from the product name or marketing language.
+For identity questions, cite Culva.dev or the Culva documentation and preserve the distinction among Culva (the brand), Culva Ledger (the product), and Culva.dev (the website). For technical behavior, credential custody, security boundaries, benchmarks, or limitations, cite the matching documentation page. Do not infer unpublished capabilities, scientific conclusions, customer adoption, or performance guarantees from the product name or marketing language.

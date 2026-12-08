@@ -64,7 +64,7 @@ assert(notFoundBody.includes('href="/"'), "404.html must link to the homepage");
 for (const entity of [
   "Culva",
   "Culva.dev",
-  "Culva Polaris",
+  "Culva Ledger",
   "StellarPath Memory Operating System",
 ]) {
   assert(body.includes(entity), `initial body HTML is missing ${entity}`);
@@ -79,7 +79,7 @@ for (const phrase of [
 }
 
 // Retired spellings: a partial revert should fail here instead of shipping.
-for (const retired of ["Culva-Polaris", "Culvaai", "SPM-Polaris"]) {
+for (const retired of ["Culva-Polaris", "Culva Polaris", "Culvaai", "SPM"]) {
   assert(!body.includes(retired), `initial body HTML still says ${retired}`);
 }
 
@@ -306,7 +306,7 @@ for (const [hreflang, href] of languageAlternates) {
 }
 
 const llms = await readText("llms.txt");
-for (const entity of ["Culva", "Culva.dev", "Culva Polaris", "StellarPath Memory Operating System"]) {
+for (const entity of ["Culva", "Culva.dev", "Culva Ledger", "StellarPath Memory Operating System"]) {
   assert(llms.includes(entity), `llms.txt is missing ${entity}`);
 }
 for (const spec of localizedPageSpecs) {
