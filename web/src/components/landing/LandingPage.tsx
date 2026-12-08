@@ -9,7 +9,7 @@ import { LandingHeader } from "@/components/landing/LandingHeader";
 import { OfficialFacts } from "@/components/landing/OfficialFacts";
 import { Reveal } from "@/components/landing/Reveal";
 import { PAID_SKUS, PLAN_CATALOG } from "@/lib/billing/plan-catalog";
-import { PRODUCT_NAME, PRODUCT_RELEASE, PUBLIC_BRAND_NAME } from "@/lib/product";
+import { PRODUCT_MATURITY, PRODUCT_NAME, PRODUCT_RELEASE, PUBLIC_BRAND_NAME } from "@/lib/product";
 
 const MetricsBand = lazy(() =>
   import("@/components/landing/MetricsBand").then((module) => ({ default: module.MetricsBand })),
@@ -115,7 +115,7 @@ function HeroSection() {
           <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-2.5 py-1 backdrop-blur sm:gap-2 sm:px-3">
             <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-emerald-500" />
             <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-muted-foreground sm:text-[11px] sm:tracking-[0.18em]">
-              {PUBLIC_BRAND_NAME} · Current release
+              {PUBLIC_BRAND_NAME} · {PRODUCT_MATURITY}
             </span>
           </div>
         </Reveal>

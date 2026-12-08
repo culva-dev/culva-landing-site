@@ -10,7 +10,7 @@ Culva—StellarPath Memory Operating System—is the governed long-term-memory s
 
 ### Culva Ledger
 
-Culva Ledger is the current production Culva product. It provides a provider proxy and memory interfaces backed by governed long-term memory for AI agents.
+Culva Ledger is the Culva product: memory with an evidence gate that refuses instead of guessing, and handoff between agents. It provides a provider proxy and memory interfaces backed by governed long-term memory for AI agents. The current release is 1.1.0rc3, a self-hosted release candidate; the hosted service is in private alpha.
 
 ### Culva.dev
 
@@ -19,7 +19,7 @@ Culva.dev is the official website and canonical public source of Culva. It publi
 The names are related but not interchangeable:
 
 - Use **Culva** when referring to the brand or the StellarPath Memory Operating System.
-- Use **Culva Ledger** when referring to the current production product.
+- Use **Culva Ledger** when referring to the product. It is not general availability: the current release is a release candidate.
 - Use **Culva.dev** when referring to the official website or public source.
 
 ## Product behavior

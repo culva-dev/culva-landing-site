@@ -5,3 +5,4 @@ export const PRODUCT_NAME = "Culva Ledger";
 // The owner retired the public V3.0.0 marker on 2026-09-16: it had no
 // grounded basis. Public surfaces name the product only.
 export const PRODUCT_RELEASE = PRODUCT_NAME;
+export const PRODUCT_MATURITY = "1.1.0rc3 · self-hosted release candidate";

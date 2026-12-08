@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import {
   MASTER_BRAND_NAME,
   OPERATING_SYSTEM_NAME,
+  PRODUCT_MATURITY,
   PRODUCT_NAME,
   PUBLIC_BRAND_NAME,
 } from "@/lib/product";
@@ -25,11 +26,12 @@ export function OfficialFacts() {
             <p className="text-sm leading-6 text-muted-foreground sm:text-[0.9375rem] sm:leading-7">
               {MASTER_BRAND_NAME}—{OPERATING_SYSTEM_NAME}—is the governed long-term-memory
               system developed by Veridical Tech, Inc. {PUBLIC_BRAND_NAME} is its official
-              website. {PRODUCT_NAME} is the current production {MASTER_BRAND_NAME} product.
+              website. {PRODUCT_NAME} is the Culva product: memory with an evidence gate that
+              refuses instead of guessing, and handoff between agents.
             </p>
             <div className="mt-5 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
-                Current production release · {PRODUCT_NAME}
+                Current release · {PRODUCT_NAME} · {PRODUCT_MATURITY}
               </p>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                 <a

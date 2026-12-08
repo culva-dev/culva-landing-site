@@ -78,6 +78,10 @@ for (const phrase of [
   assert(body.includes(phrase), `initial body HTML is missing ${phrase}`);
 }
 
+assert(body.includes("release candidate"), "initial body HTML is missing release candidate maturity");
+assert(!body.includes("current production"), "initial body HTML still says current production");
+assert(!document.includes("current production"), "document head still says current production");
+
 // Retired spellings: a partial revert should fail here instead of shipping.
 for (const retired of ["Culva-Polaris", "Culva Polaris", "Culvaai", "SPM"]) {
   assert(!body.includes(retired), `initial body HTML still says ${retired}`);
