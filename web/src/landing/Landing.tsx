@@ -112,7 +112,7 @@ export function Landing({ locale }: { locale: Locale }) {
         {/* hero ---------------------------------------------------------- */}
         <section className="border-b border-[var(--gate-line)]">
           <Shell>
-            <div className="grid gap-12 pb-16 pt-14 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:items-end lg:pb-24 lg:pt-20">
+            <div className="grid gap-12 pb-16 pt-14 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:items-start lg:pb-14 lg:pt-16">
               <div>
                 <Reveal>
                   <span className="gate-label border border-[var(--gate-line)] px-2 py-1">{t.badge}</span>
@@ -146,26 +146,35 @@ export function Landing({ locale }: { locale: Locale }) {
 
               <Reveal delay={200}>
                 <figure>
-                  <div className="gate-figure" role="img" aria-label={t.gateCaption}>
-                    <span className="gate-figure__rail" />
-                    <span className="gate-figure__mouth" />
-                    <span className="gate-figure__lintel" />
-                    <span className="gate-figure__upright" style={{ left: "34%" }} />
-                    <span className="gate-figure__upright" style={{ left: "68%" }} />
-                    <span className="gate-figure__chip" data-tag="src#41" />
-                    <span
-                      className="gate-figure__chip gate-figure__chip--pass"
-                      data-tag="src#42"
-                      style={{ animationDelay: "1.2s" }}
-                    />
-                    <span
-                      className="gate-figure__chip gate-figure__chip--refuse"
-                      data-tag="src#43"
-                      style={{ animationDelay: "2.6s" }}
-                    />
-                    <span className="gate-figure__verdict gate-label">{t.gateVerdict}</span>
-                  </div>
-                  <figcaption className="mt-3 max-w-[42ch] text-[0.75rem] leading-[1.7] text-[var(--gate-muted)]">
+                  <svg
+                    className="gate-svg"
+                    viewBox="0 0 460 300"
+                    role="img"
+                    aria-label={t.gateCaption}
+                    preserveAspectRatio="xMidYMid meet"
+                  >
+                    <line className="g-rail" x1="0" y1="232" x2="460" y2="232" />
+                    <rect className="g-mouth" x="176" y="64" width="108" height="168" />
+                    <line className="g-post" x1="176" y1="64" x2="176" y2="232" />
+                    <line className="g-post" x1="284" y1="64" x2="284" y2="232" />
+                    <line className="g-post" x1="176" y1="64" x2="284" y2="64" />
+                    <g className="g-chip">
+                      <rect x="0" y="214" width="62" height="11" />
+                      <text x="0" y="206">src#41</text>
+                    </g>
+                    <g className="g-chip g-chip--pass" style={{ animationDelay: "2.3s" }}>
+                      <rect x="0" y="214" width="62" height="11" />
+                      <text x="0" y="206">src#42</text>
+                    </g>
+                    <g className="g-chip g-chip--refuse" style={{ animationDelay: "4.6s" }}>
+                      <rect x="0" y="214" width="62" height="11" />
+                      <text x="0" y="206">src#43</text>
+                    </g>
+                    <text className="g-verdict" x="460" y="272" textAnchor="end">
+                      {t.gateVerdict}
+                    </text>
+                  </svg>
+                  <figcaption className="mt-4 max-w-[40ch] text-[0.75rem] leading-[1.7] text-[var(--gate-muted)]">
                     {t.gateCaption}
                   </figcaption>
                 </figure>
@@ -188,14 +197,20 @@ export function Landing({ locale }: { locale: Locale }) {
                 </Reveal>
               </div>
 
-              <div className="mt-12 grid gap-px border border-[var(--gate-line)] bg-[var(--gate-line)] md:grid-cols-3">
+              <div className="mt-12 border-t border-[var(--gate-line-strong)]">
                 {t.law.map((item, index) => (
                   <Reveal key={item.n} delay={index * 90}>
-                    <article className="h-full bg-[var(--gate-paper)] p-6">
-                      <span className="gate-label gate-accent">{item.n}</span>
-                      <h3 className="gate-display mt-4 text-[1.25rem]">{item.name}</h3>
-                      <p className="mt-2 text-[0.875rem] font-medium leading-[1.6]">{item.claim}</p>
-                      <p className="mt-3 text-[0.8125rem] leading-[1.75] text-[var(--gate-muted)]">{item.body}</p>
+                    <article className="grid gap-3 border-b border-[var(--gate-line)] py-7 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-8">
+                      <span className="gate-label gate-accent pt-1">{item.n}</span>
+                      <div className="grid gap-3 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] sm:gap-8">
+                        <div>
+                          <h3 className="gate-display text-[1.6rem]">{item.name}</h3>
+                          <p className="mt-1 text-[0.8125rem]">{item.claim}</p>
+                        </div>
+                        <p className="max-w-[46ch] self-end text-[0.875rem] leading-[1.75] text-[var(--gate-muted)]">
+                          {item.body}
+                        </p>
+                      </div>
                     </article>
                   </Reveal>
                 ))}

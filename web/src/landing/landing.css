@@ -8,6 +8,14 @@
  */
 
 @font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-latin.woff2") format("woff2");
+}
+
+@font-face {
   font-family: "Space Grotesk";
   font-style: normal;
   font-weight: 400 700;
@@ -25,7 +33,7 @@
   --gate-accent: #b3321f;
   --gate-pass: #2f6b4f;
   --gate-refuse: #8a5a17;
-  --gate-display: "Space Grotesk", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --gate-display: "Instrument Serif", "Noto Serif SC", ui-serif, Georgia, serif;
   --gate-sans: "Noto Sans SC", "Geist", ui-sans-serif, system-ui, sans-serif;
   --gate-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -92,10 +100,17 @@
 
 .gate-display {
   font-family: var(--gate-display);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* The serif carries the headline; the sans carries everything explainable. */
+.gate-display--sans {
+  font-family: var(--gate-sans);
   font-weight: 600;
   letter-spacing: -0.035em;
-  line-height: 1.03;
-  text-wrap: balance;
 }
 
 .gate-rule {
@@ -142,169 +157,69 @@
 }
 
 /* ---- the gate figure ---------------------------------------------------
-   Two uprights and a lintel. Candidates ride in from the left; the supported
-   ones pass through and land on the right, the rest drop out. Loops in 7s. */
+   An SVG with fixed coordinates: a rail, two uprights, a lintel. Candidates
+   run in on the rail; the supported one crosses, the others drop out. */
 
-.gate-figure {
-  position: relative;
-  height: 320px;
-  overflow: hidden;
-  border-left: 1px solid var(--gate-line);
-  border-right: 1px solid var(--gate-line);
+.gate-svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+  overflow: visible;
 }
 
-.gate-figure__rail {
-  position: absolute;
-  inset: auto 0 84px 0;
-  height: 1px;
-  background: var(--gate-line);
+.g-rail { stroke: var(--gate-line); stroke-width: 1.25; }
+.g-post { stroke: var(--gate-line-strong); stroke-width: 1.6; }
+.g-mouth { fill: var(--gate-ink); fill-opacity: 0.03; }
+
+.g-chip rect {
+  fill: var(--gate-paper);
+  stroke: var(--gate-line-strong);
+  stroke-width: 1.5;
 }
 
-.gate-figure__upright {
-  position: absolute;
-  top: 40px;
-  bottom: 84px;
-  width: 1px;
-  background: var(--gate-line-strong);
-}
-
-.gate-figure__lintel {
-  position: absolute;
-  left: 34%;
-  right: 32%;
-  top: 40px;
-  height: 1px;
-  background: var(--gate-line-strong);
-}
-
-/* The span between the uprights reads as the gate mouth. */
-.gate-figure__mouth {
-  position: absolute;
-  left: 34%;
-  right: 32%;
-  top: 40px;
-  bottom: 84px;
-  background: color-mix(in srgb, var(--gate-ink) 4%, transparent);
-  border-left: 1px solid var(--gate-line-strong);
-  border-right: 1px solid var(--gate-line-strong);
-}
-
-.gate-figure__chip {
-  position: absolute;
-  left: -60px;
-  bottom: 96px;
-  width: 46px;
-  height: 12px;
-  border: 1px solid var(--gate-line-strong);
-  background: var(--gate-paper);
-  animation: gate-travel 7s cubic-bezier(0.5, 0, 0.2, 1) infinite;
-}
-
-.gate-figure__chip::after {
-  content: attr(data-tag);
-  position: absolute;
-  top: 14px;
-  left: 0;
+.g-chip text,
+.g-verdict {
   font-family: var(--gate-mono);
   font-size: 9px;
   letter-spacing: 0.12em;
-  color: var(--gate-muted);
-  white-space: nowrap;
+  fill: var(--gate-muted);
 }
 
-.gate-figure__chip--pass {
-  animation-name: gate-pass;
-  border-color: var(--gate-pass);
+.g-chip {
+  animation: g-travel 7s cubic-bezier(0.5, 0, 0.2, 1) infinite;
 }
 
-.gate-figure__chip--refuse {
-  animation-name: gate-refuse;
-  border-color: var(--gate-refuse);
+.g-chip--pass rect { stroke: var(--gate-pass); }
+.g-chip--refuse rect { stroke: var(--gate-refuse); }
+
+@keyframes g-travel {
+  0% { transform: translate(-60px, 0); opacity: 0; }
+  14% { opacity: 1; }
+  52% { transform: translate(176px, 0); opacity: 1; }
+  100% { transform: translate(176px, 0); opacity: 1; }
 }
 
-.gate-figure__verdict {
-  position: absolute;
-  right: 8px;
-  bottom: 26px;
-  font-family: var(--gate-mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.g-chip--pass { animation-name: g-pass; }
+
+@keyframes g-pass {
+  0% { transform: translate(-60px, 0); opacity: 0; }
+  14% { opacity: 1; }
+  52% { transform: translate(176px, 0); opacity: 1; }
+  74% { transform: translate(300px, 0); opacity: 1; }
+  88% { transform: translate(300px, 0); opacity: 1; }
+  100% { transform: translate(300px, 0); opacity: 0; }
 }
 
-@keyframes gate-travel {
-  0%,
-  6% {
-    left: -60px;
-    opacity: 0;
-  }
-  12% {
-    opacity: 1;
-  }
-  48% {
-    left: 34%;
-    opacity: 1;
-  }
-  100% {
-    left: 34%;
-    opacity: 1;
-  }
-}
+.g-chip--refuse { animation-name: g-refuse; }
 
-@keyframes gate-pass {
-  0%,
-  10% {
-    left: -60px;
-    bottom: 96px;
-    opacity: 0;
-  }
-  18% {
-    opacity: 1;
-  }
-  55% {
-    left: 34%;
-    bottom: 96px;
-    opacity: 1;
-  }
-  78% {
-    left: 68%;
-    bottom: 96px;
-    opacity: 1;
-    border-color: var(--gate-pass);
-  }
-  100% {
-    left: 68%;
-    bottom: 96px;
-    opacity: 0;
-  }
-}
-
-@keyframes gate-refuse {
-  0%,
-  10% {
-    left: -60px;
-    bottom: 96px;
-    opacity: 0;
-  }
-  18% {
-    opacity: 1;
-  }
-  55% {
-    left: 34%;
-    bottom: 96px;
-    opacity: 1;
-  }
-  76% {
-    left: 30%;
-    bottom: 18px;
-    opacity: 0.9;
-    border-color: var(--gate-refuse);
-  }
-  100% {
-    left: 30%;
-    bottom: 18px;
-    opacity: 0;
-  }
+@keyframes g-refuse {
+  0% { transform: translate(-60px, 0); opacity: 0; }
+  14% { opacity: 1; }
+  52% { transform: translate(176px, 0); opacity: 1; }
+  72% { transform: translate(170px, 76px); opacity: 0.85; }
+  90% { transform: translate(170px, 76px); opacity: 0.85; }
+  100% { transform: translate(170px, 76px); opacity: 0; }
 }
 
 /* ---- code + spec blocks ----------------------------------------------- */
@@ -335,11 +250,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gate-figure__chip,
-  .gate-figure__chip--pass,
-  .gate-figure__chip--refuse {
+  .g-chip,
+  .g-chip--pass,
+  .g-chip--refuse {
     animation: none;
-    left: 34%;
+    transform: translate(176px, 0);
+    opacity: 1;
   }
   .gate-figure__chip--pass {
     left: 68%;
