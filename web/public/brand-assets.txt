@@ -1,0 +1,6 @@
+Pending Culva wordmark redraw
+
+orbit-light-transparent.png, orbit-light-transparent.webp,
+orbit-wordmark-light.webp and orbit-wordmark-dark.webp still show the legacy
+SPM lettering. This repository has no source SVG for these wordmarks.
+Keep the existing exports until replacement Culva artwork is available.

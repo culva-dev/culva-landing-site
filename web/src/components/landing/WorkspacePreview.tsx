@@ -46,7 +46,7 @@ export function WorkspacePreview() {
                 <span className="h-2 w-2 rounded-full bg-[#a0a0a0]" />
               </div>
               <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#707070] sm:text-[10px]">
-                Static product preview · Culva-Polaris
+                Static product preview · Culva Polaris
               </span>
             </div>
 
@@ -229,7 +229,7 @@ function OverviewPanel() {
           <div className="mt-3 space-y-0.5">
             {[
               ["Connect a provider", "Your secret stays in the control-plane vault and is never written to memory.", true],
-              ["Create an Culva key", "Use the scoped key with api.culva.dev instead of exposing provider credentials.", true],
+              ["Create a Culva key", "Use the scoped key with api.culva.dev instead of exposing provider credentials.", true],
               ["Send your first request", "OpenAI-compatible, Anthropic-compatible, and MCP entry points share the same memory.", false],
             ].map(([title, note, complete], index) => (
               <div key={String(title)} className="flex gap-2.5 rounded-md px-2 py-2 hover:shadow-[inset_2px_0_0_#111]">

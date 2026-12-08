@@ -1,6 +1,6 @@
-# Culva-Polaris Landing Site (culva.dev)
+# Culva Polaris Landing Site (culva.dev)
 
-Standalone static build for the Culva-Polaris product site under the StellarPath Memory Operating System brand. It reuses the console's
+Standalone static build for the Culva Polaris product site under the StellarPath Memory Operating System brand. It reuses the console's
 React components read-only through the `@` alias (`web/src`), mirrored here
 for source provenance; no backend or console code is included.
 
@@ -12,6 +12,8 @@ for source provenance; no backend or console code is included.
 - `web/src/styles.css` — cold monochrome design system (Tailwind v4)
 - `web/src/components/Logo.tsx`, `web/src/lib/` — shared brand + plan catalog
 - `web/public/` — brand image assets, `_headers`, `robots.txt`, `llms.txt`
+
+The four legacy SPM wordmark exports still need a Culva redraw; no source SVG is included. See [the asset note](web/public/brand-assets.txt).
 
 ## Build
 

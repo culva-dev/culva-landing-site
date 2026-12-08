@@ -64,7 +64,7 @@ assert(notFoundBody.includes('href="/"'), "404.html must link to the homepage");
 for (const entity of [
   "Culva",
   "Culva.dev",
-  "Culva-Polaris",
+  "Culva Polaris",
   "StellarPath Memory Operating System",
 ]) {
   assert(body.includes(entity), `initial body HTML is missing ${entity}`);
@@ -301,7 +301,7 @@ for (const [hreflang, href] of languageAlternates) {
 }
 
 const llms = await readText("llms.txt");
-for (const entity of ["Culva", "Culva.dev", "Culva-Polaris", "StellarPath Memory Operating System"]) {
+for (const entity of ["Culva", "Culva.dev", "Culva Polaris", "StellarPath Memory Operating System"]) {
   assert(llms.includes(entity), `llms.txt is missing ${entity}`);
 }
 for (const spec of localizedPageSpecs) {

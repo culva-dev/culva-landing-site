@@ -1,19 +1,18 @@
-# Culva, Culva-Polaris, and Culva.dev
+# Culva, Culva Polaris, and Culva.dev
 
-> Culva.dev is the official website of Culva—StellarPath Memory Operating System—and Culva-Polaris, the current production Culva product.
+> Culva.dev is the official website of Culva—StellarPath Memory Operating System—and Culva Polaris, the current production Culva product.
 
 ## Canonical identity
 
 - **Culva**—StellarPath Memory Operating System—is the governed long-term-memory system developed by Veridical Tech, Inc., and the master brand for its products, prototypes, and official surfaces.
-- **Culva-Polaris** is the current production Culva product: a provider proxy with governed long-term memory for AI agents.
+- **Culva Polaris** is the current production Culva product: a provider proxy with governed long-term memory for AI agents.
 - **Culva.dev** is the official website and canonical public source of Culva: products, integration boundaries, evidence, benchmarks, and pricing.
-- **Culva** is the approved short form of Culva, used in the logo lettermark, spoken language, product-line names such as Culva-Polaris, and legacy titles; it is not a separate product, family, or entity.
 
-These names are related but not interchangeable. Use Culva for the brand and system, Culva-Polaris for the current production product, Culva.dev for the official website, and Culva only as the short form of Culva.
+These names are related but not interchangeable. Use Culva for the brand and system, Culva Polaris for the current production product, and Culva.dev for the official website.
 
-## What Culva-Polaris does
+## What Culva Polaris does
 
-Culva-Polaris recalls candidate memory and evaluates it against tenant, namespace, scope, provenance, and evidence rules before anything reaches the model. If the evidence gate fails, Culva-Polaris returns UNKNOWN and injects no memory. Memory admission, deterministic compression, lifecycle, refusal, and receipt decisions are deterministic code without a generative LLM call. Embedding and reranking models may still process relevant source, query, and candidate text.
+Culva Polaris recalls candidate memory and evaluates it against tenant, namespace, scope, provenance, and evidence rules before anything reaches the model. If the evidence gate fails, Culva Polaris returns UNKNOWN and injects no memory. Memory admission, deterministic compression, lifecycle, refusal, and receipt decisions are deterministic code without a generative LLM call. Embedding and reranking models may still process relevant source, query, and candidate text.
 
 Recall is tiered: fast, auto (default), and deep. The fast path adds zero provider tokens; auto routes only low-confidence queries to deep, multi-round evidence collection, and deep spend is itemized on the request receipt. Related facts consolidate into observations that evolve without silent overwrites, and auto-captured ambient content passes a quarantine ring before promotion into long-term memory.
 
@@ -27,7 +26,7 @@ All three paths use the hosted Culva memory plane. Local Proxy is open source, b
 
 ## For organizations
 
-Culva-Polaris serves as an auditable, receipt-backed memory foundation for organizations running AI agents: isolated per-end-user partitions (memory:partition scope), source-ranked recall via lane_policy, change history without silent overwrites, UNKNOWN refusal when evidence is insufficient, and HMAC-signed purge receipts for verifiable deletion. The memory plane stays independent of any single agent, chat platform, or internal tool.
+Culva Polaris serves as an auditable, receipt-backed memory foundation for organizations running AI agents: isolated per-end-user partitions (memory:partition scope), source-ranked recall via lane_policy, change history without silent overwrites, UNKNOWN refusal when evidence is insufficient, and HMAC-signed purge receipts for verifiable deletion. The memory plane stays independent of any single agent, chat platform, or internal tool.
 
 ## Primary sources
 

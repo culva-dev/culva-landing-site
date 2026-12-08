@@ -36,10 +36,10 @@ const CONSOLE_URL = `${APP_URL}/dashboard`;
 const PUBLIC_ASSET_REVISION = "20260820.1";
 
 const OFFICIAL_CHANNELS = [
-  { label: "X", href: "https://x.com/Culvaai", icon: "x" },
+  { label: "X", href: "https://x.com/CulvaDev", icon: "x" },
   { label: "GitHub", href: "https://github.com/culva-dev", icon: "github" },
   { label: "Hugging Face", href: "https://huggingface.co/culva", icon: "huggingface" },
-  { label: "YouTube", href: "https://www.youtube.com/@Culvaai", icon: "youtube" },
+  { label: "YouTube", href: "https://www.youtube.com/@CulvaDev", icon: "youtube" },
   { label: "Reddit", href: "https://www.reddit.com/user/Culva/", icon: "reddit" },
 ] as const;
 
@@ -995,7 +995,7 @@ function SiteFooter() {
           </p>
           <div className="mt-5 max-w-[44ch] space-y-2 text-[0.8125rem] leading-6 tracking-[-0.006em] text-muted-foreground">
             <p>Culva.dev is the official website of Culva.</p>
-            <p>Culva-Polaris is the current Culva product—a provider proxy with governed long-term memory for AI agents.</p>
+            <p>Culva Polaris is the current Culva product—a provider proxy with governed long-term memory for AI agents.</p>
           </div>
           <div className="mt-auto max-w-[28rem] pt-7">
             <p className="flex h-11 items-center text-[0.8125rem] leading-6 tracking-[-0.006em] text-muted-foreground">
