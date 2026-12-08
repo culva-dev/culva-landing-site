@@ -1,0 +1,333 @@
+/*
+ * Culva landing — "the gate" design layer.
+ *
+ * Deliberately separate from styles.css so the console keeps its own shell.
+ * Everything here is scoped under .gate-page: the marketing surface is a
+ * systems drawing — hairlines, a ruler grid, one oxide accent — and the only
+ * saturated hues are the pass/refuse pair that the product actually emits.
+ */
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+}
+
+:root {
+  --gate-paper: #f2efe8;
+  --gate-ink: #12140f;
+  --gate-muted: #5c6058;
+  --gate-line: rgba(18, 20, 15, 0.14);
+  --gate-line-strong: rgba(18, 20, 15, 0.34);
+  --gate-panel: #f8f6f1;
+  --gate-accent: #b3321f;
+  --gate-pass: #2f6b4f;
+  --gate-refuse: #8a5a17;
+  --gate-display: "Space Grotesk", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --gate-sans: "Noto Sans SC", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --gate-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root:not([data-theme="light"]) {
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --gate-paper: #0b0c0a;
+    --gate-ink: #ece9e2;
+    --gate-muted: #9aa096;
+    --gate-line: rgba(236, 233, 226, 0.16);
+    --gate-line-strong: rgba(236, 233, 226, 0.38);
+    --gate-panel: #111310;
+    --gate-accent: #e2603f;
+    --gate-pass: #66b48c;
+    --gate-refuse: #d0a054;
+  }
+}
+
+:root[data-theme="dark"] {
+  --gate-paper: #0b0c0a;
+  --gate-ink: #ece9e2;
+  --gate-muted: #9aa096;
+  --gate-line: rgba(236, 233, 226, 0.16);
+  --gate-line-strong: rgba(236, 233, 226, 0.38);
+  --gate-panel: #111310;
+  --gate-accent: #e2603f;
+  --gate-pass: #66b48c;
+  --gate-refuse: #d0a054;
+  color-scheme: dark;
+}
+
+.gate-page {
+  background: var(--gate-paper);
+  color: var(--gate-ink);
+  font-family: var(--gate-sans);
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ruler grid: the drawing surface the whole page sits on. It fades out below
+   the first two screens so long-form sections stay quiet. */
+.gate-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, var(--gate-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--gate-line) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: linear-gradient(to bottom, #000 0, #000 38%, transparent 78%);
+  opacity: 0.55;
+}
+
+.gate-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.gate-display {
+  font-family: var(--gate-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+
+.gate-rule {
+  height: 1px;
+  background: var(--gate-line);
+}
+
+.gate-label {
+  font-family: var(--gate-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gate-muted);
+}
+
+.gate-accent {
+  color: var(--gate-accent);
+}
+
+/* ---- reveal: a mask wipe, not a fade ---------------------------------- */
+
+.gate-reveal {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    clip-path 780ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 520ms ease-out,
+    transform 780ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gate-reveal[data-shown="true"] {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- the gate figure ---------------------------------------------------
+   Two uprights and a lintel. Candidates ride in from the left; the supported
+   ones pass through and land on the right, the rest drop out. Loops in 7s. */
+
+.gate-figure {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+  border-left: 1px solid var(--gate-line);
+  border-right: 1px solid var(--gate-line);
+}
+
+.gate-figure__rail {
+  position: absolute;
+  inset: auto 0 84px 0;
+  height: 1px;
+  background: var(--gate-line);
+}
+
+.gate-figure__upright {
+  position: absolute;
+  top: 40px;
+  bottom: 84px;
+  width: 1px;
+  background: var(--gate-line-strong);
+}
+
+.gate-figure__lintel {
+  position: absolute;
+  left: 34%;
+  right: 34%;
+  top: 40px;
+  height: 1px;
+  background: var(--gate-line-strong);
+}
+
+.gate-figure__chip {
+  position: absolute;
+  left: -60px;
+  bottom: 96px;
+  width: 46px;
+  height: 12px;
+  border: 1px solid var(--gate-line-strong);
+  background: var(--gate-paper);
+  animation: gate-travel 7s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+}
+
+.gate-figure__chip::after {
+  content: attr(data-tag);
+  position: absolute;
+  top: 14px;
+  left: 0;
+  font-family: var(--gate-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--gate-muted);
+  white-space: nowrap;
+}
+
+.gate-figure__chip--pass {
+  animation-name: gate-pass;
+  border-color: var(--gate-pass);
+}
+
+.gate-figure__chip--refuse {
+  animation-name: gate-refuse;
+  border-color: var(--gate-refuse);
+}
+
+.gate-figure__verdict {
+  position: absolute;
+  right: 8px;
+  bottom: 26px;
+  font-family: var(--gate-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@keyframes gate-travel {
+  0%,
+  6% {
+    left: -60px;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  48% {
+    left: 34%;
+    opacity: 1;
+  }
+  100% {
+    left: 34%;
+    opacity: 1;
+  }
+}
+
+@keyframes gate-pass {
+  0%,
+  10% {
+    left: -60px;
+    bottom: 96px;
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  55% {
+    left: 34%;
+    bottom: 96px;
+    opacity: 1;
+  }
+  78% {
+    left: 68%;
+    bottom: 96px;
+    opacity: 1;
+    border-color: var(--gate-pass);
+  }
+  100% {
+    left: 68%;
+    bottom: 96px;
+    opacity: 0;
+  }
+}
+
+@keyframes gate-refuse {
+  0%,
+  10% {
+    left: -60px;
+    bottom: 96px;
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  55% {
+    left: 34%;
+    bottom: 96px;
+    opacity: 1;
+  }
+  76% {
+    left: 30%;
+    bottom: 18px;
+    opacity: 0.9;
+    border-color: var(--gate-refuse);
+  }
+  100% {
+    left: 30%;
+    bottom: 18px;
+    opacity: 0;
+  }
+}
+
+/* ---- code + spec blocks ----------------------------------------------- */
+
+.gate-code {
+  font-family: var(--gate-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  background: var(--gate-panel);
+  border: 1px solid var(--gate-line);
+  overflow-x: auto;
+}
+
+.gate-card {
+  border: 1px solid var(--gate-line);
+  background: var(--gate-panel);
+}
+
+.gate-link {
+  text-decoration: underline;
+  text-decoration-color: var(--gate-line-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 160ms ease;
+}
+
+.gate-link:hover {
+  text-decoration-color: var(--gate-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-figure__chip,
+  .gate-figure__chip--pass,
+  .gate-figure__chip--refuse {
+    animation: none;
+    left: 34%;
+  }
+  .gate-figure__chip--pass {
+    left: 68%;
+  }
+  .gate-reveal {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

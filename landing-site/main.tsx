@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { LandingPage } from "@/components/landing/LandingPage";
+import { Landing } from "@/landing/Landing";
 import "@/styles.css";
 
 // Chrome full-page translation rewrites text nodes in place (wrapping them in
@@ -28,4 +28,6 @@ function toleratePageTranslation() {
 
 toleratePageTranslation();
 
-createRoot(document.getElementById("root")!).render(<LandingPage />);
+const locale = document.documentElement.lang.toLowerCase().startsWith("zh") ? "zh" : "en";
+
+createRoot(document.getElementById("root")!).render(<Landing locale={locale} />);

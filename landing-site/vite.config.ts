@@ -59,5 +59,13 @@ export default defineConfig({
   },
   build: {
     outDir: "dist",
+    rollupOptions: {
+      // English at the root, Chinese under /zh/. Both are real pages, not a
+      // client-side language switch, so each has its own canonical and hreflang.
+      input: {
+        main: path.resolve(here, "index.html"),
+        zh: path.resolve(here, "zh/index.html"),
+      },
+    },
   },
 });

@@ -89,8 +89,8 @@ for (const retired of ["Culva-Polaris", "Culva Polaris", "Culvaai", "SPM"]) {
 
 for (const destination of [
   "/ai-memory",
-  "https://docs.spmos.ai/architecture",
-  "https://docs.spmos.ai/integrations",
+  "https://docs.culva.dev/architecture",
+  "https://docs.culva.dev/integrations",
   "https://github.com/culva-dev/culva-official/blob/main/publications/2026-08-23/technical-report-en.md",
 ]) {
   assert(body.includes(`href="${destination}"`), `initial navigation is missing ${destination}`);
@@ -109,6 +109,36 @@ assert(
   document.includes('<link rel="canonical" href="https://culva.dev/"'),
   "homepage self-canonical is missing",
 );
+
+// The Chinese landing is a real page, not a client-side switch.
+const chineseDocument = await readText("zh/index.html");
+const chineseBody = bodyWithoutScripts(chineseDocument, "zh/index.html");
+assert(chineseDocument.includes('<html lang="zh-Hans">'), "zh/index.html has the wrong language");
+assert(
+  chineseDocument.includes('<link rel="canonical" href="https://culva.dev/zh/"'),
+  "zh/index.html self-canonical is missing",
+);
+for (const [hreflang, href] of [
+  ["en", "https://culva.dev/"],
+  ["zh-Hans", "https://culva.dev/zh/"],
+  ["x-default", "https://culva.dev/"],
+]) {
+  assert(
+    document.includes(`hreflang="${hreflang}" href="${href}"`),
+    `homepage is missing hreflang ${hreflang}`,
+  );
+  assert(
+    chineseDocument.includes(`hreflang="${hreflang}" href="${href}"`),
+    `zh/index.html is missing hreflang ${hreflang}`,
+  );
+}
+for (const entity of ["Culva", "Culva Ledger", "StellarPath Memory Operating System", "Veridical Tech, Inc."]) {
+  assert(chineseBody.includes(entity), `zh/index.html body is missing ${entity}`);
+}
+for (const retired of ["current production", "Culva-Polaris", "Culva Polaris"]) {
+  assert(!chineseBody.includes(retired), `zh/index.html body still says ${retired}`);
+}
+assert(chineseBody.includes("no_semantic_support"), "zh/index.html body is missing a gate reason");
 assert(!document.includes('src="/main.tsx"'), "production HTML still references the source entry");
 
 const languageAlternates = [
@@ -200,11 +230,11 @@ for (const spec of localizedPageSpecs) {
   }
   for (const destination of [
     "https://culva.dev/",
-    "https://docs.spmos.ai/architecture",
-    "https://docs.spmos.ai/integrations",
+    "https://docs.culva.dev/architecture",
+    "https://docs.culva.dev/integrations",
     "https://github.com/culva-dev/culva-official/blob/main/publications/2026-08-23/technical-report-en.md",
-    "https://docs.spmos.ai/memory",
-    "https://docs.spmos.ai/security",
+    "https://docs.culva.dev/memory",
+    "https://docs.culva.dev/security",
   ]) {
     assert(
       localizedBody.includes(`href="${destination}"`),
@@ -292,6 +322,7 @@ assert(
 const sitemap = await readText("sitemap.xml");
 assert(sitemap.startsWith("<?xml"), "sitemap.xml is not XML");
 assert(sitemap.includes("<loc>https://culva.dev/</loc>"), "homepage is missing from sitemap.xml");
+assert(sitemap.includes("<loc>https://culva.dev/zh/</loc>"), "zh homepage is missing from sitemap.xml");
 assert(
   sitemap.includes("<loc>https://culva.dev/enterprise</loc>"),
   "enterprise page is missing from sitemap.xml",

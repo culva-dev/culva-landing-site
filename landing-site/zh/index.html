@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Culva Ledger — 有据可依的 Agent 记忆</title>
+    <meta
+      name="description"
+      content="Culva Ledger 给 Agent 的记忆带一道证据闸：有据可依时给出出处，无据可依时给出理由，并把工作交接下去。自部署候选版。"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://culva.dev/zh/" />
+    <link rel="alternate" hreflang="en" href="https://culva.dev/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://culva.dev/zh/" />
+    <link rel="alternate" hreflang="x-default" href="https://culva.dev/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Culva.dev" />
+    <meta property="og:title" content="Culva Ledger — 有据可依的 Agent 记忆" />
+    <meta
+      property="og:description"
+      content="记忆跨过会话，证据闸门拒绝而不是猜测，交接信封带走上下文。Culva Ledger 1.1.0rc3，自部署候选版。"
+    />
+    <meta property="og:url" content="https://culva.dev/zh/" />
+    <meta property="og:image" content="https://culva.dev/orbit-light-transparent.png" />
+    <meta property="og:image:width" content="480" />
+    <meta property="og:image:height" content="227" />
+    <meta property="og:image:alt" content="Culva Ledger" />
+    <meta property="og:locale" content="en" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Culva Ledger — 有据可依的 Agent 记忆" />
+    <meta name="twitter:description" content="记忆跨过会话；没有支撑时，它拒绝。" />
+    <meta name="twitter:image" content="https://culva.dev/orbit-light-transparent.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://culva.dev/#organization",
+            "name": "Veridical Tech, Inc.",
+            "url": "https://culva.dev/",
+            "logo": "https://culva.dev/orbit-light-transparent.png",
+            "sameAs": ["https://github.com/culva-dev"]
+          },
+          {
+            "@type": "Brand",
+            "@id": "https://culva.dev/#culva",
+            "name": "Culva",
+            "alternateName": ["Culva", "StellarPath Memory Operating System"],
+            "url": "https://culva.dev/",
+            "sameAs": ["https://github.com/culva-dev", "https://x.com/CulvaDev"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://culva.dev/#website",
+            "url": "https://culva.dev/",
+            "name": "Culva.dev",
+            "alternateName": ["Culva", "Culva official website", "StellarPath Memory Operating System"],
+            "publisher": { "@id": "https://culva.dev/#organization" },
+            "inLanguage": "zh-Hans"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://culva.dev/#culva-ledger",
+            "name": "Culva Ledger",
+            "alternateName": "Culva",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "url": "https://culva.dev/",
+            "description": "Memory for AI agents with an evidence gate that answers with a stored source or refuses with a reason, deterministic context compression, and a sealed handoff envelope. Current release 1.1.0rc3, a self-hosted release candidate.",
+            "brand": { "@id": "https://culva.dev/#culva" },
+            "publisher": { "@id": "https://culva.dev/#organization" },
+            "isPartOf": { "@id": "https://culva.dev/#website" },
+            "softwareHelp": "https://docs.culva.dev/"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://culva.dev/#webpage",
+            "url": "https://culva.dev/",
+            "name": "Culva Ledger — 有据可依的 Agent 记忆",
+            "description": "有据可依的记忆、交接与 Culva 正式信息。",
+            "isPartOf": { "@id": "https://culva.dev/#website" },
+            "about": [
+              { "@id": "https://culva.dev/#culva" },
+              { "@id": "https://culva.dev/#culva-ledger" }
+            ],
+            "inLanguage": "zh-Hans"
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/webp" href="/orbit-mark-light.webp" />
+  </head>
+  <body>
+    <div class="gate-page" id="root">
+      <!-- Static fallback: the same claims, readable without JavaScript. -->
+      <header class="border-b border-[var(--gate-line)]">
+        <div class="mx-auto flex max-w-[1180px] items-center justify-between px-5 py-4">
+          <a href="/" aria-label="Culva.dev home" class="gate-display">Culva Ledger</a>
+          <nav aria-label="主导航" class="flex flex-wrap items-center gap-4 text-[0.8125rem]">
+            <a href="#law">原则</a>
+            <a href="#memory">记忆</a>
+            <a href="#evidence">证据</a>
+            <a href="#continuity">交接</a>
+            <a href="#install">安装</a>
+            <a href="/" hreflang="en">EN</a>
+          </nav>
+        </div>
+      </header>
+      <main>
+        <section class="mx-auto max-w-[1180px] px-5 pb-16 pt-16">
+          <p class="gate-label">Culva Ledger · 1.1.0rc3 · 自部署候选版</p>
+          <h1 class="gate-display mt-6 max-w-[18ch] text-[2.6rem]">
+            错误的记忆，<span class="gate-accent">比没有记忆更糟。</span>
+          </h1>
+          <p class="mt-6 max-w-[38ch] text-[0.9375rem] leading-[1.75] text-[var(--gate-muted)]">
+            Culva Ledger 给 Agent 的记忆能跨过会话：有据可依时给出出处，无据可依时给出理由，还留一份交接信封，让下一个 Agent 从上一个验证过的地方接着做。
+          </p>
+
+          <h2 class="gate-display mt-16 text-[1.6rem]" id="law">
+            记忆已经不稀缺了。稀缺的是知道哪条可信。
+          </h2>
+          <ol class="mt-4 max-w-[60ch] list-decimal space-y-2 pl-5 text-[0.9375rem] leading-[1.75]">
+            <li><strong>记忆。</strong> Agent 不再忘记手上的活。</li>
+            <li><strong>证据。</strong> 它知道结论压在什么上，没有支撑时就拒绝。</li>
+            <li><strong>交接。</strong> 换一个 Agent 也能接手。</li>
+          </ol>
+
+          <h2 class="gate-display mt-12 text-[1.4rem]" id="memory">确定性的上下文压缩</h2>
+          <p class="mt-3 max-w-[60ch] text-[0.9375rem] leading-[1.75] text-[var(--gate-muted)]">
+            召回是一条有围栏的检索路径：候选来自向量与词法两路，最多三轮收窄，以压缩上下文交付，每条仍能追回它的来源版本。
+          </p>
+
+          <h2 class="gate-display mt-12 text-[1.4rem]" id="evidence">有证据闸门的召回</h2>
+          <p class="mt-3 max-w-[60ch] text-[0.9375rem] leading-[1.75] text-[var(--gate-muted)]">
+            闸门失手就关。没有一条通过准入时，记忆路径返回 <code>UNKNOWN</code> 和理由（<code>no_candidate</code> 或 <code>no_semantic_support</code>），一条都不注入。
+          </p>
+
+          <h2 class="gate-display mt-12 text-[1.4rem]" id="continuity">交接是一份文书</h2>
+          <p class="mt-3 max-w-[60ch] text-[0.9375rem] leading-[1.75] text-[var(--gate-muted)]">
+            案卷信封按版本封存工作状态：工件、失败尝试、决定及其证据。离线可验，不需要账号。
+          </p>
+
+          <h2 class="gate-display mt-12 text-[1.4rem]" id="install">安装</h2>
+          <pre class="gate-code mt-3 max-w-[60ch] p-3"><code>git clone https://github.com/culva-dev/culva-lite &amp;&amp; cd culva-lite
+bin/culva-local init &amp;&amp; bin/culva-local up
+bin/culva-local demo</code></pre>
+
+          <section id="official-facts" class="mt-14 border-t border-[var(--gate-line)] pt-8">
+            <h2 class="gate-display text-[1.3rem]">正式称谓</h2>
+            <p class="mt-3 max-w-[60ch] text-[0.875rem] leading-[1.75] text-[var(--gate-muted)]">
+              Culva 是品牌与系统，Culva Ledger 是产品，<span class="whitespace-nowrap">StellarPath Memory Operating System</span> 是正式全名。Culva 不是缩写，Culva Ledger 也不是。由 Veridical Tech, Inc. 开发。
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-4 text-[0.8125rem]">
+              <li><a href="/ai-memory">LLM 记忆指南</a></li>
+              <li><a href="https://docs.culva.dev/architecture">架构</a></li>
+              <li><a href="https://docs.culva.dev/integrations">接入边界</a></li>
+              <li>
+                <a href="https://github.com/culva-dev/culva-official/blob/main/publications/2026-08-23/technical-report-en.md">技术报告</a>
+              </li>
+            </ul>
+          </section>
+        </section>
+      </main>
+      <footer class="border-t border-[var(--gate-line)]">
+        <div class="mx-auto max-w-[1180px] px-5 py-6 text-[0.75rem] text-[var(--gate-muted)]">
+          © 2026 Veridical Tech, Inc. 保留所有权利。
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

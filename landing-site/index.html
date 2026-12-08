@@ -3,25 +3,39 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Culva.dev — Culva and Culva Ledger Governed Long-Term Memory</title>
+    <title>Culva Ledger — evidence-gated memory for agents</title>
     <meta
       name="description"
-      content="Culva.dev is the official website of Culva and Culva Ledger, governed long-term memory for AI agents with evidence-gated recall, deterministic compression, refusal, provenance, and signed audit trails."
+      content="Culva Ledger is memory for AI agents with an evidence gate: it answers with the stored source or refuses with a reason, and hands the work on. Self-hosted release candidate."
     />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://culva.dev/" />
+    <link rel="alternate" hreflang="en" href="https://culva.dev/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://culva.dev/zh/" />
+    <link rel="alternate" hreflang="x-default" href="https://culva.dev/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Culva.dev" />
-    <meta property="og:title" content="Culva.dev — Culva and Culva Ledger Governed Long-Term Memory" />
-    <meta property="og:description" content="Official information about Culva and Culva Ledger: governed long-term memory for AI agents, integration boundaries, evidence, benchmarks, and pricing." />
+    <meta property="og:title" content="Culva Ledger — evidence-gated memory for agents" />
+    <meta
+      property="og:description"
+      content="Memory that survives the session, an evidence gate that refuses instead of guessing, and a handoff envelope. Culva Ledger 1.1.0rc3, self-hosted release candidate."
+    />
     <meta property="og:url" content="https://culva.dev/" />
     <meta property="og:image" content="https://culva.dev/orbit-light-transparent.png" />
     <meta property="og:image:width" content="480" />
     <meta property="og:image:height" content="227" />
     <meta property="og:image:alt" content="Culva Ledger" />
+    <meta property="og:locale" content="en" />
+    <meta property="og:locale:alternate" content="zh_CN" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Culva.dev — Culva and Culva Ledger Governed Long-Term Memory" />
-    <meta name="twitter:description" content="Official information about Culva and Culva Ledger, governed long-term memory for AI agents." />
+    <meta name="twitter:title" content="Culva Ledger — evidence-gated memory for agents" />
+    <meta name="twitter:description" content="Memory that survives the session, and refuses when nothing supports the answer." />
     <meta name="twitter:image" content="https://culva.dev/orbit-light-transparent.png" />
     <script type="application/ld+json">
       {
@@ -33,9 +47,7 @@
             "name": "Veridical Tech, Inc.",
             "url": "https://culva.dev/",
             "logo": "https://culva.dev/orbit-light-transparent.png",
-            "sameAs": [
-              "https://github.com/culva-dev"
-            ]
+            "sameAs": ["https://github.com/culva-dev"]
           },
           {
             "@type": "Brand",
@@ -43,12 +55,7 @@
             "name": "Culva",
             "alternateName": ["Culva", "StellarPath Memory Operating System"],
             "url": "https://culva.dev/",
-            "sameAs": [
-              "https://huggingface.co/culva",
-              "https://x.com/CulvaDev",
-              "https://www.youtube.com/@CulvaDev",
-              "https://www.reddit.com/user/Culva/"
-            ]
+            "sameAs": ["https://github.com/culva-dev", "https://x.com/CulvaDev"]
           },
           {
             "@type": "WebSite",
@@ -67,7 +74,7 @@
             "applicationCategory": "DeveloperApplication",
             "operatingSystem": "Web",
             "url": "https://culva.dev/",
-            "description": "The Culva product: memory with an evidence gate that refuses instead of guessing, handoff between agents, deterministic compression, provenance, and signed audit trails. Current release 1.1.0rc3, a self-hosted release candidate.",
+            "description": "Memory for AI agents with an evidence gate that answers with a stored source or refuses with a reason, deterministic context compression, and a sealed handoff envelope. Current release 1.1.0rc3, a self-hosted release candidate.",
             "brand": { "@id": "https://culva.dev/#culva" },
             "publisher": { "@id": "https://culva.dev/#organization" },
             "isPartOf": { "@id": "https://culva.dev/#website" },
@@ -77,8 +84,8 @@
             "@type": "WebPage",
             "@id": "https://culva.dev/#webpage",
             "url": "https://culva.dev/",
-            "name": "Culva.dev — Culva and Culva Ledger Governed Long-Term Memory",
-            "description": "Official information about Culva and Culva Ledger, governed long-term memory for AI agents.",
+            "name": "Culva Ledger — evidence-gated memory for agents",
+            "description": "Evidence-gated memory, continuity and official Culva information.",
             "isPartOf": { "@id": "https://culva.dev/#website" },
             "about": [
               { "@id": "https://culva.dev/#culva" },
@@ -92,89 +99,89 @@
     <link rel="icon" type="image/webp" href="/orbit-mark-light.webp" />
   </head>
   <body>
-    <div id="root">
-      <div class="min-h-screen bg-background text-foreground">
-        <header class="border-b border-border bg-background">
-          <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-            <a href="/" aria-label="Culva.dev home" class="font-semibold">Culva.dev</a>
-            <nav aria-label="Primary navigation" class="flex items-center gap-5 text-sm">
-              <a href="/enterprise">Enterprise</a>
-              <a href="https://docs.spmos.ai/architecture">Definitions</a>
-              <a href="https://docs.spmos.ai/integrations">Integrations</a>
-              <a href="https://github.com/culva-dev/culva-official/blob/main/publications/2026-08-23/technical-report-en.md">Report</a>
-              <a href="https://docs.spmos.ai/">Docs</a>
-            </nav>
-          </div>
-        </header>
-        <main>
-          <section class="mx-auto max-w-4xl px-6 pb-20 pt-24 text-center">
-            <p class="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              Culva.dev · 1.1.0rc3 · self-hosted release candidate
+    <div class="gate-page" id="root">
+      <!-- Static fallback: the same claims, readable without JavaScript. -->
+      <header class="border-b border-[var(--gate-line)]">
+        <div class="mx-auto flex max-w-[1180px] items-center justify-between px-5 py-4">
+          <a href="/" aria-label="Culva.dev home" class="gate-display">Culva Ledger</a>
+          <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-4 text-[0.8125rem]">
+            <a href="#law">The law</a>
+            <a href="#memory">Memory</a>
+            <a href="#evidence">Evidence</a>
+            <a href="#continuity">Continuity</a>
+            <a href="#install">Install</a>
+            <a href="/zh/" hreflang="zh-Hans">中文</a>
+          </nav>
+        </div>
+      </header>
+      <main>
+        <section class="mx-auto max-w-[1180px] px-5 pb-16 pt-16">
+          <p class="gate-label">Culva Ledger · 1.1.0rc3 · self-hosted release candidate</p>
+          <h1 class="gate-display mt-6 max-w-[18ch] text-[2.6rem]">
+            A false memory is worse <span class="gate-accent">than no memory.</span>
+          </h1>
+          <p class="mt-6 max-w-[38ch] text-[0.9375rem] leading-[1.75] text-[var(--gate-muted)]">
+            Culva Ledger gives an agent memory that survives the session, an evidence gate that
+            answers with the stored source or refuses with a reason, and a handoff envelope so the
+            next agent starts from what the last one proved.
+          </p>
+
+          <h2 class="gate-display mt-16 text-[1.6rem]" id="law">
+            Memory is cheap now. Trusting it is not.
+          </h2>
+          <ol class="mt-4 max-w-[60ch] list-decimal space-y-2 pl-5 text-[0.9375rem] leading-[1.75]">
+            <li><strong>Memory.</strong> The agent stops forgetting the work.</li>
+            <li><strong>Evidence.</strong> It knows what the claim rests on, and refuses when nothing supports it.</li>
+            <li><strong>Continuity.</strong> Another agent picks the work up.</li>
+          </ol>
+
+          <h2 class="gate-display mt-12 text-[1.4rem]" id="memory">Deterministic context compression</h2>
+          <p class="mt-3 max-w-[60ch] text-[0.9375rem] leading-[1.75] text-[var(--gate-muted)]">
+            Recall is a fenced retrieval path: candidates from vector and lexical search, narrowed
+            over at most three rounds, delivered as compressed context with every item still
+            traceable to its source version.
+          </p>
+
+          <h2 class="gate-display mt-12 text-[1.4rem]" id="evidence">Evidence-gated recall</h2>
+          <p class="mt-3 max-w-[60ch] text-[0.9375rem] leading-[1.75] text-[var(--gate-muted)]">
+            The gate fails closed. When nothing survives admission the memory path returns
+            <code>UNKNOWN</code> with a reason — <code>no_candidate</code> or
+            <code>no_semantic_support</code> — and injects nothing.
+          </p>
+
+          <h2 class="gate-display mt-12 text-[1.4rem]" id="continuity">Handoff is a document</h2>
+          <p class="mt-3 max-w-[60ch] text-[0.9375rem] leading-[1.75] text-[var(--gate-muted)]">
+            A case envelope seals the state of the work at a version: artifacts, failed attempts,
+            decisions and their evidence. It verifies offline, without an account.
+          </p>
+
+          <h2 class="gate-display mt-12 text-[1.4rem]" id="install">Install</h2>
+          <pre class="gate-code mt-3 max-w-[60ch] p-3"><code>git clone https://github.com/culva-dev/culva-lite &amp;&amp; cd culva-lite
+bin/culva-local init &amp;&amp; bin/culva-local up
+bin/culva-local demo</code></pre>
+
+          <section id="official-facts" class="mt-14 border-t border-[var(--gate-line)] pt-8">
+            <h2 class="gate-display text-[1.3rem]">Official identity</h2>
+            <p class="mt-3 max-w-[60ch] text-[0.875rem] leading-[1.75] text-[var(--gate-muted)]">
+              Culva is the brand and the system; Culva Ledger is the product; <span class="whitespace-nowrap">StellarPath Memory Operating System</span> is the formal long name. Culva is not an abbreviation, and neither is
+              Culva Ledger. Developed by Veridical Tech, Inc.
             </p>
-            <h1 class="mx-auto mt-7 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl md:text-6xl">
-              A false memory is worse than no memory
-            </h1>
-            <p class="mx-auto mt-7 max-w-3xl text-lg font-medium leading-8 text-foreground/80">
-              The verifiable memory foundation for AI agents — every refusal tells you why.
-            </p>
-            <p class="mx-auto mt-4 max-w-3xl text-base leading-7 text-muted-foreground">
-              Culva Ledger gives individuals a memory companion that refuses to invent, and organizations the governed kernel of their memory layer — every recall carries evidence, every forwarded request leaves a signed receipt.
-            </p>
-            <div class="mx-auto mt-10 max-w-3xl space-y-4 text-left text-base leading-7 text-muted-foreground">
-              <p><strong>Culva</strong>—StellarPath Memory Operating System—is the governed long-term-memory system developed by Veridical Tech, Inc.</p>
-              <p><strong>Culva.dev</strong> is the official website and canonical public source of Culva.</p>
-              <p><strong>Culva Ledger</strong> is the Culva product: memory with an evidence gate that refuses instead of guessing, and handoff between agents.</p>
-            </div>
-            <div class="mx-auto mt-12 max-w-3xl text-left">
-              <h2 class="text-2xl font-semibold tracking-tight">Core capabilities</h2>
-              <ul class="mt-4 space-y-2 text-sm leading-6 text-muted-foreground">
-                <li>Evidence-gated recall with explicit refusal when memory cannot support an answer.</li>
-                <li>Deterministic context compression — zero LLM calls in compression. Deep evidence review runs on Culva-operated models, never your provider; your provider is only called to generate the answer, and only that call appears as provider tokens on your receipt.</li>
-                <li>Provenance, tenant and namespace controls, deletion evidence, and signed request receipts.</li>
-                <li>Hosted Provider Proxy, Local Proxy, and MCP integration boundaries.</li>
-                <li>Memory that evolves: when a preference, configuration, or decision changes, Culva records the current state and keeps the earlier state as history — nothing is silently overwritten.</li>
-                <li>Organization-wide memory: isolated per-end-user partitions, source-ranked recall, change history, and signed deletion receipts — independent of any single agent or application. <a class="underline decoration-border underline-offset-4" href="/enterprise">Enterprise memory foundation ↗</a></li>
-                <li>Owner control: correct a source without losing the old text, rate what helped, and promote or reject lessons distilled from a finished session.</li>
-                <li>Hand-off: teams, presence heartbeats, case artifacts and a case timeline, plus narrower delegated keys confined to a team's partitions.</li>
-                <li>Multilingual recall: a question asked in another language than the memory is restated additively, and an existing-but-empty partition says so (`PARTITION_EMPTY`) instead of pretending nothing matched.</li>
-                <li>Capture channel: every source records whether it arrived through the proxy, the ingest API or MCP, and the source list returns it.</li>
-                <li>Adapters instead of lock-in: an evidence connector for CRM-style feeds, lifecycle webhooks, OpenViking and CowAgent bridge adapters, and Python, TypeScript and LangChain clients.</li>
-                <li>Run it yourself: Culva Personal with local embeddings, loopback-only ports and no control plane.</li>
-              </ul>
-            </div>
+            <ul class="mt-4 flex flex-wrap gap-4 text-[0.8125rem]">
+              <li><a href="/ai-memory">LLM memory guide</a></li>
+              <li><a href="https://docs.culva.dev/architecture">Architecture</a></li>
+              <li><a href="https://docs.culva.dev/integrations">Integration boundaries</a></li>
+              <li>
+                <a href="https://github.com/culva-dev/culva-official/blob/main/publications/2026-08-23/technical-report-en.md">Technical report</a>
+              </li>
+            </ul>
           </section>
-          <section id="official-facts" class="border-t border-border bg-background">
-            <div class="mx-auto grid max-w-6xl gap-8 px-6 py-14 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-start">
-              <div>
-                <p class="font-mono text-xs uppercase tracking-[0.28em] text-muted-foreground">Official reference</p>
-                <h2 class="mt-4 max-w-[20ch] text-2xl font-semibold leading-[1.16] tracking-[-0.035em]">
-                  Culva, Culva.dev, and Culva Ledger
-                </h2>
-              </div>
-              <div class="max-w-3xl">
-                <p class="text-sm leading-6 text-muted-foreground">
-                  Culva—StellarPath Memory Operating System—is the governed long-term-memory system. Culva.dev is its official website. Culva Ledger is the Culva product: memory with an evidence gate that refuses instead of guessing, and handoff between agents.
-                </p>
-                <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-                  <p class="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
-                    Current release · Culva Ledger · 1.1.0rc3 · self-hosted release candidate
-                  </p>
-                  <div class="flex flex-wrap items-center gap-5 font-mono text-[0.6875rem] uppercase tracking-[0.14em]">
-                    <a class="text-muted-foreground underline decoration-border underline-offset-4" href="/ai-memory">LLM memory guide ↗</a>
-                    <a class="underline decoration-border underline-offset-4" href="https://docs.spmos.ai/architecture">Official definitions ↗</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-        </main>
-        <footer class="border-t border-border bg-background">
-          <div class="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-            <p>Culva is developed by Veridical Tech, Inc., a Delaware C corporation.</p>
-            <p>Culva.dev · Culva · StellarPath Memory Operating System</p>
-          </div>
-        </footer>
-      </div>
+        </section>
+      </main>
+      <footer class="border-t border-[var(--gate-line)]">
+        <div class="mx-auto max-w-[1180px] px-5 py-6 text-[0.75rem] text-[var(--gate-muted)]">
+          © 2026 Veridical Tech, Inc. All rights reserved.
+        </div>
+      </footer>
     </div>
     <script type="module" src="/main.tsx"></script>
   </body>

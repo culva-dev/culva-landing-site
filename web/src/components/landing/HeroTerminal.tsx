@@ -4,7 +4,7 @@ import { Check, Copy } from "lucide-react";
 const SCENES = [
   {
     request:
-      "curl https://api.spmos.ai/v1/chat/completions \n" +
+      "curl https://api.culva.dev/v1/chat/completions \n" +
       '  -H "Authorization: Bearer $CULVA_API_KEY" \n' +
       '  -d \'{"model":"deepseek-chat","messages":[...]}\'',
     status: 200,
@@ -20,7 +20,7 @@ const SCENES = [
   },
   {
     request:
-      "curl https://api.spmos.ai/v1/chat/completions \n" +
+      "curl https://api.culva.dev/v1/chat/completions \n" +
       '  -H "Authorization: Bearer $CULVA_API_KEY" \n' +
       '  -d \'{"model":"gpt-5.6","messages":[{"role":"user",\n' +
       '    "content":"max dosage of compound XJ-4?"}]}\'',
@@ -36,7 +36,7 @@ const SCENES = [
   },
   {
     request:
-      "curl -X POST https://api.spmos.ai/v2/purge \n" +
+      "curl -X POST https://api.culva.dev/v2/purge \n" +
       '  -H "Authorization: Bearer $CULVA_API_KEY" \n' +
       '  -d \'{"source_id":"doc-4821"}\'',
     status: 200,
@@ -166,7 +166,7 @@ export function HeroTerminal() {
           <span className="h-2.5 w-2.5 rounded-full bg-[#525252]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#737373]" />
           <span className="ml-3 font-mono text-xs text-[#8a8a8a]">
-            api.spmos.ai — memory on, provider proxy
+            api.culva.dev — memory on, provider proxy
           </span>
         </div>
         <button

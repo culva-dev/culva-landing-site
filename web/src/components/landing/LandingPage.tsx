@@ -24,14 +24,14 @@ const NAV = [
   { id: "pricing", label: "Pricing" },
 ] as const;
 
-const DOCS_URL = "https://docs.spmos.ai";
+const DOCS_URL = "https://docs.culva.dev";
 const PRIVACY_URL = `${DOCS_URL}/privacy`;
 const TERMS_URL = `${DOCS_URL}/terms`;
 
 // The console owns auth and the dashboard. The landing is static and must never
 // render its own login page. app.culva.dev is the canonical name and takes over
 // once its DNS is delegated; the console answers on the SPMOS host until then.
-const APP_URL = "https://app.spmos.ai";
+const APP_URL = "https://app.culva.dev";
 const AUTH_URL = `${APP_URL}/auth`;
 const CONSOLE_URL = `${APP_URL}/dashboard`;
 const PUBLIC_ASSET_REVISION = "20260820.1";
