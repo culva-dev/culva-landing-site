@@ -24,13 +24,14 @@ const NAV = [
   { id: "pricing", label: "Pricing" },
 ] as const;
 
-const DOCS_URL = "https://docs.culva.dev";
+const DOCS_URL = "https://docs.spmos.ai";
 const PRIVACY_URL = `${DOCS_URL}/privacy`;
 const TERMS_URL = `${DOCS_URL}/terms`;
 
-// Console (app.culva.dev) owns auth and the dashboard. The landing is static
-// and must never render its own login page.
-const APP_URL = "https://app.culva.dev";
+// The console owns auth and the dashboard. The landing is static and must never
+// render its own login page. app.culva.dev is the canonical name and takes over
+// once its DNS is delegated; the console answers on the SPMOS host until then.
+const APP_URL = "https://app.spmos.ai";
 const AUTH_URL = `${APP_URL}/auth`;
 const CONSOLE_URL = `${APP_URL}/dashboard`;
 const PUBLIC_ASSET_REVISION = "20260820.1";
@@ -66,7 +67,7 @@ const FOOTER_GROUPS = [
       },
       { label: "Docs", href: DOCS_URL, external: true },
       { label: "Console", href: CONSOLE_URL },
-      { label: "Contact", href: "mailto:contact@culva.dev" },
+      { label: "Contact", href: "mailto:contact@culva.dev,contact@spmos.ai" },
     ],
   },
   {
@@ -809,7 +810,7 @@ function PricingSection() {
                 ))}
               </ul>
               <a
-                href={tier.code === "enterprise" ? "mailto:contact@culva.dev" : AUTH_URL}
+                href={tier.code === "enterprise" ? "mailto:contact@culva.dev,contact@spmos.ai" : AUTH_URL}
                 className={`rounded-full px-4 py-2 text-center text-sm font-medium transition-opacity hover:opacity-85 ${
                   tier.featured
                     ? "bg-[#fafafa] text-[#0a0a0a]"

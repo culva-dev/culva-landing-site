@@ -89,8 +89,8 @@ for (const retired of ["Culva-Polaris", "Culva Polaris", "Culvaai", "SPM"]) {
 
 for (const destination of [
   "/ai-memory",
-  "https://docs.culva.dev/architecture",
-  "https://docs.culva.dev/integrations",
+  "https://docs.spmos.ai/architecture",
+  "https://docs.spmos.ai/integrations",
   "https://github.com/culva-dev/culva-official/blob/main/publications/2026-08-23/technical-report-en.md",
 ]) {
   assert(body.includes(`href="${destination}"`), `initial navigation is missing ${destination}`);
@@ -200,11 +200,11 @@ for (const spec of localizedPageSpecs) {
   }
   for (const destination of [
     "https://culva.dev/",
-    "https://docs.culva.dev/architecture",
-    "https://docs.culva.dev/integrations",
+    "https://docs.spmos.ai/architecture",
+    "https://docs.spmos.ai/integrations",
     "https://github.com/culva-dev/culva-official/blob/main/publications/2026-08-23/technical-report-en.md",
-    "https://docs.culva.dev/memory",
-    "https://docs.culva.dev/security",
+    "https://docs.spmos.ai/memory",
+    "https://docs.spmos.ai/security",
   ]) {
     assert(
       localizedBody.includes(`href="${destination}"`),
