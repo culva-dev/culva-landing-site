@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 const BRAND_ASSET_REVISION = "20260822.1";
 
 /**
- * SPM (StellarPath Memory Operating System) brand assets.
+ * Culva (StellarPath Memory Operating System) brand assets.
  *
  * Sources (from the delivered logo pack):
  *   public/orbit-light-transparent.webp — transparent full lockup for light surfaces
@@ -14,7 +14,7 @@ const BRAND_ASSET_REVISION = "20260822.1";
 
 export function LogoMark({
   className,
-  title = "SPM — StellarPath Memory Operating System",
+  title = "Culva — StellarPath Memory Operating System",
   tone = "light",
 }: {
   className?: string;
@@ -38,7 +38,7 @@ export function LogoMark({
   );
 }
 
-/** Nav lockup: orbit mark + SPM wordmark (crisp at small sizes). */
+/** Nav lockup: orbit mark + Culva wordmark (crisp at small sizes). */
 export function Logo({
   className,
   tone = "light",
@@ -64,14 +64,14 @@ export function Logo({
               ? `/orbit-wordmark-light.webp?v=${BRAND_ASSET_REVISION}`
               : `/orbit-wordmark-dark.webp?v=${BRAND_ASSET_REVISION}`
           }
-          alt="SPM"
+          alt="Culva"
           width={384}
           height={91}
           decoding="async"
           className={cn("w-auto object-contain", workspace ? "h-6" : "h-5")}
         />
         {withSubtitle && (
-          // Sized so the subtitle never outruns the SPM wordmark above it
+          // Sized so the subtitle never outruns the Culva wordmark above it
           // (25 chars x 0.6em ≈ 82px at 5.5px, wordmark ≈ 85px wide).
           <span
             className={cn(
@@ -87,7 +87,7 @@ export function Logo({
   );
 }
 
-/** Full delivered lockup: orbit + SPM + StellarPath Memory Operating System subtitle. */
+/** Full delivered lockup: orbit + Culva + StellarPath Memory Operating System subtitle. */
 export function LogoLockup({
   className,
   tone = "light",
@@ -102,7 +102,7 @@ export function LogoLockup({
           ? `/orbit-light-transparent.webp?v=${BRAND_ASSET_REVISION}`
           : `/orbit_dark_upscaled.webp?v=${BRAND_ASSET_REVISION}`
       }
-      alt="SPM — StellarPath Memory Operating System"
+      alt="Culva — StellarPath Memory Operating System"
       width={480}
       height={227}
       decoding="async"

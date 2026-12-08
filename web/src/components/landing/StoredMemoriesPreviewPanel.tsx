@@ -40,7 +40,7 @@ export function StoredMemoriesPreviewPanel() {
           <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7f7f7f]">Stored memories</p>
           <h3 className="mt-1.5 text-2xl font-semibold tracking-[-0.035em]">The authoritative record, not the index</h3>
           <p className="mt-1.5 max-w-2xl text-[11px] leading-4 text-[#696969]">
-            View the data sources and memory extraction jobs imported into SPM for this tenant.
+            View the data sources and memory extraction jobs imported into Culva for this tenant.
           </p>
         </div>
         <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#d8d8d8] bg-white px-2.5 py-1 font-mono text-[8px] text-[#686868]">

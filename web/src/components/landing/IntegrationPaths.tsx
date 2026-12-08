@@ -2,9 +2,9 @@ import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/landing/Reveal";
 
-const LOCAL_PROXY_SOURCE_URL = "https://github.com/VeridicalTech/spm-local-proxy";
-const LOCAL_PROXY_DOCS_URL = "https://docs.spmos.ai/local-proxy";
-const MCP_DOCS_URL = "https://docs.spmos.ai/mcp";
+const LOCAL_PROXY_SOURCE_URL = "https://github.com/culva-dev/culva-local-proxy";
+const LOCAL_PROXY_DOCS_URL = "https://docs.culva.dev/local-proxy";
+const MCP_DOCS_URL = "https://docs.culva.dev/mcp";
 
 type Stage = {
   name: string;
@@ -15,17 +15,17 @@ type Stage = {
 const PATHS = [
   {
     name: "Hosted Provider Proxy",
-    summary: "SPM operates both the provider request path and the governed memory plane",
+    summary: "Culva operates both the provider request path and the governed memory plane",
     stages: [
       { name: "Client", detail: "request" },
-      { name: "SPM hosted proxy", detail: "credential · routing", connector: "bidirectional" },
+      { name: "Culva hosted proxy", detail: "credential · routing", connector: "bidirectional" },
       { name: "Memory plane", detail: "recall · gate · compress" },
       { name: "Provider", detail: "inference" },
       { name: "Receipt", detail: "usage · audit · ingest" },
     ],
     credential: "Held by the hosted service for provider forwarding",
-    traffic: "Provider traffic passes through SPM",
-    operation: "SPM operates proxy and memory",
+    traffic: "Provider traffic passes through Culva",
+    operation: "Culva operates proxy and memory",
   },
   {
     name: "Local Proxy",
@@ -35,11 +35,11 @@ const PATHS = [
       { name: "Local proxy", detail: "key stays local" },
       { name: "Provider", detail: "model traffic", connector: "separate" },
       { name: "Local proxy", detail: "memory calls", connector: "bidirectional" },
-      { name: "SPM memory plane", detail: "recall · gate · compress" },
+      { name: "Culva memory plane", detail: "recall · gate · compress" },
     ],
-    credential: "Stays on the local machine and is never sent to SPM",
-    traffic: "Model traffic bypasses SPM; memory traffic does not",
-    operation: "You operate the proxy; SPM operates memory",
+    credential: "Stays on the local machine and is never sent to Culva",
+    traffic: "Model traffic bypasses Culva; memory traffic does not",
+    operation: "You operate the proxy; Culva operates memory",
   },
   {
     name: "MCP",
@@ -48,11 +48,11 @@ const PATHS = [
       { name: "Application", detail: "model request" },
       { name: "Provider", detail: "model traffic + key", connector: "separate" },
       { name: "Application", detail: "memory tool call", connector: "bidirectional" },
-      { name: "SPM MCP tools", detail: "remember · recall · read · delete · sessions · skills · teams" },
+      { name: "Culva MCP tools", detail: "remember · recall · read · delete · sessions · skills · teams" },
     ],
     credential: "Remains inside your application or provider SDK",
     traffic: "Inference and memory calls remain separate",
-    operation: "You orchestrate both paths; SPM operates memory",
+    operation: "You orchestrate both paths; Culva operates memory",
   },
 ] as const satisfies readonly {
   name: string;

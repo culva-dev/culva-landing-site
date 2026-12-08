@@ -22,7 +22,7 @@ export function LandingHeader({ consoleUrl, docsUrl, navigation }: LandingHeader
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="/" className="shrink-0" aria-label="SPMOS.ai home">
+        <a href="/" className="shrink-0" aria-label="Culva.dev home">
           <LogoLockup className="h-10 sm:h-12" />
         </a>
 

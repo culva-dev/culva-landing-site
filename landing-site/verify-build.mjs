@@ -62,9 +62,9 @@ assert(notFoundBody.includes("The requested page does not exist."), "404.html co
 assert(notFoundBody.includes('href="/"'), "404.html must link to the homepage");
 
 for (const entity of [
-  "SPM",
-  "SPMOS.ai",
-  "SPM-Polaris",
+  "Culva",
+  "Culva.dev",
+  "Culva-Polaris",
   "StellarPath Memory Operating System",
 ]) {
   assert(body.includes(entity), `initial body HTML is missing ${entity}`);
@@ -80,9 +80,9 @@ for (const phrase of [
 
 for (const destination of [
   "/ai-memory",
-  "https://docs.spmos.ai/architecture",
-  "https://docs.spmos.ai/integrations",
-  "https://github.com/VeridicalTech/spmos-official/blob/main/publications/2026-08-23/technical-report-en.md",
+  "https://docs.culva.dev/architecture",
+  "https://docs.culva.dev/integrations",
+  "https://github.com/culva-dev/culva-official/blob/main/publications/2026-08-23/technical-report-en.md",
 ]) {
   assert(body.includes(`href="${destination}"`), `initial navigation is missing ${destination}`);
 }
@@ -97,17 +97,17 @@ assert(
 );
 
 assert(
-  document.includes('<link rel="canonical" href="https://spmos.ai/"'),
+  document.includes('<link rel="canonical" href="https://culva.dev/"'),
   "homepage self-canonical is missing",
 );
 assert(!document.includes('src="/main.tsx"'), "production HTML still references the source entry");
 
 const languageAlternates = [
-  ["en", "https://spmos.ai/ai-memory"],
-  ["zh-Hans", "https://spmos.ai/zh/ai-memory"],
-  ["ja", "https://spmos.ai/ja/ai-memory"],
-  ["fr", "https://spmos.ai/fr/memoire-llm"],
-  ["x-default", "https://spmos.ai/ai-memory"],
+  ["en", "https://culva.dev/ai-memory"],
+  ["zh-Hans", "https://culva.dev/zh/ai-memory"],
+  ["ja", "https://culva.dev/ja/ai-memory"],
+  ["fr", "https://culva.dev/fr/memoire-llm"],
+  ["x-default", "https://culva.dev/ai-memory"],
 ];
 
 const localizedPageSpecs = [
@@ -115,7 +115,7 @@ const localizedPageSpecs = [
     file: "ai-memory.html",
     lang: "en",
     currentHref: "/ai-memory",
-    canonical: "https://spmos.ai/ai-memory",
+    canonical: "https://culva.dev/ai-memory",
     phrases: [
       "LLM memory system",
       "Precise or fast memory recall",
@@ -127,21 +127,21 @@ const localizedPageSpecs = [
     file: "zh/ai-memory.html",
     lang: "zh-Hans",
     currentHref: "/zh/ai-memory",
-    canonical: "https://spmos.ai/zh/ai-memory",
+    canonical: "https://culva.dev/zh/ai-memory",
     phrases: ["LLM 记忆系统", "精确召回 / 快速记忆召回", "节省 Token", "抑制 LLM 幻觉"],
   },
   {
     file: "ja/ai-memory.html",
     lang: "ja",
     currentHref: "/ja/ai-memory",
-    canonical: "https://spmos.ai/ja/ai-memory",
+    canonical: "https://culva.dev/ja/ai-memory",
     phrases: ["LLMメモリシステム", "高精度・高速なメモリ想起", "トークン削減", "ハルシネーションを抑制"],
   },
   {
     file: "fr/memoire-llm.html",
     lang: "fr",
     currentHref: "/fr/memoire-llm",
-    canonical: "https://spmos.ai/fr/memoire-llm",
+    canonical: "https://culva.dev/fr/memoire-llm",
     phrases: ["système de mémoire pour LLM", "Rappel précis ou rapide", "Réduire les tokens", "Réduire les hallucinations"],
   },
 ];
@@ -190,12 +190,12 @@ for (const spec of localizedPageSpecs) {
     assert(localizedBody.includes(phrase), `${spec.file} body is missing ${phrase}`);
   }
   for (const destination of [
-    "https://spmos.ai/",
-    "https://docs.spmos.ai/architecture",
-    "https://docs.spmos.ai/integrations",
-    "https://github.com/VeridicalTech/spmos-official/blob/main/publications/2026-08-23/technical-report-en.md",
-    "https://docs.spmos.ai/memory",
-    "https://docs.spmos.ai/security",
+    "https://culva.dev/",
+    "https://docs.culva.dev/architecture",
+    "https://docs.culva.dev/integrations",
+    "https://github.com/culva-dev/culva-official/blob/main/publications/2026-08-23/technical-report-en.md",
+    "https://docs.culva.dev/memory",
+    "https://docs.culva.dev/security",
   ]) {
     assert(
       localizedBody.includes(`href="${destination}"`),
@@ -223,7 +223,7 @@ for (const spec of localizedPageSpecs) {
 const enterpriseDocument = await readText("enterprise.html");
 const enterpriseBody = bodyWithoutScripts(enterpriseDocument, "enterprise.html");
 assert(
-  enterpriseDocument.includes('<link rel="canonical" href="https://spmos.ai/enterprise"'),
+  enterpriseDocument.includes('<link rel="canonical" href="https://culva.dev/enterprise"'),
   "enterprise.html self-canonical is missing",
 );
 for (const stylesheet of ["/geo.css", "/enterprise.css", "/geo-footer.css"]) {
@@ -270,7 +270,7 @@ for (const asset of new Set(localAssets)) {
 
 const robots = await readText("robots.txt");
 assert(!robots.toLowerCase().includes("<html"), "robots.txt contains HTML");
-assert(robots.includes("Sitemap: https://spmos.ai/sitemap.xml"), "robots sitemap is missing");
+assert(robots.includes("Sitemap: https://culva.dev/sitemap.xml"), "robots sitemap is missing");
 
 const headers = await readText("_headers");
 assert(
@@ -282,9 +282,9 @@ assert(
 
 const sitemap = await readText("sitemap.xml");
 assert(sitemap.startsWith("<?xml"), "sitemap.xml is not XML");
-assert(sitemap.includes("<loc>https://spmos.ai/</loc>"), "homepage is missing from sitemap.xml");
+assert(sitemap.includes("<loc>https://culva.dev/</loc>"), "homepage is missing from sitemap.xml");
 assert(
-  sitemap.includes("<loc>https://spmos.ai/enterprise</loc>"),
+  sitemap.includes("<loc>https://culva.dev/enterprise</loc>"),
   "enterprise page is missing from sitemap.xml",
 );
 for (const spec of localizedPageSpecs) {
@@ -301,7 +301,7 @@ for (const [hreflang, href] of languageAlternates) {
 }
 
 const llms = await readText("llms.txt");
-for (const entity of ["SPM", "SPMOS.ai", "SPM-Polaris", "StellarPath Memory Operating System"]) {
+for (const entity of ["Culva", "Culva.dev", "Culva-Polaris", "StellarPath Memory Operating System"]) {
   assert(llms.includes(entity), `llms.txt is missing ${entity}`);
 }
 for (const spec of localizedPageSpecs) {

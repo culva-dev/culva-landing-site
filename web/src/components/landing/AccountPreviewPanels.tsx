@@ -71,7 +71,7 @@ function BillingPanel() {
         <PanelIntro
           eyebrow="Plans & billing"
           title="Memory usage, separated from inference"
-          body="Bring your own provider and keep its inference bill. SPM charges only for governed memory and context infrastructure — never a markup on your model usage."
+          body="Bring your own provider and keep its inference bill. Culva charges only for governed memory and context infrastructure — never a markup on your model usage."
         />
         <div className="inline-flex w-fit shrink-0 rounded-md border border-[#dedede] bg-white p-1" aria-label="Billing cycle preview">
           {(["monthly", "annual"] as const).map((option) => (
@@ -158,7 +158,7 @@ function ProfilePanel() {
         </div>
         <dl className="divide-y divide-[#ececec]">
           {[
-            ["Email", "preview@spmos.ai"],
+            ["Email", "preview@culva.dev"],
             ["Display name", "Preview operator"],
             ["Username", "—"],
           ].map(([label, value]) => (
@@ -292,7 +292,7 @@ function ProvidersSettings() {
         <div>
           <p className="text-[10px] font-semibold">Provider channels</p>
           <p className="mt-0.5 max-w-lg text-[8px] leading-3.5 text-[#858585]">
-            Configure provider connections from SPM's pinned LiteLLM catalog. Credentials are encrypted in Vault and
+            Configure provider connections from Culva's pinned LiteLLM catalog. Credentials are encrypted in Vault and
             are never shown again.
           </p>
         </div>
@@ -336,7 +336,7 @@ function MemorySettings() {
     <section className="rounded-lg border border-[#d8d8d8] bg-white">
       <div className="border-b border-[#e5e5e5] px-4 py-3">
         <p className="text-[10px] font-semibold">Memory preferences</p>
-        <p className="mt-0.5 text-[8px] text-[#858585]">What SPM keeps, and how deep recall goes by default.</p>
+        <p className="mt-0.5 text-[8px] text-[#858585]">What Culva keeps, and how deep recall goes by default.</p>
       </div>
 
       <div className="border-b border-[#ececec] px-4 py-3">
@@ -421,7 +421,7 @@ function ProxySettings() {
         <p className="text-[10px] font-semibold">Proxy defaults</p>
         <p className="mt-0.5 max-w-lg text-[8px] leading-3.5 text-[#858585]">
           Defaults for hosted and local proxy requests. Per-request headers (
-          <code className="font-mono">x-spm-memory-mode</code>, <code className="font-mono">x-spm-compression-mode</code>)
+          <code className="font-mono">x-culva-memory-mode</code>, <code className="font-mono">x-culva-compression-mode</code>)
           still override these for a single request.
         </p>
       </div>

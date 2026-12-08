@@ -34,4 +34,4 @@ Disallow: /admin-bootstrap
 Disallow: /admin-reset
 Disallow: /admin/
 
-Sitemap: https://spmos.ai/sitemap.xml
+Sitemap: https://culva.dev/sitemap.xml

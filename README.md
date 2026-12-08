@@ -1,6 +1,6 @@
-# SPM-Polaris Landing Site (spmos.ai)
+# Culva-Polaris Landing Site (culva.dev)
 
-Standalone static build for the SPM-Polaris product site under the StellarPath Memory Operating System brand. It reuses the console's
+Standalone static build for the Culva-Polaris product site under the StellarPath Memory Operating System brand. It reuses the console's
 React components read-only through the `@` alias (`web/src`), mirrored here
 for source provenance; no backend or console code is included.
 
@@ -26,5 +26,5 @@ ln -s ../web/public public
 npx vite build      # outputs landing-site/dist/
 ```
 
-Deploy target: Cloudflare Pages project `spmos-landing` (custom domain
-`spmos.ai`), production branch `main`.
+Deploy target: Cloudflare Pages project `culva-landing` (custom domain
+`culva.dev`), production branch `main`.

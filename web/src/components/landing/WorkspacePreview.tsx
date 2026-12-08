@@ -31,7 +31,7 @@ export function WorkspacePreview() {
               </h2>
             </div>
             <p className="max-w-sm text-[13px] leading-5 text-[#9b9b9b] md:text-right">
-              A fixed, interactive view of the real SPM control plane. No production account data is
+              A fixed, interactive view of the real Culva control plane. No production account data is
               loaded into this preview.
             </p>
           </div>
@@ -46,7 +46,7 @@ export function WorkspacePreview() {
                 <span className="h-2 w-2 rounded-full bg-[#a0a0a0]" />
               </div>
               <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#707070] sm:text-[10px]">
-                Static product preview · SPM-Polaris
+                Static product preview · Culva-Polaris
               </span>
             </div>
 
@@ -165,7 +165,7 @@ function OverviewPanel() {
           <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7f7f7f]">Control plane</p>
           <h3 className="mt-1.5 text-2xl font-semibold tracking-[-0.035em]">Workspace overview</h3>
           <p className="mt-1.5 max-w-2xl text-[11px] leading-4 text-[#696969]">
-            Configure one provider, issue one SPM key, and send standard provider requests. Memory,
+            Configure one provider, issue one Culva key, and send standard provider requests. Memory,
             context construction, compression, and receipts stay behind the endpoint.
           </p>
         </div>
@@ -187,7 +187,7 @@ function OverviewPanel() {
             <div className="mt-4 flex items-center gap-1.5">
               {[
                 ["Provider", "Connected"],
-                ["SPM key", "Active"],
+                ["Culva key", "Active"],
                 ["Endpoint", "Ready"],
               ].map(([label, state], index) => (
                 <div key={label} className="contents">
@@ -203,7 +203,7 @@ function OverviewPanel() {
           <div className="p-4">
             <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#777777]">Memory ingest quota</p>
             <p className="mt-1 text-[8px] leading-3.5 text-[#8b8b8b]">
-              These counters move when SPM stores memory. Proxy requests are counted in token savings
+              These counters move when Culva stores memory. Proxy requests are counted in token savings
               and request receipts.
             </p>
             <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3">
@@ -229,7 +229,7 @@ function OverviewPanel() {
           <div className="mt-3 space-y-0.5">
             {[
               ["Connect a provider", "Your secret stays in the control-plane vault and is never written to memory.", true],
-              ["Create an SPM key", "Use the scoped key with api.spmos.ai instead of exposing provider credentials.", true],
+              ["Create an Culva key", "Use the scoped key with api.culva.dev instead of exposing provider credentials.", true],
               ["Send your first request", "OpenAI-compatible, Anthropic-compatible, and MCP entry points share the same memory.", false],
             ].map(([title, note, complete], index) => (
               <div key={String(title)} className="flex gap-2.5 rounded-md px-2 py-2 hover:shadow-[inset_2px_0_0_#111]">

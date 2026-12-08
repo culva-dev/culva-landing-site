@@ -157,7 +157,7 @@ export function MetricsBand() {
         <p className="mt-6 font-mono text-xs text-[var(--tertiary-foreground)]">
           Scope and limitations: {" "}
           <a
-            href="https://github.com/VeridicalTech/spmos-official/blob/main/publications/2026-08-23/technical-report-en.md"
+            href="https://github.com/culva-dev/culva-official/blob/main/publications/2026-08-23/technical-report-en.md"
             target="_blank"
             rel="noreferrer"
             className="underline decoration-border underline-offset-4 hover:decoration-foreground"

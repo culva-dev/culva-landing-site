@@ -24,23 +24,23 @@ const NAV = [
   { id: "pricing", label: "Pricing" },
 ] as const;
 
-const DOCS_URL = "https://docs.spmos.ai";
+const DOCS_URL = "https://docs.culva.dev";
 const PRIVACY_URL = `${DOCS_URL}/privacy`;
 const TERMS_URL = `${DOCS_URL}/terms`;
 
-// Console (app.spmos.ai) owns auth and the dashboard. The landing is static
+// Console (app.culva.dev) owns auth and the dashboard. The landing is static
 // and must never render its own login page.
-const APP_URL = "https://app.spmos.ai";
+const APP_URL = "https://app.culva.dev";
 const AUTH_URL = `${APP_URL}/auth`;
 const CONSOLE_URL = `${APP_URL}/dashboard`;
 const PUBLIC_ASSET_REVISION = "20260820.1";
 
 const OFFICIAL_CHANNELS = [
-  { label: "X", href: "https://x.com/SPMOSai", icon: "x" },
-  { label: "GitHub", href: "https://github.com/VeridicalTech", icon: "github" },
-  { label: "Hugging Face", href: "https://huggingface.co/spmos", icon: "huggingface" },
-  { label: "YouTube", href: "https://www.youtube.com/@SPMOSai", icon: "youtube" },
-  { label: "Reddit", href: "https://www.reddit.com/user/SPMOS/", icon: "reddit" },
+  { label: "X", href: "https://x.com/Culvaai", icon: "x" },
+  { label: "GitHub", href: "https://github.com/culva-dev", icon: "github" },
+  { label: "Hugging Face", href: "https://huggingface.co/culva", icon: "huggingface" },
+  { label: "YouTube", href: "https://www.youtube.com/@Culvaai", icon: "youtube" },
+  { label: "Reddit", href: "https://www.reddit.com/user/Culva/", icon: "reddit" },
 ] as const;
 
 const FOOTER_GROUPS = [
@@ -61,12 +61,12 @@ const FOOTER_GROUPS = [
       { label: "Enterprise", href: "/enterprise" },
       {
         label: "Local Proxy",
-        href: "https://docs.spmos.ai/local-proxy",
+        href: "https://docs.culva.dev/local-proxy",
         external: true,
       },
       { label: "Docs", href: DOCS_URL, external: true },
       { label: "Console", href: CONSOLE_URL },
-      { label: "Contact", href: "mailto:contact@spmos.ai" },
+      { label: "Contact", href: "mailto:contact@culva.dev" },
     ],
   },
   {
@@ -166,12 +166,12 @@ function HeroSection() {
         <Reveal eager delay={450}>
           <div className="mx-auto mt-14 max-w-4xl">
             <p className="text-base font-medium leading-7 tracking-[-0.01em] text-foreground/70">
-              Architecture and technology make SPM possible.
+              Architecture and technology make Culva possible.
             </p>
             <p className="mt-2 text-balance text-lg font-semibold leading-7 tracking-[-0.015em] text-foreground md:text-xl md:leading-8">
               Fighting for the next{" "}
               <span className="font-mono font-semibold tabular-nums tracking-[-0.03em]">0.01%</span> of
-              retrieval precision is why SPM exists.
+              retrieval precision is why Culva exists.
             </p>
           </div>
         </Reveal>
@@ -405,7 +405,7 @@ function IntegrationSection() {
 const CONTROL_PLANE = [
   "Accounts, sessions, organizations",
   "Tenants and memory namespaces",
-  "SPM API keys and hosted-proxy provider credentials",
+  "Culva API keys and hosted-proxy provider credentials",
   "Subscription, billing, usage metadata",
 ] as const;
 
@@ -434,10 +434,10 @@ function ArchitectureSection() {
       </Reveal>
       <div className="grid gap-4 md:grid-cols-2">
         <Reveal>
-          <PlaneCard title="Console plane" tag="app.spmos.ai" items={CONTROL_PLANE} dark={false} />
+          <PlaneCard title="Console plane" tag="app.culva.dev" items={CONTROL_PLANE} dark={false} />
         </Reveal>
         <Reveal delay={120}>
-          <PlaneCard title="Request plane" tag="api.spmos.ai" items={DATA_PLANE} dark />
+          <PlaneCard title="Request plane" tag="api.culva.dev" items={DATA_PLANE} dark />
         </Reveal>
       </div>
       <Reveal delay={200}>
@@ -809,7 +809,7 @@ function PricingSection() {
                 ))}
               </ul>
               <a
-                href={tier.code === "enterprise" ? "mailto:contact@spmos.ai" : AUTH_URL}
+                href={tier.code === "enterprise" ? "mailto:contact@culva.dev" : AUTH_URL}
                 className={`rounded-full px-4 py-2 text-center text-sm font-medium transition-opacity hover:opacity-85 ${
                   tier.featured
                     ? "bg-[#fafafa] text-[#0a0a0a]"
@@ -994,12 +994,12 @@ function SiteFooter() {
             {PRODUCT_RELEASE} · Hosted Proxy · Local Proxy · MCP
           </p>
           <div className="mt-5 max-w-[44ch] space-y-2 text-[0.8125rem] leading-6 tracking-[-0.006em] text-muted-foreground">
-            <p>SPMOS.ai is the official website of SPMOS.</p>
-            <p>SPM-Polaris is the current SPMOS product—a provider proxy with governed long-term memory for AI agents.</p>
+            <p>Culva.dev is the official website of Culva.</p>
+            <p>Culva-Polaris is the current Culva product—a provider proxy with governed long-term memory for AI agents.</p>
           </div>
           <div className="mt-auto max-w-[28rem] pt-7">
             <p className="flex h-11 items-center text-[0.8125rem] leading-6 tracking-[-0.006em] text-muted-foreground">
-              SPMOS is developed by Veridical Tech, Inc., a Delaware C corporation.
+              Culva is developed by Veridical Tech, Inc., a Delaware C corporation.
             </p>
           </div>
         </div>
@@ -1039,7 +1039,7 @@ function SiteFooter() {
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-center gap-2 px-6 py-5 font-mono text-[11px] leading-5 text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 Veridical Tech, Inc. All rights reserved.</span>
-          <span>{PUBLIC_BRAND_NAME} · SPMOS · StellarPath Memory Operating System</span>
+          <span>{PUBLIC_BRAND_NAME} · Culva · StellarPath Memory Operating System</span>
         </div>
       </div>
     </footer>

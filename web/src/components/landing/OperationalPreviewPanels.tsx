@@ -34,7 +34,7 @@ function RecallPanel() {
   const [tab, setTab] = useState<"playground" | "history">("playground");
   return (
     <div className="mx-auto max-w-4xl">
-      <PageIntro eyebrow="RECALL PLAYGROUND" title="Try SPM before the model sees it" body="Try SPM. Store a memory, ask a question, watch SPM pass or honestly refuse." />
+      <PageIntro eyebrow="RECALL PLAYGROUND" title="Try Culva before the model sees it" body="Try Culva. Store a memory, ask a question, watch Culva pass or honestly refuse." />
       <div className="mt-4 flex w-fit rounded-md border border-[#d8d8d8] bg-white p-0.5" role="tablist" aria-label="Recall views">
         {(["playground", "history"] as const).map((item) => (
           <button
@@ -81,7 +81,7 @@ function RecallPanel() {
             <div><p className="text-[11px] font-semibold">August 18.</p><p className="mt-1 text-[9px] leading-4 text-[#747474]">1 candidate admitted · exact source span attached · no unsupported candidates forwarded.</p></div>
             <span className="rounded-full border border-[#d8d8d8] bg-white px-2.5 py-1 font-mono text-[8px] font-semibold text-[#242424]">PASS · 0.982</span>
           </div>
-        ) : <p className="mt-3 text-[10px] text-[#848484]">Run a recall to see SPM in action.</p>}
+        ) : <p className="mt-3 text-[10px] text-[#848484]">Run a recall to see Culva in action.</p>}
       </section>
       </>
       )}
@@ -100,13 +100,13 @@ function KeysPanel() {
   const [copied, setCopied] = useState("");
   return (
     <div className="mx-auto max-w-4xl">
-      <PageIntro eyebrow="API & TOKENS" title="Public Gateway API" body="Use your SPM key with the supported OpenAI and Anthropic-compatible /v1 endpoints. /v2 is an internal console/BFF contract — do not call it directly." />
+      <PageIntro eyebrow="API & TOKENS" title="Public Gateway API" body="Use your Culva key with the supported OpenAI and Anthropic-compatible /v1 endpoints. /v2 is an internal console/BFF contract — do not call it directly." />
       <div className="mt-5 overflow-hidden rounded-lg border border-[#d8d8d8] bg-white">
         {ROUTES.map(([method, path, note]) => <div key={path} className="grid grid-cols-[42px_1fr_auto] items-center gap-2 border-b border-[#e4e4e4] px-3 py-2.5 last:border-0"><span className="font-mono text-[8px] font-semibold text-[#5f5f5f]">{method}</span><div><code className="text-[10px] font-semibold">{path}</code><p className="mt-0.5 text-[8px] text-[#868686]">{note}</p></div><button type="button" onClick={() => setCopied(path)} aria-label={`Copy ${path}`} className="rounded-md p-1.5 text-[#777777] hover:ring-1 hover:ring-[#d8d8d8]"><Copy className="h-3 w-3" />{copied === path && <span className="sr-only">Copied</span>}</button></div>)}
       </div>
       <div className="mt-3 rounded-lg border border-[#d8d8d8] bg-white p-4">
         <div className="flex items-center justify-between"><div><p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#777777]">API keys</p><p className="mt-1 text-[9px] text-[#858585]">Only the prefix remains visible after creation.</p></div><button type="button" className="inline-flex items-center gap-1.5 rounded-md bg-[#151515] px-3 py-1.5 text-[9px] font-medium text-white"><KeyRound className="h-3 w-3" />Create key</button></div>
-        <div className="mt-3 grid grid-cols-[1fr_1fr_.8fr_auto] items-center rounded-md border border-[#e5e5e5] bg-white px-3 py-2.5 text-[9px]"><span className="font-medium">Production gateway</span><code>spm_live_••••7K2</code><span className="text-[#797979]">Last used 4m ago</span><span className="rounded-full border border-[#d8d8d8] bg-white px-2 py-1 font-mono text-[8px] font-medium text-[#242424]">ACTIVE</span></div>
+        <div className="mt-3 grid grid-cols-[1fr_1fr_.8fr_auto] items-center rounded-md border border-[#e5e5e5] bg-white px-3 py-2.5 text-[9px]"><span className="font-medium">Production gateway</span><code>culva_live_••••7K2</code><span className="text-[#797979]">Last used 4m ago</span><span className="rounded-full border border-[#d8d8d8] bg-white px-2 py-1 font-mono text-[8px] font-medium text-[#242424]">ACTIVE</span></div>
       </div>
     </div>
   );

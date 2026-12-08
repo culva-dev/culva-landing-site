@@ -4,15 +4,15 @@ import { Check, Copy } from "lucide-react";
 const SCENES = [
   {
     request:
-      "curl https://api.spmos.ai/v1/chat/completions \n" +
-      '  -H "Authorization: Bearer $SPM_API_KEY" \n' +
+      "curl https://api.culva.dev/v1/chat/completions \n" +
+      '  -H "Authorization: Bearer $CULVA_API_KEY" \n' +
       '  -d \'{"model":"deepseek-chat","messages":[...]}\'',
     status: 200,
     response: [
       "{",
       '  "choices": [{"message": {"role": "assistant",',
       '    "content": "Refunds within 30 days, per your docs…"}}],',
-      '  "x-spm-memory": {"recalled": 3, "gate": "passed",',
+      '  "x-culva-memory": {"recalled": 3, "gate": "passed",',
       '    "context_tokens_added": 791}',
       "}",
     ].join("\n"),
@@ -20,8 +20,8 @@ const SCENES = [
   },
   {
     request:
-      "curl https://api.spmos.ai/v1/chat/completions \n" +
-      '  -H "Authorization: Bearer $SPM_API_KEY" \n' +
+      "curl https://api.culva.dev/v1/chat/completions \n" +
+      '  -H "Authorization: Bearer $CULVA_API_KEY" \n' +
       '  -d \'{"model":"gpt-5.6","messages":[{"role":"user",\n' +
       '    "content":"max dosage of compound XJ-4?"}]}\'',
     status: 200,
@@ -29,15 +29,15 @@ const SCENES = [
       "{",
       '  "choices": [{"message": {"role": "assistant",',
       '    "content": "UNKNOWN — no supporting memory found."}}],',
-      '  "x-spm-memory": {"recalled": 0, "gate": "no_candidate"}',
+      '  "x-culva-memory": {"recalled": 0, "gate": "no_candidate"}',
       "}",
     ].join("\n"),
     tone: "refuse",
   },
   {
     request:
-      "curl -X POST https://api.spmos.ai/v2/purge \n" +
-      '  -H "Authorization: Bearer $SPM_API_KEY" \n' +
+      "curl -X POST https://api.culva.dev/v2/purge \n" +
+      '  -H "Authorization: Bearer $CULVA_API_KEY" \n' +
       '  -d \'{"source_id":"doc-4821"}\'',
     status: 200,
     response: [
@@ -166,7 +166,7 @@ export function HeroTerminal() {
           <span className="h-2.5 w-2.5 rounded-full bg-[#525252]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#737373]" />
           <span className="ml-3 font-mono text-xs text-[#8a8a8a]">
-            api.spmos.ai — provider proxy, memory on
+            api.culva.dev — provider proxy, memory on
           </span>
         </div>
         <button

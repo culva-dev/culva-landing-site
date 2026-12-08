@@ -5,8 +5,8 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-// The landing (spmos.ai) is a standalone static build, isolated from the
-// console (web/ -> app.spmos.ai) and docs (docs-site/ -> docs.spmos.ai).
+// The landing (culva.dev) is a standalone static build, isolated from the
+// console (web/ -> app.culva.dev) and docs (docs-site/ -> docs.culva.dev).
 // It reuses the console's React components and public assets read-only via
 // explicit paths. Cloudflare builds from a clean checkout, so public assets
 // must not depend on the local-only landing-site/public symlink.
